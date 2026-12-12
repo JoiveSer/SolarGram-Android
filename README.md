@@ -15,7 +15,7 @@ GitHub Actions, "SolarGram Android": run it by hand. Repository secrets (Setting
 
 | Secret | Needed for |
 | --- | --- |
-| `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` | Logging in. Get yours at <https://my.telegram.org>. Without them the app builds but cannot log in. |
+| `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` (or `TDESKTOP_API_ID`, `TDESKTOP_API_HASH`, as in SolarGram for Windows) | Logging in. Get yours at <https://my.telegram.org>. Without them the app builds but cannot log in. |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Optional permanent signing key. Without it every build gets a temporary key, so a new build does not install over an old one. |
 
 For push through Google add your own Firebase `google-services.json` to `TMessagesProj/`. Without it the app keeps its

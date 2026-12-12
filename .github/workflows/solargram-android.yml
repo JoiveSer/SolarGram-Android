@@ -41,8 +41,8 @@ jobs:
       - name: Check API credentials
         id: api
         env:
-          API_ID: ${{ secrets.TELEGRAM_API_ID }}
-          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          API_ID: ${{ secrets.TELEGRAM_API_ID || secrets.TDESKTOP_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH || secrets.TDESKTOP_API_HASH }}
         run: |
           if [ -n "$API_ID" ] && [ -n "$API_HASH" ]; then
             echo "suffix=" >> "$GITHUB_OUTPUT"
@@ -67,8 +67,8 @@ jobs:
           echo "KEYSTORE_FILE=$RUNNER_TEMP/solar.keystore" >> "$GITHUB_ENV"
       - name: Build
         env:
-          TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_API_ID }}
-          TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_API_ID || secrets.TDESKTOP_API_ID }}
+          TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_API_HASH || secrets.TDESKTOP_API_HASH }}
           SECRET_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           SECRET_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           SECRET_KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
