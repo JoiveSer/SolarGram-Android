@@ -8,53 +8,64 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
+import org.telegram.ui.Cells.TextDetailSettingsCell;
+import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Cells.TextSettingsCell;
 
 import tw.nekomimi.nekogram.DatacenterActivity;
 
+/** SolarGram credits. Every project whose code or ideas are used belongs here and in README.md. */
 public class NekoAboutActivity extends BaseNekoSettingsActivity {
 
-    private int xChannelRow;
-    private int channelRow;
-    private int channelTipsRow;
+    private record Credit(String name, String url, int details) {
+    }
+
+    private static final String SOURCE_URL = "https://github.com/JoiveSer/SolarGram-Android";
+
+    private static final Credit[] CREDITS = {
+            new Credit("NagramX", "https://github.com/risin42/NagramX", R.string.SolarCreditNagramX),
+            new Credit("Telegram for Android", "https://github.com/TelegramMessenger/Telegram-Android", R.string.SolarCreditTelegram),
+            new Credit("AyuGram", "https://github.com/AyuGram/AyuGram4A", R.string.SolarCreditAyuGram),
+            new Credit("Nagram", "https://github.com/NextAlone/Nagram", 0),
+            new Credit("NekoX", "https://github.com/NekoX-Dev/NekoX", 0),
+            new Credit("Nekogram", "https://github.com/Nekogram/Nekogram", 0),
+            new Credit("Cherrygram", "https://github.com/arsLan4k1390/Cherrygram", 0),
+            new Credit("exteraGram", "https://github.com/exteraSquad/exteraGram", 0),
+            new Credit("NotSoAndroidAyuGram", "https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram", 0),
+            new Credit("Nullgram", "https://github.com/qwq233/Nullgram", 0)
+    };
+
     private int sourceCodeRow;
-    private int translationRow;
     private int datacenterStatusRow;
+    private int infoRow;
+    private int creditsStartRow;
 
     @Override
     protected void updateRows() {
         super.updateRows();
 
-        xChannelRow = addRow();
-        channelRow = addRow();
-        channelTipsRow = addRow();
         sourceCodeRow = addRow();
-        translationRow = addRow();
         datacenterStatusRow = addRow();
+        infoRow = addRow();
+        creditsStartRow = rowCount;
+        rowCount += CREDITS.length;
     }
 
     @Override
     protected String getActionBarTitle() {
-        return getString(R.string.About);
+        return getString(R.string.SolarCredits);
     }
 
     @Override
     protected void onItemClick(View view, int position, float x, float y) {
-        if (position == xChannelRow) {
-            MessagesController.getInstance(currentAccount).openByUserName("NagramX", NekoAboutActivity.this, 1);
-        } else if (position == channelRow) {
-            MessagesController.getInstance(currentAccount).openByUserName("nagram_channel", NekoAboutActivity.this, 1);
-        } else if (position == channelTipsRow) {
-            MessagesController.getInstance(currentAccount).openByUserName("NagramTips", NekoAboutActivity.this, 1);
-        } else if (position == translationRow) {
-            Browser.openUrl(getParentActivity(), "https://crowdin.com/project/NagramX");
-        } else if (position == sourceCodeRow) {
-            Browser.openUrl(getParentActivity(), "https://github.com/risin42/NagramX");
+        if (position == sourceCodeRow) {
+            Browser.openUrl(getParentActivity(), SOURCE_URL);
         } else if (position == datacenterStatusRow) {
             presentFragment(new DatacenterActivity(0));
+        } else if (position >= creditsStartRow && position < creditsStartRow + CREDITS.length) {
+            Browser.openUrl(getParentActivity(), CREDITS[position - creditsStartRow].url());
         }
     }
 
@@ -71,27 +82,27 @@ public class NekoAboutActivity extends BaseNekoSettingsActivity {
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean partial) {
-            if (holder.getItemViewType() == TYPE_SETTINGS) {
-                TextSettingsCell textCell = (TextSettingsCell) holder.itemView;
-                if (position == xChannelRow) {
-                    textCell.setTextAndValue(getString(R.string.XChannel), "@NagramX", true);
-                } else if (position == channelRow) {
-                    textCell.setTextAndValue(getString(R.string.OfficialChannel), "@nagram_channel", true);
-                } else if (position == channelTipsRow) {
-                    textCell.setTextAndValue(getString(R.string.TipsChannel), "@" + "NagramTips", true);
-                } else if (position == sourceCodeRow) {
-                    textCell.setTextAndValue(getString(R.string.SourceCode), "Github", true);
-                } else if (position == translationRow) {
-                    textCell.setTextAndValue(getString(R.string.TransSite), "Crowdin", true);
+            if (holder.itemView instanceof TextSettingsCell cell) {
+                if (position == sourceCodeRow) {
+                    cell.setTextAndValue(getString(R.string.SolarSourceCode), "GitHub", true);
                 } else if (position == datacenterStatusRow) {
-                    textCell.setText(getString(R.string.DatacenterStatus), false);
+                    cell.setText(getString(R.string.DatacenterStatus), false);
                 }
+            } else if (holder.itemView instanceof TextInfoPrivacyCell cell) {
+                cell.setText(getString(R.string.SolarCreditsInfo));
+            } else if (holder.itemView instanceof TextDetailSettingsCell cell) {
+                Credit credit = CREDITS[position - creditsStartRow];
+                cell.setMultilineDetail(true);
+                cell.setTextAndValue(credit.name(), credit.details() != 0 ? getString(credit.details()) : credit.url(), position + 1 < rowCount);
             }
         }
 
         @Override
         public int getItemViewType(int position) {
-            return TYPE_SETTINGS;
+            if (position == infoRow) {
+                return TYPE_INFO_PRIVACY;
+            }
+            return position >= creditsStartRow ? TYPE_DETAIL_SETTINGS : TYPE_SETTINGS;
         }
     }
 }

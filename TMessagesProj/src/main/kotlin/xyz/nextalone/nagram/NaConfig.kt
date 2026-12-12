@@ -178,7 +178,7 @@ object NaConfig {
         addConfig(
             "CustomTitle",
             ConfigItem.configTypeString,
-            "Nagram X"
+            "SolarGram"
         )
     val dateOfForwardedMsg =
         addConfig(

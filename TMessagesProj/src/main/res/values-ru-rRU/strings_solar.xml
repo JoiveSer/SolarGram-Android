@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SolarCredits">Благодарности</string>
+    <string name="SolarSourceCode">Исходный код SolarGram</string>
+    <string name="SolarCreditsInfo">SolarGram — неофициальный клиент. Он построен на официальном коде Telegram и на работе авторов открытых клиентов ниже. Спасибо им.</string>
+    <string name="SolarCreditNagramX">Основа этого приложения: режим призрака, фильтры, переводчики и настройки.</string>
+    <string name="SolarCreditTelegram">Основа приложения: официальный клиент Telegram.</string>
+    <string name="SolarCreditAyuGram">Режим призрака, сохранение удалённых сообщений и правок, исчезающие медиа, даты прочтения, Regex-фильтры, режим стримера, подтверждения отправки.</string>
+</resources>

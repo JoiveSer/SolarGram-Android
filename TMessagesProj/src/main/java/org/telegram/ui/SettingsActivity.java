@@ -1511,7 +1511,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         });
 
         builder.addItem(getString(R.string.CheckUpdate), R.drawable.msg_search_solar, (it) -> {
-            Browser.openUrl(getContext(), "tg://update");
+            Browser.openUrl(getContext(), "https://github.com/JoiveSer/SolarGram-Android/releases");
             return Unit.INSTANCE;
         });
 

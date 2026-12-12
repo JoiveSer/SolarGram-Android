@@ -1,92 +1,37 @@
-# Nagram X
+# SolarGram for Android
 
-> [!IMPORTANT]
-> This project is archived and no longer maintained. No further updates, bug fixes, or support will be provided. The source code and existing releases remain available for reference and for anyone who wishes to continue development in a fork.
+An unofficial Telegram client: ghost mode, saved deleted and edited messages, filters, translators and more.
+The same family as [SolarGram for Windows](https://github.com/JoiveSer/SolarGram) and [SolarGram for iOS](https://github.com/JoiveSer/SolarGram-iOS).
 
-## Archived Downloads
+Based on [NagramX](https://github.com/risin42/NagramX) 12.10.0, commit `2db685af00a4352c877ecf96474cbf0494284715`
+(archived by its author in August 2026), which is based on the official Telegram for Android.
 
-Previously published versions remain available through:
+Changed compared with NagramX: name and icon, no crash reporting, no remote configuration or updates from the NagramX
+channel, no bundled Firebase, Google Maps or signing keys, and no fallback to the official app's API ID.
 
-* [Telegram Channel](https://t.me/NagramX)
-* [GitHub Releases](https://github.com/risin42/NagramX/releases)
+## Build
 
-## Verify APK
+GitHub Actions, "SolarGram Android": run it by hand. Repository secrets (Settings, Secrets and variables, Actions):
 
-Official APKs use the following Android signing certificate:
+| Secret | Needed for |
+| --- | --- |
+| `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` | Logging in. Get yours at <https://my.telegram.org>. Without them the app builds but cannot log in. |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Optional permanent signing key. Without it every build gets a temporary key, so a new build does not install over an old one. |
 
-* Package name: `nu.gpu.nagram` / `nu.gpu.nagramx` (base version)
-* SHA-256: `0D:51:91:56:E8:0C:91:8C:28:C4:80:BF:D1:3F:31:6A:3B:3B:F7:22:DB:53:2F:AB:74:66:0E:C8:E5:C5:06:A1`
+For push through Google add your own Firebase `google-services.json` to `TMessagesProj/`. Without it the app keeps its
+own background connection.
 
-## Compilation Guide
+## Credits
 
-1. Clone the repository with its submodules:
-
-    ```bash
-    git clone --recursive --shallow-submodules https://github.com/risin42/NagramX.git NagramX
-    ```
-
-    If you already cloned the repository without submodules, run:
-
-    ```bash
-    git submodule update --init --recursive --depth=1
-    ```
-
-2. Obtain API credentials (`TELEGRAM_APP_ID` and `TELEGRAM_APP_HASH`) from [Telegram Developer Portal](https://my.telegram.org/auth). Create `local.properties` in the project root with:
-
-   ```properties
-   TELEGRAM_APP_ID=<your_telegram_app_id>
-   TELEGRAM_APP_HASH=<your_telegram_app_hash>
-   ```
-
-3. For APK signing: Replace `release.keystore` with your keystore and add signing configuration to `local.properties`:
-
-   ```properties
-   KEYSTORE_PASS=<your_keystore_password>
-   ALIAS_NAME=<your_alias_name>
-   ALIAS_PASS=<your_alias_password>
-   ```
-
-4. For FCM support: Replace `TMessagesProj/google-services.json` with your own configuration file.
-
-5. Replace project-specific metadata:
-
-    - Set your Google Maps API key in the `com.google.android.maps.v2.API_KEY` meta-data entry in `TMessagesProj/src/main/AndroidManifest.xml`.
-    - Set `BaseRemoteHelper.CHANNEL_METADATA_ID` in `TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/BaseRemoteHelper.java` to your metadata channel's numeric ID, without the `-100` prefix.
-
-6. Open the project in Android Studio to start building.
-
-## GitHub Actions Build
-
-The workflow can be used from a fork of this repository.
-
-1. Replace `TMessagesProj/release.keystore` with your keystore file.
-
-2. Configure `local.properties` with the following:
-
-   ```properties
-   KEYSTORE_PASS=<your_keystore_password>
-   ALIAS_NAME=<your_alias_name>
-   ALIAS_PASS=<your_alias_password>
-   TELEGRAM_APP_ID=<your_telegram_app_id>
-   TELEGRAM_APP_HASH=<your_telegram_app_hash>
-   ```
-
-   Base64 encode the contents of this file.
-
-3. Configure GitHub Action secrets:
-   - `LOCAL_PROPERTIES`: Base64-encoded content from step 2
-   - `HELPER_BOT_TOKEN`: Telegram bot token from [@Botfather](https://t.me/Botfather) (e.g., `1111:abcd`)
-   - `HELPER_BOT_TARGET`: Primary Telegram chat ID (e.g., `777000`)
-   - `HELPER_BOT_CANARY_TARGET`: Chat ID for test builds and metadata (can match `HELPER_BOT_TARGET`)
-
-4. Trigger the Release Build workflow.
-
-## Acknowledgments
-
+- [NagramX](https://github.com/risin42/NagramX)
+- [Telegram for Android](https://github.com/TelegramMessenger/Telegram-Android)
 - [AyuGram](https://github.com/AyuGram/AyuGram4A)
-- [Cherrygram](https://github.com/arsLan4k1390/Cherrygram)
-- [Dr4iv3rNope](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram)
-- [exteraGram](https://github.com/exteraSquad/exteraGram)
 - [Nagram](https://github.com/NextAlone/Nagram)
+- [NekoX](https://github.com/NekoX-Dev/NekoX)
 - [Nekogram](https://github.com/Nekogram/Nekogram)
-- [OctoGram](https://github.com/OctoGramApp/OctoGram)
+- [Cherrygram](https://github.com/arsLan4k1390/Cherrygram)
+- [exteraGram](https://github.com/exteraSquad/exteraGram)
+- [NotSoAndroidAyuGram](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram)
+- [Nullgram](https://github.com/qwq233/Nullgram)
+
+Thanks to all of these authors. Licence: GPL, see [LICENSE](LICENSE).

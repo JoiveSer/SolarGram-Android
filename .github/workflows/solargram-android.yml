@@ -1,0 +1,88 @@
+name: SolarGram Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solargram-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      NATIVE_TARGET: arm64-v8a
+      CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
+      CCACHE_NOHASHDIR: "true"
+      CCACHE_MAXSIZE: "5G"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: hendrikmuhs/ccache-action@v1.2.23
+        with:
+          append-timestamp: false
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "build-tools;36.0.0 ndk;27.2.12479018 platforms;android-37.0"
+      - name: Install nasm
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends --yes nasm
+      - name: Check API credentials
+        id: api
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          if [ -n "$API_ID" ] && [ -n "$API_HASH" ]; then
+            echo "suffix=" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::TELEGRAM_API_ID / TELEGRAM_API_HASH secrets are missing: this APK cannot log in."
+            echo "suffix=-NO-API-ID-cannot-log-in" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/solar.keystore"
+          else
+            echo "::warning::No permanent signing key: using a temporary one for this build only."
+            PASS=$(openssl rand -hex 16)
+            echo "::add-mask::$PASS"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/solar.keystore" -storepass "$PASS" -keypass "$PASS" \
+              -alias solargram -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=SolarGram test build"
+            echo "TEMP_KEY_PASS=$PASS" >> "$GITHUB_ENV"
+          fi
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/solar.keystore" >> "$GITHUB_ENV"
+      - name: Build
+        env:
+          TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          SECRET_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SECRET_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          SECRET_KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          COMMIT_ID: ${{ github.sha }}
+        run: |
+          export KEYSTORE_PASS="${TEMP_KEY_PASS:-$SECRET_STORE_PASS}"
+          export ALIAS_NAME="${SECRET_ALIAS:-solargram}"
+          export ALIAS_PASS="${TEMP_KEY_PASS:-$SECRET_KEY_PASS}"
+          export BUILD_TIMESTAMP=$(date +%s)
+          echo "sdk.dir=${ANDROID_HOME}" >> local.properties
+          sed -i 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=2G -XX:+UseParallelGC -Dfile.encoding=UTF-8/' gradle.properties
+          ./gradlew TMessagesProj:assembleRelease --no-configuration-cache
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SolarGram-Android-arm64${{ steps.api.outputs.suffix }}
+          path: TMessagesProj/build/outputs/apk/release/*.apk
+          if-no-files-found: error

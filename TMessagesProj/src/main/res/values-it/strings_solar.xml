@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SolarCredits">Ringraziamenti</string>
+    <string name="SolarSourceCode">Codice sorgente di SolarGram</string>
+    <string name="SolarCreditsInfo">SolarGram è un client non ufficiale. Si basa sul codice ufficiale di Telegram e sul lavoro degli autori dei client open source qui sotto. Grazie.</string>
+    <string name="SolarCreditNagramX">La base di questa app: modalità fantasma, filtri, traduttori e impostazioni.</string>
+    <string name="SolarCreditTelegram">L\'app in sé: il client ufficiale di Telegram.</string>
+    <string name="SolarCreditAyuGram">Modalità fantasma, salvataggio di messaggi eliminati e modifiche, media a visualizzazione singola, date di lettura, filtri regex, modalità streamer, conferme di invio.</string>
+</resources>

@@ -63,7 +63,9 @@ public class GooglePushListenerServiceProvider implements PushListenerController
         if (hasServices == null) {
             try {
                 int resultCode = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(ApplicationLoader.applicationContext);
-                hasServices = resultCode == ConnectionResult.SUCCESS;
+                // No google-services.json in the build means no Firebase project, so fall back to the background connection.
+                hasServices = resultCode == ConnectionResult.SUCCESS
+                        && FirebaseApp.initializeApp(ApplicationLoader.applicationContext) != null;
             } catch (Exception e) {
                 FileLog.e(e);
                 hasServices = false;

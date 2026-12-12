@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SolarCredits">Teşekkürler</string>
+    <string name="SolarSourceCode">SolarGram kaynak kodu</string>
+    <string name="SolarCreditsInfo">SolarGram resmi olmayan bir istemcidir. Resmi Telegram kodu ve aşağıdaki açık kaynaklı istemcilerin yazarlarının emeği üzerine kuruludur. Teşekkürler.</string>
+    <string name="SolarCreditNagramX">Bu uygulamanın temeli: hayalet modu, filtreler, çevirmenler ve ayarlar.</string>
+    <string name="SolarCreditTelegram">Uygulamanın temeli: resmi Telegram istemcisi.</string>
+    <string name="SolarCreditAyuGram">Hayalet modu, silinen mesajların ve düzenlemelerin kaydı, tek seferlik medya, okunma tarihleri, regex filtreleri, yayıncı modu, gönderme onayları.</string>
+</resources>
