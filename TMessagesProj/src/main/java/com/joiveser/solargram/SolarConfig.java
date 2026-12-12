@@ -33,7 +33,7 @@ public enum SolarConfig {
     LOCAL_FOLDERS("localFolders", false),
     SCHEDULED_SENDING("useScheduledMessages", false),
     RANDOM_FILE_NAMES("randomDownloadNames", false),
-    BLOCK_LOOKUPS("blockExternalLookups", false),
+    BLOCK_LOOKUPS("blockExternalLookups", true),
     SIMPLE_REPLIES("simpleQuotesAndReplies", false),
     HIDE_REACTIONS_CHANNELS("hideReactionsInChannels", false),
     HIDE_REACTIONS_GROUPS("hideReactionsInGroups", false),
