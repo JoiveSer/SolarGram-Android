@@ -1,0 +1,54 @@
+name: Cache Keepalive (Android)
+
+on:
+  schedule:
+    # GitHub drops a cache that nobody read for 7 days, so they are read every 3 days.
+    - cron: '37 3 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Refresh the native code and Gradle caches
+    # The runner and the actions are those of solargram-android.yml; nothing is saved here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: hendrikmuhs/ccache-action@v1.2.23
+        with:
+          append-timestamp: false
+          save: false
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+  branches:
+    name: Refresh the caches of the other branches
+    # A run sees the caches of its own branch and of the default one only, so every branch that has any gets a run.
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start this workflow on every branch with a cache
+        run: |
+          gh api --paginate "repos/$GH_REPO/actions/caches?per_page=100" --jq '.actions_caches[].ref' | sort -u |
+          while read -r ref; do
+            case "$ref" in
+              "refs/heads/$GITHUB_REF_NAME") ;;
+              refs/heads/*) gh workflow run cache-keepalive.yml --ref "${ref#refs/heads/}" || echo "::warning::Could not refresh the caches of ${ref#refs/heads/}" ;;
+            esac
+          done
