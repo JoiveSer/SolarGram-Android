@@ -112,4 +112,7 @@
     <string name="SolarRandomDownloadNames">Випадкові імена для збережених файлів</string>
     <string name="SolarStreamerMaskPrivacy">Приховувати номер та ім’я користувача в режимі стримера</string>
     <string name="SolarStreamerMaskNotifications">Приховувати текст сповіщень у режимі стримера</string>
+    <string name="SolarSimpleQuotesAndReplies">Прості відповіді без кольорів</string>
+    <string name="SolarBlockExternalLookups">Не звертатися до сторонніх сервісів</string>
+    <string name="SolarBlockExternalLookupsAbout">Наприклад, застосунок не шукатиме обкладинки альбомів в інтернеті.</string>
 </resources>

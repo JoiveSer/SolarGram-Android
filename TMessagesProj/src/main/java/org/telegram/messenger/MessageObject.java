@@ -11513,7 +11513,7 @@ public class MessageObject {
     }
 
     public static String getArtworkUrl(TLRPC.Document document, boolean small) {
-        if (document == null) {
+        if (document == null || com.joiveser.solargram.SolarConfig.BLOCK_LOOKUPS.get()) {
             return null;
         }
 

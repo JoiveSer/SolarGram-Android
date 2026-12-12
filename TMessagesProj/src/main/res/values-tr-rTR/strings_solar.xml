@@ -112,4 +112,7 @@
     <string name="SolarRandomDownloadNames">Kaydedilen dosyalar için rastgele adlar</string>
     <string name="SolarStreamerMaskPrivacy">Yayıncı modunda numarayı ve kullanıcı adını gizle</string>
     <string name="SolarStreamerMaskNotifications">Yayıncı modunda bildirim metnini gizle</string>
+    <string name="SolarSimpleQuotesAndReplies">Renksiz basit yanıtlar</string>
+    <string name="SolarBlockExternalLookups">Üçüncü taraf hizmetlere bağlanma</string>
+    <string name="SolarBlockExternalLookupsAbout">Örneğin uygulama, albüm kapaklarını internette aramaz.</string>
 </resources>

@@ -456,6 +456,10 @@ public class ReplyMessageLine {
         if (!NaConfig.INSTANCE.getPremiumItemEmojiInReplies().Bool()) {
             emojiDocumentId = 0;
         }
+        if (type != TYPE_CODE && com.joiveser.solargram.SolarConfig.SIMPLE_REPLIES.get()) {
+            emojiDocumentId = 0;
+            backgroundColor = Color.TRANSPARENT;
+        }
         if (emojiDocumentId != 0 && emoji == null && parentView != null) {
             emoji = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(parentView, false, dp(20), AnimatedEmojiDrawable.CACHE_TYPE_ALERT_PREVIEW_STATIC);
             if (parentView instanceof ChatMessageCell ? ((ChatMessageCell) parentView).isCellAttachedToWindow() : parentView.isAttachedToWindow()) {

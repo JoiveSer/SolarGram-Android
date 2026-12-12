@@ -112,4 +112,7 @@
     <string name="SolarRandomDownloadNames">Nombres aleatorios para los archivos guardados</string>
     <string name="SolarStreamerMaskPrivacy">Ocultar teléfono y nombre de usuario en el modo streamer</string>
     <string name="SolarStreamerMaskNotifications">Ocultar el texto de las notificaciones en el modo streamer</string>
+    <string name="SolarSimpleQuotesAndReplies">Respuestas simples sin colores</string>
+    <string name="SolarBlockExternalLookups">No contactar con servicios de terceros</string>
+    <string name="SolarBlockExternalLookupsAbout">Por ejemplo, la app no buscará carátulas de álbumes en internet.</string>
 </resources>
