@@ -409,6 +409,10 @@ public class ConnectionsManager extends BaseController {
             FileLog.d("send request " + object + " with token = " + requestToken);
         }
 
+        if (com.joiveser.solargram.SolarFolders.intercept(object, onCompleteOrig)) {
+            return;
+        }
+
         // --- Ghost Mode ---
         AyuGhostUtils.InterceptResult interceptResult = AyuGhostUtils.interceptRequest(object, onCompleteOrig);
         if (interceptResult.blockRequest()) {

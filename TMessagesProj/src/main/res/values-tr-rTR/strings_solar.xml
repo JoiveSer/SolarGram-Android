@@ -93,4 +93,18 @@
     <string name="SolarBulkDeleteWeek">Son 7 gündeki mesajlarımı sil</string>
     <string name="SolarStreakOnlyPrivate">Yalnızca özel sohbetlerde</string>
     <string name="SolarStreakMinDays">Şuradan itibaren göster (gün)</string>
+    <string name="SolarHideReactions">Tepkileri gizle</string>
+    <string name="SolarHideReactionsInChannels">Kanallarda</string>
+    <string name="SolarHideReactionsInGroups">Gruplarda</string>
+    <string name="SolarHideReactionsInPrivateChats">Özel sohbetlerde</string>
+    <string name="SolarPresenceHistoryAction">Çevrimiçi geçmişi</string>
+    <string name="SolarWatchOnlineAction">Çevrimiçi olunca bildir</string>
+    <string name="SolarLocalFolders">Yerel klasörler</string>
+    <string name="SolarLocalFoldersAbout">Okunmamışlar, sesi açık olanlar, yönettikleriniz ve türe göre. Klasörler yalnızca bu uygulamada bulunur ve Telegram sınırınızdan düşmez.</string>
+    <string name="SolarLocalFolderUnread">Okunmamış</string>
+    <string name="SolarLocalFolderUnmuted">Okunmamış ve sesi açık</string>
+    <string name="SolarLocalFolderAdmin">Yönettiklerim</string>
+    <string name="SolarLocalFolderGroups">Gruplar</string>
+    <string name="SolarLocalFolderChannels">Kanallar</string>
+    <string name="SolarLocalFolderBots">Botlar</string>
 </resources>

@@ -902,9 +902,10 @@ public class MessagesController extends BaseController implements NotificationCe
 
     public void lockFiltersInternal() {
         boolean changed = false;
-        if (!getUserConfig().isPremium() && dialogFilters.size() - 1 > dialogFiltersLimitDefault) {
-            int n = dialogFilters.size() - 1 - dialogFiltersLimitDefault;
-            ArrayList<DialogFilter> filtersSortedById = new ArrayList<>(dialogFilters);
+        ArrayList<DialogFilter> filtersSortedById = new ArrayList<>(dialogFilters);
+        filtersSortedById.removeIf(com.joiveser.solargram.SolarFolders::isLocal);
+        if (!getUserConfig().isPremium() && filtersSortedById.size() - 1 > dialogFiltersLimitDefault) {
+            int n = filtersSortedById.size() - 1 - dialogFiltersLimitDefault;
             Collections.reverse(filtersSortedById);
             for (int i = 0; i < filtersSortedById.size(); i++) {
                 if (i < n) {
@@ -2266,11 +2267,6 @@ public class MessagesController extends BaseController implements NotificationCe
             AndroidUtilities.runOnUIThread(() -> {
                 if (remote != 2) {
                     dialogFilters = filters;
-                    dialogFiltersById.clear();
-                    for (int a = 0, N = dialogFilters.size(); a < N; a++) {
-                        DialogFilter filter = dialogFilters.get(a);
-                        dialogFiltersById.put(filter.id, filter);
-                    }
                     Collections.sort(dialogFilters, (o1, o2) -> {
                         if (o1.order > o2.order) {
                             return 1;
@@ -2279,6 +2275,12 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                         return 0;
                     });
+                    com.joiveser.solargram.SolarFolders.append(dialogFilters);
+                    dialogFiltersById.clear();
+                    for (int a = 0, N = dialogFilters.size(); a < N; a++) {
+                        DialogFilter filter = dialogFilters.get(a);
+                        dialogFiltersById.put(filter.id, filter);
+                    }
                     putUsers(users, true);
                     putChats(chats, true);
                     dialogFiltersLoaded = true;

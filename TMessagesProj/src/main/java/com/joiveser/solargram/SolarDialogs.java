@@ -175,16 +175,20 @@ public final class SolarDialogs {
     }
 
     public static void showRadarLog(BaseFragment fragment) {
+        showRadarLog(fragment, 0);
+    }
+
+    private static void showRadarLog(BaseFragment fragment, long userId) {
         Context context = fragment.getParentActivity();
         if (context == null) {
             return;
         }
-        String log = SolarRadar.describe();
+        String log = SolarRadar.describe(userId);
         AlertDialog.Builder builder = new AlertDialog.Builder(context, fragment.getResourceProvider())
-                .setTitle(getString(R.string.SolarRadarLog))
+                .setTitle(getString(userId == 0 ? R.string.SolarRadarLog : R.string.SolarPresenceHistoryAction))
                 .setMessage(log.isEmpty() ? getString(R.string.SolarRadarEmpty) : log)
                 .setPositiveButton(getString(R.string.OK), null);
-        if (!log.isEmpty()) {
+        if (!log.isEmpty() && userId == 0) {
             builder.setNeutralButton(getString(R.string.SolarRadarClear), (dialog, which) -> SolarRadar.clear());
         }
         fragment.showDialog(builder.create());
@@ -222,6 +226,11 @@ public final class SolarDialogs {
         }
         TLRPC.User user = dialogId > 0 ? MessagesController.getInstance(account).getUser(dialogId) : null;
         if (user != null && !user.bot) {
+            boolean watched = SolarPeers.WATCH_ONLINE.contains(account, dialogId);
+            titles.add(getString(R.string.SolarWatchOnlineAction) + (watched ? " ✓" : ""));
+            actions.add(() -> toast(fragment, getString(SolarPeers.WATCH_ONLINE.toggle(account, dialogId) ? R.string.SolarListAdded : R.string.SolarListRemoved)));
+            titles.add(getString(R.string.SolarPresenceHistoryAction));
+            actions.add(() -> showRadarLog(fragment, dialogId));
             boolean banned = SolarPeers.AUTO_BAN.contains(account, dialogId);
             titles.add(getString(R.string.SolarAutoBan) + (banned ? " ✓" : ""));
             actions.add(() -> {

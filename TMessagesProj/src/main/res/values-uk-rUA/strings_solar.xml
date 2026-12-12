@@ -93,4 +93,18 @@
     <string name="SolarBulkDeleteWeek">За останні 7 днів</string>
     <string name="SolarStreakOnlyPrivate">Лише в особистих чатах</string>
     <string name="SolarStreakMinDays">Показувати від (днів)</string>
+    <string name="SolarHideReactions">Приховувати реакції</string>
+    <string name="SolarHideReactionsInChannels">У каналах</string>
+    <string name="SolarHideReactionsInGroups">У групах</string>
+    <string name="SolarHideReactionsInPrivateChats">В особистих чатах</string>
+    <string name="SolarPresenceHistoryAction">Коли був(ла) в мережі</string>
+    <string name="SolarWatchOnlineAction">Сповіщати, коли в мережі</string>
+    <string name="SolarLocalFolders">Локальні папки</string>
+    <string name="SolarLocalFoldersAbout">Непрочитані, зі звуком, під вашим керуванням і за типами. Папки є лише в цьому застосунку й не займають ліміт Telegram.</string>
+    <string name="SolarLocalFolderUnread">Непрочитані</string>
+    <string name="SolarLocalFolderUnmuted">Непрочитані зі звуком</string>
+    <string name="SolarLocalFolderAdmin">Під моїм керуванням</string>
+    <string name="SolarLocalFolderGroups">Групи</string>
+    <string name="SolarLocalFolderChannels">Канали</string>
+    <string name="SolarLocalFolderBots">Боти</string>
 </resources>

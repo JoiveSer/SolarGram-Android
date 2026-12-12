@@ -93,4 +93,18 @@
     <string name="SolarBulkDeleteWeek">Apagar dos últimos 7 dias</string>
     <string name="SolarStreakOnlyPrivate">Somente em chats privados</string>
     <string name="SolarStreakMinDays">Mostrar a partir de (dias)</string>
+    <string name="SolarHideReactions">Ocultar reações</string>
+    <string name="SolarHideReactionsInChannels">Em canais</string>
+    <string name="SolarHideReactionsInGroups">Em grupos</string>
+    <string name="SolarHideReactionsInPrivateChats">Em chats privados</string>
+    <string name="SolarPresenceHistoryAction">Quando esteve online</string>
+    <string name="SolarWatchOnlineAction">Avisar quando estiver online</string>
+    <string name="SolarLocalFolders">Pastas locais</string>
+    <string name="SolarLocalFoldersAbout">Não lidas, com som, sob sua gestão e por tipo. As pastas existem só neste app e não ocupam o limite do Telegram.</string>
+    <string name="SolarLocalFolderUnread">Não lidas</string>
+    <string name="SolarLocalFolderUnmuted">Não lidas e com som</string>
+    <string name="SolarLocalFolderAdmin">Sob minha gestão</string>
+    <string name="SolarLocalFolderGroups">Grupos</string>
+    <string name="SolarLocalFolderChannels">Canais</string>
+    <string name="SolarLocalFolderBots">Bots</string>
 </resources>

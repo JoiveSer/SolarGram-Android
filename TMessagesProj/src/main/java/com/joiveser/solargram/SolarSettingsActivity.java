@@ -92,6 +92,13 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.check(R.string.SolarHideGifts, SolarConfig.HIDE_GIFTS),
             Row.check(R.string.SolarHideSimilarChannels, SolarConfig.HIDE_SIMILAR_CHANNELS),
             Row.info(0),
+            Row.header(R.string.SolarHideReactions),
+            Row.check(R.string.SolarHideReactionsInChannels, SolarConfig.HIDE_REACTIONS_CHANNELS),
+            Row.check(R.string.SolarHideReactionsInGroups, SolarConfig.HIDE_REACTIONS_GROUPS),
+            Row.check(R.string.SolarHideReactionsInPrivateChats, SolarConfig.HIDE_REACTIONS_PRIVATE),
+            Row.info(0),
+            Row.check(R.string.SolarLocalFolders, SolarConfig.LOCAL_FOLDERS),
+            Row.info(R.string.SolarLocalFoldersAbout),
     };
 
     @Override
@@ -142,6 +149,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
         ((TextCheckCell) view).setChecked(row.config().toggle());
         if (row.config() == SolarConfig.STREAMER_MODE && getParentActivity() != null) {
             FlagSecureReason.refresh(getParentActivity().getWindow());
+        } else if (row.config() == SolarConfig.LOCAL_FOLDERS) {
+            SolarFolders.refresh();
         } else if (row.config() == SolarConfig.REVEAL_HIDDEN_CHATS) {
             SolarHiddenChats.refresh();
         } else if (row.config() == SolarConfig.STREAKS || row.config() == SolarConfig.STREAKS_ONLY_PRIVATE) {

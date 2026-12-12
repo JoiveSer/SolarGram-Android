@@ -65,28 +65,32 @@ public final class SolarRadar {
         return text == null ? "" : text.replace(SEPARATOR, ' ').replace('\n', ' ').replace('\r', ' ');
     }
 
-    public static synchronized void record(String title, String details) {
+    public static void record(String title, String details) {
+        record(title, details, 0);
+    }
+
+    private static synchronized void record(String title, String details, long userId) {
         if (!SolarConfig.ACTIVITY_RADAR.get()) {
             return;
         }
         List<String> list = load();
-        list.add(0, System.currentTimeMillis() + "" + SEPARATOR + singleLine(title) + SEPARATOR + singleLine(details));
+        list.add(0, System.currentTimeMillis() + "" + SEPARATOR + singleLine(title) + SEPARATOR + singleLine(details) + SEPARATOR + userId);
         while (list.size() > MAX_EVENTS) {
             list.remove(list.size() - 1);
         }
         save();
     }
 
-    /** The log as text, newest first. Empty in the decoy mode. */
-    public static synchronized String describe() {
+    /** The log as text, newest first; zero means everybody. Empty in the decoy mode. */
+    public static synchronized String describe(long userId) {
         if (SolarHiddenChats.isDecoy()) {
             return "";
         }
         DateFormat format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
         StringBuilder result = new StringBuilder();
         for (String line : load()) {
-            String[] parts = line.split(String.valueOf(SEPARATOR), 3);
-            if (parts.length < 3) {
+            String[] parts = line.split(String.valueOf(SEPARATOR));
+            if (parts.length < 3 || userId != 0 && (parts.length < 4 || !parts[3].equals(Long.toString(userId)))) {
                 continue;
             }
             try {
@@ -107,8 +111,11 @@ public final class SolarRadar {
     public static void onStatus(int account, TLRPC.User user, TLRPC.UserStatus status) {
         boolean log = SolarConfig.ACTIVITY_RADAR.get();
         boolean alert = SolarConfig.ONLINE_ALERTS.get();
-        if (!log && !alert || user == null || user.status == null || user.id == UserConfig.getInstance(account).getClientUserId()
-                || !ContactsController.getInstance(account).isContact(user.id)) {
+        if (user == null || user.status == null || user.id == UserConfig.getInstance(account).getClientUserId()) {
+            return;
+        }
+        boolean watched = SolarPeers.WATCH_ONLINE.contains(account, user.id);
+        if (!watched && (!log && !alert || !ContactsController.getInstance(account).isContact(user.id))) {
             return;
         }
         boolean wasOnline = user.status.expires > ConnectionsManager.getInstance(account).getCurrentTime();
@@ -117,8 +124,8 @@ public final class SolarRadar {
             return;
         }
         String name = UserObject.getUserName(user);
-        record(name, getString(isOnline ? R.string.SolarRadarOnline : R.string.SolarRadarOffline));
-        if (!alert || !isOnline || account != UserConfig.selectedAccount || ApplicationLoader.mainInterfacePaused
+        record(name, getString(isOnline ? R.string.SolarRadarOnline : R.string.SolarRadarOffline), user.id);
+        if (!alert && !watched || !isOnline || account != UserConfig.selectedAccount || ApplicationLoader.mainInterfacePaused
                 || SolarHiddenChats.hides(account, user.id)) {
             return;
         }

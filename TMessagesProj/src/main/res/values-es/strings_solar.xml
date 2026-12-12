@@ -93,4 +93,18 @@
     <string name="SolarBulkDeleteWeek">Últimos 7 días</string>
     <string name="SolarStreakOnlyPrivate">Solo en chats privados</string>
     <string name="SolarStreakMinDays">Mostrar a partir de (días)</string>
+    <string name="SolarHideReactions">Ocultar reacciones</string>
+    <string name="SolarHideReactionsInChannels">En canales</string>
+    <string name="SolarHideReactionsInGroups">En grupos</string>
+    <string name="SolarHideReactionsInPrivateChats">En chats privados</string>
+    <string name="SolarPresenceHistoryAction">Historial de conexiones</string>
+    <string name="SolarWatchOnlineAction">Avisar cuando esté en línea</string>
+    <string name="SolarLocalFolders">Carpetas locales</string>
+    <string name="SolarLocalFoldersAbout">Sin leer, con sonido, bajo tu administración y por tipos. Las carpetas solo existen en esta app y no cuentan para el límite de Telegram.</string>
+    <string name="SolarLocalFolderUnread">Sin leer</string>
+    <string name="SolarLocalFolderUnmuted">Sin leer y con sonido</string>
+    <string name="SolarLocalFolderAdmin">Que administro</string>
+    <string name="SolarLocalFolderGroups">Grupos</string>
+    <string name="SolarLocalFolderChannels">Canales</string>
+    <string name="SolarLocalFolderBots">Bots</string>
 </resources>

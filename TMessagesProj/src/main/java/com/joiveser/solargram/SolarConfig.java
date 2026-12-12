@@ -27,7 +27,11 @@ public enum SolarConfig {
     HIDE_DISCLAIMERS("stripForeignAgentDisclaimer", false),
     ACTIVITY_RADAR("activityRadarEnabled", false),
     AUTO_BAN("channelAutoBanEnabled", false),
-    REVEAL_HIDDEN_CHATS("hiddenChatsRevealed", false);
+    REVEAL_HIDDEN_CHATS("hiddenChatsRevealed", false),
+    LOCAL_FOLDERS("localFolders", false),
+    HIDE_REACTIONS_CHANNELS("hideReactionsInChannels", false),
+    HIDE_REACTIONS_GROUPS("hideReactionsInGroups", false),
+    HIDE_REACTIONS_PRIVATE("hideReactionsInPrivateChats", false);
 
     private static SharedPreferences preferences;
 

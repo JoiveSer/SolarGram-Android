@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.ChatObject;
+import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UserConfig;
 
 import java.util.HashSet;
@@ -13,7 +15,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /** Lists of chats and people kept on this device, separately for every account. */
 public enum SolarPeers {
     HIDDEN_CHATS("hiddenChatIds"),
-    AUTO_BAN("channelBlockedUserIds");
+    AUTO_BAN("channelBlockedUserIds"),
+    WATCH_ONLINE("watchOnlineUserIds");
 
     private final String key;
     private final ConcurrentHashMap<Long, Set<String>> cache = new ConcurrentHashMap<>();
@@ -30,6 +33,19 @@ public enum SolarPeers {
         long selfId = UserConfig.getInstance(account).getClientUserId();
         // The set returned by SharedPreferences must not be changed, so it is copied on every update.
         return cache.computeIfAbsent(selfId, id -> new HashSet<>(preferences().getStringSet(key + "_" + id, Set.of())));
+    }
+
+    /** Whether reactions are hidden in chats of this type. */
+    public static boolean hidesReactions(int account, long dialogId) {
+        boolean inChannels = SolarConfig.HIDE_REACTIONS_CHANNELS.get();
+        boolean inGroups = SolarConfig.HIDE_REACTIONS_GROUPS.get();
+        if (dialogId > 0) {
+            return SolarConfig.HIDE_REACTIONS_PRIVATE.get();
+        }
+        if (inChannels == inGroups) {
+            return inChannels;
+        }
+        return ChatObject.isChannelAndNotMegaGroup(MessagesController.getInstance(account).getChat(-dialogId)) ? inChannels : inGroups;
     }
 
     public boolean isEmpty(int account) {

@@ -93,4 +93,18 @@
     <string name="SolarBulkDeleteWeek">Letzte 7 Tage</string>
     <string name="SolarStreakOnlyPrivate">Nur in privaten Chats</string>
     <string name="SolarStreakMinDays">Anzeigen ab (Tage)</string>
+    <string name="SolarHideReactions">Reaktionen verbergen</string>
+    <string name="SolarHideReactionsInChannels">In Kanälen</string>
+    <string name="SolarHideReactionsInGroups">In Gruppen</string>
+    <string name="SolarHideReactionsInPrivateChats">In privaten Chats</string>
+    <string name="SolarPresenceHistoryAction">Online-Verlauf</string>
+    <string name="SolarWatchOnlineAction">Benachrichtigen, wenn online</string>
+    <string name="SolarLocalFolders">Lokale Ordner</string>
+    <string name="SolarLocalFoldersAbout">Ungelesen, nicht stummgeschaltet, von dir verwaltet und nach Typ. Die Ordner gibt es nur in dieser App und sie zählen nicht zum Telegram-Limit.</string>
+    <string name="SolarLocalFolderUnread">Ungelesen</string>
+    <string name="SolarLocalFolderUnmuted">Ungelesen und nicht stummgeschaltet</string>
+    <string name="SolarLocalFolderAdmin">Von mir verwaltet</string>
+    <string name="SolarLocalFolderGroups">Gruppen</string>
+    <string name="SolarLocalFolderChannels">Kanäle</string>
+    <string name="SolarLocalFolderBots">Bots</string>
 </resources>

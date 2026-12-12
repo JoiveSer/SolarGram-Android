@@ -717,6 +717,9 @@ public class MessageObject {
         if (NaConfig.INSTANCE.getHideReactions().Bool()) {
             return false;
         }
+        if (com.joiveser.solargram.SolarPeers.hidesReactions(currentAccount, getDialogId())) {
+            return false;
+        }
         return !isRepostPreview;
     }
 

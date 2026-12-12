@@ -3692,6 +3692,9 @@ public class MessagesStorage extends BaseController {
     }
 
     public void saveDialogFilter(MessagesController.DialogFilter filter, boolean atBegin, boolean peers) {
+        if (com.joiveser.solargram.SolarFolders.isLocal(filter)) {
+            return;
+        }
         storageQueue.postRunnable(() -> {
             saveDialogFilterInternal(filter, atBegin, peers);
             calcUnreadCounters(false);
@@ -3732,6 +3735,7 @@ public class MessagesStorage extends BaseController {
 
     public void saveDialogFiltersOrder() {
         ArrayList<MessagesController.DialogFilter> filtersFinal = new ArrayList<>(getMessagesController().dialogFilters);
+        filtersFinal.removeIf(com.joiveser.solargram.SolarFolders::isLocal);
         storageQueue.postRunnable(() -> {
             dialogFilters.clear();
             dialogFiltersMap.clear();
