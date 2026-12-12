@@ -391,6 +391,9 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
             doOnAnimationReadyRunnables.clear();
             return;
         }
+        if (com.joiveser.solargram.SolarStories.askBeforeOpening(account, context, storyItem, peerIds, position, userStories, () -> open(account, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed))) {
+            return;
+        }
         setSpeed(1f);
         ATTACH_TO_FRAGMENT = !AndroidUtilities.isTablet() && !fromBottomSheet;
         USE_SURFACE_VIEW = SharedConfig.useSurfaceInStories && ATTACH_TO_FRAGMENT;

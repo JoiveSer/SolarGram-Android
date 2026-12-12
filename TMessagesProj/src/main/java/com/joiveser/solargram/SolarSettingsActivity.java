@@ -42,6 +42,12 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
 
     private static final Row MAX_ANONYMITY = new Row(TYPE_TEXT, R.string.SolarMaxAnonymity, null);
 
+    private static final Row REPLACEMENTS = new Row(TYPE_TEXT, R.string.SolarCustomReplacements, null);
+
+    private static final Row RADAR_LOG = new Row(TYPE_TEXT, R.string.SolarRadarLog, null);
+
+    private static final Row DURESS_PIN = new Row(TYPE_TEXT, R.string.SolarDuressPin, null);
+
     private static final Row[] ROWS = {
             GHOST,
             MAX_ANONYMITY,
@@ -50,18 +56,30 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.check(R.string.SolarAlwaysOnline, SolarConfig.ALWAYS_ONLINE),
             Row.check(R.string.SolarRelayCalls, SolarConfig.RELAY_CALLS),
             Row.check(R.string.SolarRejectSecretChats, SolarConfig.REJECT_SECRET_CHATS),
+            Row.check(R.string.SolarNoForwards, SolarConfig.NO_FORWARDS),
+            Row.check(R.string.SolarStoryPrompt, SolarConfig.STORY_PROMPT),
             Row.check(R.string.SolarStreamerMode, SolarConfig.STREAMER_MODE),
             Row.info(R.string.SolarStreamerInfo),
             Row.header(R.string.SolarSecurityHeader),
+            Row.check(R.string.SolarPhishingGuard, SolarConfig.PHISHING_GUARD),
+            Row.check(R.string.SolarAutoBan, SolarConfig.AUTO_BAN),
             Row.check(R.string.SolarLoginCodeGuard, SolarConfig.LOGIN_CODE_GUARD),
             Row.info(R.string.SolarLoginCodeInfo),
+            Row.header(R.string.SolarHiddenChatsHeader),
+            Row.check(R.string.SolarRevealHidden, SolarConfig.REVEAL_HIDDEN_CHATS),
+            DURESS_PIN,
+            Row.info(R.string.SolarDuressPinInfo),
             Row.header(R.string.SolarTextHeader),
             Row.check(R.string.SolarStripTracking, SolarConfig.STRIP_TRACKING),
             Row.check(R.string.SolarAntiCaps, SolarConfig.ANTI_CAPS),
+            Row.check(R.string.SolarHideDisclaimers, SolarConfig.HIDE_DISCLAIMERS),
             Row.check(R.string.SolarTextReplacements, SolarConfig.TEXT_REPLACEMENTS),
+            REPLACEMENTS,
             Row.info(0),
             Row.header(R.string.SolarInterfaceHeader),
             Row.check(R.string.SolarStreaks, SolarConfig.STREAKS),
+            Row.check(R.string.SolarRadar, SolarConfig.ACTIVITY_RADAR),
+            RADAR_LOG,
             Row.check(R.string.SolarOnlineAlerts, SolarConfig.ONLINE_ALERTS),
             Row.check(R.string.SolarHideBirthdays, SolarConfig.HIDE_BIRTHDAYS),
             Row.check(R.string.SolarHideGifts, SolarConfig.HIDE_GIFTS),
@@ -91,12 +109,26 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             enableMaxAnonymity();
             return;
         }
+        if (row == REPLACEMENTS) {
+            SolarDialogs.editReplacements(this);
+            return;
+        }
+        if (row == RADAR_LOG) {
+            SolarDialogs.showRadarLog(this);
+            return;
+        }
+        if (row == DURESS_PIN) {
+            SolarDialogs.editDuressPin(this);
+            return;
+        }
         if (row.config() == null) {
             return;
         }
         ((TextCheckCell) view).setChecked(row.config().toggle());
         if (row.config() == SolarConfig.STREAMER_MODE && getParentActivity() != null) {
             FlagSecureReason.refresh(getParentActivity().getWindow());
+        } else if (row.config() == SolarConfig.REVEAL_HIDDEN_CHATS) {
+            SolarHiddenChats.refresh();
         } else if (row.config() == SolarConfig.STREAKS) {
             getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
         }
@@ -131,7 +163,7 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean partial) {
             Row row = ROWS[position];
-            boolean divider = position + 1 < ROWS.length && ROWS[position + 1].type() == TYPE_CHECK;
+            boolean divider = position + 1 < ROWS.length && (ROWS[position + 1].type() == TYPE_CHECK || ROWS[position + 1].type() == TYPE_TEXT);
             if (holder.itemView instanceof TextCheckCell cell) {
                 cell.setTextAndCheck(getString(row.text()), row.config().get(), divider);
             } else if (holder.itemView instanceof HeaderCell cell) {
@@ -142,7 +174,7 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
                 if (row == GHOST) {
                     cell.setTextAndIcon(getString(row.text()), R.drawable.ayu_ghost, true);
                 } else {
-                    cell.setText(getString(row.text()), false);
+                    cell.setText(getString(row.text()), divider);
                 }
             }
         }

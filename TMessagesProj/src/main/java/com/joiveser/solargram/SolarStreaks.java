@@ -25,18 +25,18 @@ public final class SolarStreaks {
     private static final int MIN_DAYS = 2;
     private static final ConcurrentHashMap<String, Streak> CACHE = new ConcurrentHashMap<>();
 
-    private record Streak(int current, int best, int outDay, int inDay, int streakDay) {
+    private record Streak(int current, int best, int outDay, int inDay, int streakDay, boolean pinned) {
         static Streak parse(String value) {
             try {
                 String[] parts = value.split(",");
-                return new Streak(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3]), Integer.parseInt(parts[4]));
+                return new Streak(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3]), Integer.parseInt(parts[4]), parts.length > 5 && parts[5].equals("1"));
             } catch (RuntimeException e) {
-                return new Streak(0, 0, 0, 0, 0);
+                return new Streak(0, 0, 0, 0, 0, false);
             }
         }
 
         String serialize() {
-            return current + "," + best + "," + outDay + "," + inDay + "," + streakDay;
+            return current + "," + best + "," + outDay + "," + inDay + "," + streakDay + (pinned ? ",1" : ",0");
         }
     }
 
@@ -59,7 +59,7 @@ public final class SolarStreaks {
         return (int) LocalDate.now().toEpochDay();
     }
 
-    private static boolean isEligible(int account, long dialogId) {
+    static boolean isEligible(int account, long dialogId) {
         if (dialogId == UserConfig.getInstance(account).getClientUserId() || DialogObject.isEncryptedDialog(dialogId)) {
             return false;
         }
@@ -93,15 +93,37 @@ public final class SolarStreaks {
             int current = updated.current();
             int streakDay = updated.streakDay();
             if (outDay == day && inDay == day && streakDay < day) {
-                current = streakDay == day - 1 ? current + 1 : 1;
+                current = streakDay == day - 1 || updated.pinned() ? current + 1 : 1;
                 streakDay = day;
             }
-            updated = new Streak(current, Math.max(updated.best(), current), outDay, inDay, streakDay);
+            updated = new Streak(current, Math.max(updated.best(), current), outDay, inDay, streakDay, updated.pinned());
         }
         if (!updated.equals(streak)) {
-            CACHE.put(key, updated);
-            preferences().edit().putString(key, updated.serialize()).apply();
+            store(key, updated);
         }
+    }
+
+    private static void store(String key, Streak streak) {
+        CACHE.put(key, streak);
+        preferences().edit().putString(key, streak.serialize()).apply();
+    }
+
+    private static boolean isActive(Streak streak) {
+        return streak.current() > 0 && (streak.pinned() || streak.streakDay() >= today() - 1);
+    }
+
+    static int days(int account, long dialogId) {
+        Streak streak = load(key(account, dialogId));
+        return isActive(streak) ? streak.current() : 0;
+    }
+
+    /** Zero days resets the streak. */
+    static void set(int account, long dialogId, int days, boolean pinned) {
+        String key = key(account, dialogId);
+        Streak streak = load(key);
+        int today = today();
+        store(key, days <= 0 ? new Streak(0, 0, 0, 0, 0, false)
+                : new Streak(days, Math.max(streak.best(), days), today, today, today, pinned));
     }
 
     /** Adds "🔥5" to a chat's name in the chat list. */
@@ -110,7 +132,7 @@ public final class SolarStreaks {
             return name;
         }
         Streak streak = load(key(account, dialogId));
-        if (streak.current() < MIN_DAYS || streak.streakDay() < today() - 1) {
+        if (streak.current() < MIN_DAYS || !isActive(streak)) {
             return name;
         }
         return TextUtils.concat(name, " 🔥" + streak.current());

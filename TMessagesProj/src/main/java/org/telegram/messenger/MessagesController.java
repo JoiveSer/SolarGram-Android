@@ -20995,6 +20995,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     } else if (baseUpdate instanceof TL_update.TL_updatePendingJoinRequests) {
                         TL_update.TL_updatePendingJoinRequests update = (TL_update.TL_updatePendingJoinRequests) baseUpdate;
                         getMemberRequestsController().onPendingRequestsUpdated(update);
+                        com.joiveser.solargram.SolarAutoBan.observeJoinRequests(currentAccount, update);
                     } else if (baseUpdate instanceof TL_update.TL_updateSavedRingtones) {
                         getMediaDataController().ringtoneDataStore.loadUserRingtones(true);
                     } else if (baseUpdate instanceof TL_update.TL_updateTranscribeAudio) {
@@ -22190,6 +22191,7 @@ public class MessagesController extends BaseController implements NotificationCe
         boolean hasNotOutMessage = false;
         if (!scheduled && !quickReplies && !welcomeMessages) {
             com.joiveser.solargram.SolarStreaks.observe(currentAccount, dialogId, messages);
+            com.joiveser.solargram.SolarAutoBan.observeMessages(currentAccount, dialogId, messages);
             for (int a = 0; a < messages.size(); a++) {
                 MessageObject message = messages.get(a);
                 if (MessageHelper.getInstance(currentAccount).isBlockedOrFiltered(message)) {
@@ -22676,6 +22678,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 for (int a = 0, N = allDialogs.size(); a < N; a++) {
                     final TLRPC.Dialog d = allDialogs.get(a);
+                    if (com.joiveser.solargram.SolarHiddenChats.hides(currentAccount, d.id)) {
+                        continue;
+                    }
                     final boolean isCommunity = d instanceof TLRPC.TL_dialogCommunity;
                     if (d instanceof TLRPC.TL_dialog || isCommunity) {
                         long dialogId = d.id;
@@ -22715,6 +22720,9 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         for (int a = 0, N = allDialogs.size(); a < N; a++) {
             TLRPC.Dialog d = allDialogs.get(a);
+            if (com.joiveser.solargram.SolarHiddenChats.hides(currentAccount, d.id)) {
+                continue;
+            }
             if (d instanceof TLRPC.TL_dialog) {
                 ArrayList<MessageObject> messageObjects = dialogMessage.get(d.id);
                 if (messageObjects != null) {

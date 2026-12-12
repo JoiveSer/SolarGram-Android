@@ -1088,6 +1088,9 @@ public class NotificationsController extends BaseController implements Notificat
                 if (NekoConfig.ignoreBlocked.Bool() && (getMessagesController().blockePeers.indexOfKey(messageObject.getFromChatId()) >= 0 || AyuFilter.isCustomFilteredPeer(messageObject.getFromChatId()))) {
                     continue;
                 }
+                if (com.joiveser.solargram.SolarHiddenChats.hides(currentAccount, messageObject.getDialogId())) {
+                    continue;
+                }
                 if (AyuFilter.isBlockedChannel(messageObject.getFromChatId())) {
                     continue;
                 }

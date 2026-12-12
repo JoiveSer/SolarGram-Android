@@ -2067,6 +2067,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                     message.append("\n\n");
                     message.append(getString(R.string.AreYouSureShareMyContactInfoBotUnblock));
                 }
+                message.append(com.joiveser.solargram.SolarOutgoing.phishingNotice(botUser));
                 builder.setMessage(message);
                 builder.setPositiveButton(getString(R.string.ShareContact), (di, i) -> {
                     status[0] = null;

@@ -19,7 +19,14 @@ public enum SolarConfig {
     ONLINE_ALERTS("presenceOnlineAlerts", false),
     HIDE_BIRTHDAYS("hideBirthdays", false),
     HIDE_GIFTS("hideGiftsUi", false),
-    HIDE_SIMILAR_CHANNELS("hideSimilarChannels", false);
+    HIDE_SIMILAR_CHANNELS("hideSimilarChannels", false),
+    NO_FORWARDS("outgoingNoForwards", false),
+    STORY_PROMPT("suggestGhostModeBeforeViewingStory", false),
+    PHISHING_GUARD("phishingGuard", true),
+    HIDE_DISCLAIMERS("stripForeignAgentDisclaimer", false),
+    ACTIVITY_RADAR("activityRadarEnabled", false),
+    AUTO_BAN("channelAutoBanEnabled", false),
+    REVEAL_HIDDEN_CHATS("hiddenChatsRevealed", false);
 
     private static SharedPreferences preferences;
 
@@ -56,5 +63,13 @@ public enum SolarConfig {
     public void set(boolean updated) {
         value = updated;
         preferences().edit().putBoolean(key, updated).apply();
+    }
+
+    static String getText(String key) {
+        return preferences().getString(key, "");
+    }
+
+    static void setText(String key, String text) {
+        preferences().edit().putString(key, text).apply();
     }
 }

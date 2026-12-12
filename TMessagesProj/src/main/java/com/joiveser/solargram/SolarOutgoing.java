@@ -4,6 +4,7 @@ import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.net.Uri;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -13,6 +14,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -37,6 +39,7 @@ public final class SolarOutgoing {
 
     private static final long TELEGRAM_SERVICE_ID = 777000L;
     private static final int CODE_LIFETIME_SECONDS = 15 * 60;
+    static final String CUSTOM_REPLACEMENTS_KEY = "customTextReplacements";
 
     private static final Set<String> TRACKING_PARAMS = Set.of(
             "fbclid", "gclid", "dclid", "msclkid", "twclid", "yclid", "ysclid",
@@ -48,6 +51,8 @@ public final class SolarOutgoing {
     private static final Pattern LOGIN_CODE = Pattern.compile("(?<!\\d)\\d{5}(?!\\d)");
     private static final Pattern REPLACEMENT = Pattern.compile(":shrug:|:lenny:|:tableflip:|:unflip:|:disapprove:|:check:|:cross:|:tm:|<-->|-->|<--|!=");
     private static final Map<String, String> REPLACEMENTS = new HashMap<>();
+    private static final Pattern DISCLAIMER = Pattern.compile("(?:^|\\n+)[ \\t]*(?:18\\+[ \\t]+)?ДАННОЕ[ \\t]+СООБЩЕНИЕ[ \\t]*\\([ \\t]*МАТЕРИАЛ[ \\t]*\\)[ \\t]+СОЗДАНО[ \\t]+И[ \\t]*(?:\\([ \\t]*ИЛИ[ \\t]*\\)[ \\t]*)?РАСПРОСТРАНЕНО[^\\n]{0,480}?ИНОСТРАННОГО[ \\t]+АГЕНТА\\.?[ \\t]*(?=\\n|$)",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
     static {
         REPLACEMENTS.put(":shrug:", "¯\\_(ツ)_/¯");
@@ -73,6 +78,45 @@ public final class SolarOutgoing {
     private SolarOutgoing() {
     }
 
+    /** Asks Telegram to forbid forwarding and saving the message. Works only in chats where the server supports it. */
+    public static void applyNoForwards(int account, TLObject request) {
+        if (!SolarConfig.NO_FORWARDS.get()) {
+            return;
+        }
+        if (request instanceof TLRPC.TL_messages_sendMessage message) {
+            message.noforwards |= !isSelf(account, message.peer);
+        } else if (request instanceof TLRPC.TL_messages_sendMedia media) {
+            media.noforwards |= !isSelf(account, media.peer);
+        } else if (request instanceof TLRPC.TL_messages_sendMultiMedia album) {
+            album.noforwards |= !isSelf(account, album.peer);
+        }
+    }
+
+    private static boolean isSelf(int account, TLRPC.InputPeer peer) {
+        return peer instanceof TLRPC.TL_inputPeerSelf || peer != null && peer.user_id != 0 && peer.user_id == UserConfig.getInstance(account).getClientUserId();
+    }
+
+    /** The text added to the "share your phone number" question when the other side is not verified. */
+    public static String phishingNotice(TLRPC.User user) {
+        return user == null || user.verified || !SolarConfig.PHISHING_GUARD.get() ? "" : "\n\n" + getString(R.string.SolarPhishingNotice);
+    }
+
+    /** Every hidden char becomes a word joiner, so the length and the entity offsets stay the same. */
+    public static CharSequence hideDisclaimer(CharSequence text) {
+        if (text == null || text.length() < 32 || !SolarConfig.HIDE_DISCLAIMERS.get()) {
+            return text;
+        }
+        Matcher matcher = DISCLAIMER.matcher(text);
+        SpannableStringBuilder result = null;
+        while (matcher.find()) {
+            if (result == null) {
+                result = new SpannableStringBuilder(text);
+            }
+            result.replace(matcher.start(), matcher.end(), "\u2060".repeat(matcher.end() - matcher.start()));
+        }
+        return result == null ? text : result;
+    }
+
     /** Returns true when the message was held back; {@code resend} sends it after the user confirms. */
     public static boolean intercept(int account, SendMessagesHelper.SendMessageParams params, Runnable resend) {
         if (params.solarProcessed || params.retryMessageObject != null || isForward(params)) {
@@ -81,6 +125,7 @@ public final class SolarOutgoing {
         String code = SolarConfig.LOGIN_CODE_GUARD.get() && params.peer != UserConfig.getInstance(account).getClientUserId()
                 ? findLeakedLoginCode(account, params.message, params.caption) : null;
         if (code != null) {
+            SolarRadar.record("SolarGram", getString(R.string.SolarLoginCodeTitle));
             AndroidUtilities.runOnUIThread(() -> askToSend(code, params, () -> {
                 process(params);
                 resend.run();
@@ -199,12 +244,34 @@ public final class SolarOutgoing {
             text = antiCaps(text, entities);
         }
         if (SolarConfig.TEXT_REPLACEMENTS.get()) {
+            text = applyCustomReplacements(text, entities);
             BitSet locked = lockedOffsets(text, entities);
             List<Edit> edits = new ArrayList<>();
             Matcher matcher = REPLACEMENT.matcher(text);
             while (matcher.find()) {
                 if (!locked.get(matcher.start())) {
                     edits.add(new Edit(matcher.start(), matcher.end(), REPLACEMENTS.get(matcher.group())));
+                }
+            }
+            text = apply(edits, text, entities);
+        }
+        return text;
+    }
+
+    /** One "what => with what" rule per line, as on Windows. */
+    private static String applyCustomReplacements(String text, ArrayList<TLRPC.MessageEntity> entities) {
+        for (String line : SolarConfig.getText(CUSTOM_REPLACEMENTS_KEY).split("\n")) {
+            int separator = line.indexOf("=>");
+            String from = separator <= 0 ? "" : line.substring(0, separator).trim();
+            if (from.isEmpty()) {
+                continue;
+            }
+            String to = line.substring(separator + 2).trim();
+            BitSet locked = lockedOffsets(text, entities);
+            List<Edit> edits = new ArrayList<>();
+            for (int start = text.indexOf(from); start >= 0; start = text.indexOf(from, start + from.length())) {
+                if (!locked.get(start)) {
+                    edits.add(new Edit(start, start + from.length(), to));
                 }
             }
             text = apply(edits, text, entities);

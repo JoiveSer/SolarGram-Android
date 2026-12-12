@@ -1,0 +1,188 @@
+package com.joiveser.solargram;
+
+import static org.telegram.messenger.AndroidUtilities.dp;
+import static org.telegram.messenger.LocaleController.getString;
+
+import android.content.Context;
+import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.widget.FrameLayout;
+
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.LayoutHelper;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/** Dialogs shared by the SolarGram settings and the profile menu. */
+public final class SolarDialogs {
+
+    private SolarDialogs() {
+    }
+
+    private static EditTextBoldCursor createInput(Context context, String value, String hint, int inputType) {
+        EditTextBoldCursor input = new EditTextBoldCursor(context);
+        input.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+        input.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
+        input.setHintTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
+        input.setHandlesColor(Theme.getColor(Theme.key_chat_TextSelectionCursor));
+        input.setBackground(null);
+        input.setLineColors(Theme.getColor(Theme.key_windowBackgroundWhiteInputField), Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated), Theme.getColor(Theme.key_text_RedRegular));
+        input.setInputType(inputType);
+        input.setMaxLines(8);
+        input.setHint(hint);
+        input.setPadding(0, 0, 0, dp(6));
+        input.setText(value);
+        input.setSelection(input.length());
+        return input;
+    }
+
+    private static FrameLayout wrap(Context context, EditTextBoldCursor input) {
+        FrameLayout container = new FrameLayout(context);
+        container.addView(input, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 24, 8, 24, 0));
+        return container;
+    }
+
+    private static void toast(BaseFragment fragment, String text) {
+        if (BulletinFactory.canShowBulletin(fragment)) {
+            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.contact_check, text).show();
+        }
+    }
+
+    public static void editReplacements(BaseFragment fragment) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        EditTextBoldCursor input = createInput(context, SolarConfig.getText(SolarOutgoing.CUSTOM_REPLACEMENTS_KEY), "спс => спасибо",
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setSingleLine(false);
+        fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.SolarCustomReplacements))
+                .setMessage(getString(R.string.SolarCustomReplacementsInfo))
+                .setView(wrap(context, input))
+                .setPositiveButton(getString(R.string.Save), (dialog, which) -> SolarConfig.setText(SolarOutgoing.CUSTOM_REPLACEMENTS_KEY, input.getText().toString()))
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .create());
+    }
+
+    public static void editDuressPin(BaseFragment fragment) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        // The lock screen checks a PIN as soon as four digits are typed.
+        EditTextBoldCursor input = createInput(context, "", "0000", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.SolarDuressPin))
+                .setMessage(getString(R.string.SolarDuressPinInfo))
+                .setView(wrap(context, input))
+                .setPositiveButton(getString(R.string.Save), (dialog, which) -> {
+                    String pin = input.getText().toString();
+                    if (pin.length() == 4) {
+                        SolarHiddenChats.setDuressPin(pin);
+                        toast(fragment, getString(R.string.SolarDuressPinSaved));
+                    } else {
+                        toast(fragment, getString(R.string.SolarDuressPinLength));
+                    }
+                })
+                .setNegativeButton(getString(R.string.Cancel), null);
+        if (SolarHiddenChats.hasDuressPin()) {
+            builder.setNeutralButton(getString(R.string.Delete), (dialog, which) -> SolarHiddenChats.setDuressPin(""));
+        }
+        fragment.showDialog(builder.create());
+    }
+
+    public static void showRadarLog(BaseFragment fragment) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        String log = SolarRadar.describe();
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.SolarRadarLog))
+                .setMessage(log.isEmpty() ? getString(R.string.SolarRadarEmpty) : log)
+                .setPositiveButton(getString(R.string.OK), null);
+        if (!log.isEmpty()) {
+            builder.setNeutralButton(getString(R.string.SolarRadarClear), (dialog, which) -> SolarRadar.clear());
+        }
+        fragment.showDialog(builder.create());
+    }
+
+    /** Everything SolarGram can do with one chat; opened from the profile menu. */
+    public static void showPeerMenu(BaseFragment fragment, int account, long dialogId) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        List<CharSequence> titles = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+
+        boolean hidden = SolarPeers.HIDDEN_CHATS.contains(account, dialogId);
+        titles.add(getString(hidden ? R.string.SolarUnhideChat : R.string.SolarHideChat));
+        actions.add(() -> {
+            boolean hides = SolarPeers.HIDDEN_CHATS.toggle(account, dialogId);
+            SolarHiddenChats.refresh();
+            if (hides) {
+                toast(fragment, getString(R.string.SolarChatHidden));
+            }
+        });
+        if (SolarStreaks.isEligible(account, dialogId)) {
+            titles.add(getString(R.string.SolarEditStreak));
+            actions.add(() -> editStreak(fragment, account, dialogId));
+        }
+        TLRPC.User user = dialogId > 0 ? MessagesController.getInstance(account).getUser(dialogId) : null;
+        if (user != null && !user.bot) {
+            boolean banned = SolarPeers.AUTO_BAN.contains(account, dialogId);
+            titles.add(getString(R.string.SolarAutoBan) + (banned ? " ✓" : ""));
+            actions.add(() -> {
+                boolean added = SolarPeers.AUTO_BAN.toggle(account, dialogId);
+                if (added) {
+                    SolarConfig.AUTO_BAN.set(true);
+                }
+                toast(fragment, getString(added ? R.string.SolarListAdded : R.string.SolarListRemoved));
+            });
+        }
+        fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle("SolarGram")
+                .setItems(titles.toArray(new CharSequence[0]), (dialog, which) -> actions.get(which).run())
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .create());
+    }
+
+    private static void editStreak(BaseFragment fragment, int account, long dialogId) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        int days = SolarStreaks.days(account, dialogId);
+        EditTextBoldCursor input = createInput(context, days > 0 ? Integer.toString(days) : "", getString(R.string.SolarStreakHint), InputType.TYPE_CLASS_NUMBER);
+        Consumer<Boolean> save = pinned -> {
+            int value;
+            try {
+                value = Math.min(Integer.parseInt(input.getText().toString()), 99_999);
+            } catch (NumberFormatException e) {
+                return;
+            }
+            SolarStreaks.set(account, dialogId, value, pinned);
+            NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dialogsNeedReload, true);
+        };
+        fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.SolarEditStreak))
+                .setView(wrap(context, input))
+                .setPositiveButton(getString(R.string.Save), (dialog, which) -> save.accept(false))
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .setNeutralButton(getString(R.string.SolarStreakPin), (dialog, which) -> save.accept(true))
+                .create());
+    }
+}

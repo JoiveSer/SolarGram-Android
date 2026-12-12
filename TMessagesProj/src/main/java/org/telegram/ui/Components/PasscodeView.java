@@ -950,7 +950,11 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
                 onPasscodeError();
                 return;
             }
-            if (!PasscodeHelper.checkPasscode((Activity) getContext(), password) && !SharedConfig.checkPasscode(password)) {
+            boolean unlocked = PasscodeHelper.checkPasscode((Activity) getContext(), password) || SharedConfig.checkPasscode(password);
+            boolean duress = !unlocked && com.joiveser.solargram.SolarHiddenChats.isDuressPin(password);
+            if (unlocked || duress) {
+                com.joiveser.solargram.SolarHiddenChats.setDecoy(duress);
+            } else {
                 SharedConfig.increaseBadPasscodeTries();
                 if (SharedConfig.passcodeRetryInMs > 0) {
                     checkRetryTextView();

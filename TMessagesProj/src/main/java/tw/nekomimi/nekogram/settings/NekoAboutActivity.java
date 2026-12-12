@@ -28,6 +28,7 @@ public class NekoAboutActivity extends BaseNekoSettingsActivity {
             new Credit("NagramX", "https://github.com/risin42/NagramX", R.string.SolarCreditNagramX),
             new Credit("Telegram for Android", "https://github.com/TelegramMessenger/Telegram-Android", R.string.SolarCreditTelegram),
             new Credit("AyuGram", "https://github.com/AyuGram/AyuGram4A", R.string.SolarCreditAyuGram),
+            new Credit("Partisan Telegram / Vartagram", "https://github.com/wrwrabbit/tdesktop", R.string.SolarCreditPartisan),
             new Credit("SereinGram", "https://github.com/eltavine/SereinGram", R.string.SolarCreditSerein),
             new Credit("Ghostgram", "https://github.com/ichmagmaus111/GhostgramPC", R.string.SolarCreditGhostgram),
             new Credit("LuxuryGram", "https://github.com/GofMan5/LuxuryGram", R.string.SolarCreditLuxury),

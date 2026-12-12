@@ -957,6 +957,7 @@ public class MessageHelper extends BaseController {
 
     public static CharSequence zalgoFilter(CharSequence text) {
         if (TextUtils.isEmpty(text)) return "";
+        text = com.joiveser.solargram.SolarOutgoing.hideDisclaimer(text);
         if (!NaConfig.INSTANCE.getZalgoFilter().Bool()) return text;
         if (text.length() < 4 || text.length() > 2048) return text;
         if (!ZALGO_PATTERN.matcher(text).find()) return text;

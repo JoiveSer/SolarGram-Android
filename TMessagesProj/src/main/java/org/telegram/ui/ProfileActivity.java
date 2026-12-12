@@ -648,6 +648,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int clear_cache = 104;
     private final static int add_to_folder = 105;
     private final static int shadow_ban = 107;
+    private final static int solar_menu = 108;
 
     private Rect rect = new Rect();
 
@@ -2625,6 +2626,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     finishFragment();
                 } else if (id == block_contact) {
                     onBlockContactClicked(false);
+                } else if (id == solar_menu) {
+                    com.joiveser.solargram.SolarDialogs.showPeerMenu(ProfileActivity.this, currentAccount, getDialogId());
                 } else if (id == shadow_ban) {
                     onShadowBanClicked();
                 } else if (id == add_contact) {
@@ -12768,6 +12771,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         if (false && isPeerNoForwards()) {
             otherItem.hideSubItem(gallery_menu_save);
+        }
+
+        if (!selfUser && !myProfile && topicId == 0) {
+            otherItem.addSubItem(solar_menu, R.drawable.ayu_ghost, "SolarGram");
         }
 
         if (userId != 0 && !isBot && !myProfile) {
