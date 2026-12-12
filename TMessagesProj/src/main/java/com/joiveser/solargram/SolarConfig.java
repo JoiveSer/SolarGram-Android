@@ -15,7 +15,11 @@ public enum SolarConfig {
     STRIP_TRACKING("stripTrackingOnSend", true),
     ANTI_CAPS("antiCapsEnabled", false),
     TEXT_REPLACEMENTS("textReplacementsEnabled", true),
-    STREAKS("chatStreaksEnabled", true);
+    STREAKS("chatStreaksEnabled", true),
+    ONLINE_ALERTS("presenceOnlineAlerts", false),
+    HIDE_BIRTHDAYS("hideBirthdays", false),
+    HIDE_GIFTS("hideGiftsUi", false),
+    HIDE_SIMILAR_CHANNELS("hideSimilarChannels", false);
 
     private static SharedPreferences preferences;
 
@@ -45,8 +49,12 @@ public enum SolarConfig {
 
     public boolean toggle() {
         boolean updated = !get();
+        set(updated);
+        return updated;
+    }
+
+    public void set(boolean updated) {
         value = updated;
         preferences().edit().putBoolean(key, updated).apply();
-        return updated;
     }
 }

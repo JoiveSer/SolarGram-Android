@@ -14,7 +14,9 @@ import org.telegram.messenger.R;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Components.BulletinFactory;
 
+import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.settings.BaseNekoSettingsActivity;
 import tw.nekomimi.nekogram.settings.GhostModeActivity;
 import tw.nekomimi.nekogram.ui.cells.HeaderCell;
@@ -38,8 +40,11 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
 
     private static final Row GHOST = new Row(TYPE_TEXT, R.string.SolarGhostMode, null);
 
+    private static final Row MAX_ANONYMITY = new Row(TYPE_TEXT, R.string.SolarMaxAnonymity, null);
+
     private static final Row[] ROWS = {
             GHOST,
+            MAX_ANONYMITY,
             Row.info(0),
             Row.header(R.string.SolarPrivacyHeader),
             Row.check(R.string.SolarAlwaysOnline, SolarConfig.ALWAYS_ONLINE),
@@ -55,7 +60,12 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.check(R.string.SolarAntiCaps, SolarConfig.ANTI_CAPS),
             Row.check(R.string.SolarTextReplacements, SolarConfig.TEXT_REPLACEMENTS),
             Row.info(0),
+            Row.header(R.string.SolarInterfaceHeader),
             Row.check(R.string.SolarStreaks, SolarConfig.STREAKS),
+            Row.check(R.string.SolarOnlineAlerts, SolarConfig.ONLINE_ALERTS),
+            Row.check(R.string.SolarHideBirthdays, SolarConfig.HIDE_BIRTHDAYS),
+            Row.check(R.string.SolarHideGifts, SolarConfig.HIDE_GIFTS),
+            Row.check(R.string.SolarHideSimilarChannels, SolarConfig.HIDE_SIMILAR_CHANNELS),
             Row.info(0),
     };
 
@@ -77,6 +87,10 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new GhostModeActivity());
             return;
         }
+        if (row == MAX_ANONYMITY) {
+            enableMaxAnonymity();
+            return;
+        }
         if (row.config() == null) {
             return;
         }
@@ -86,6 +100,21 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
         } else if (row.config() == SolarConfig.STREAKS) {
             getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
         }
+    }
+
+    /** The same set as on iOS. */
+    private void enableMaxAnonymity() {
+        NekoConfig.sendReadMessagePackets.setConfigBool(false);
+        NekoConfig.sendReadStoriesPackets.setConfigBool(false);
+        NekoConfig.sendOnlinePackets.setConfigBool(false);
+        NekoConfig.sendUploadProgress.setConfigBool(false);
+        NekoConfig.sendOfflinePacketAfterOnline.setConfigBool(false);
+        NekoConfig.disableLinkPreviewByDefault.setConfigBool(true);
+        NekoConfig.skipOpenLinkConfirm.setConfigBool(false);
+        SolarConfig.ALWAYS_ONLINE.set(false);
+        SolarConfig.RELAY_CALLS.set(true);
+        listAdapter.notifyItemRangeChanged(0, rowCount);
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, getString(R.string.SolarMaxAnonymityDone)).show();
     }
 
     @Override
@@ -110,7 +139,11 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             } else if (holder.itemView instanceof TextInfoPrivacyCell cell) {
                 cell.setText(row.text() == 0 ? null : getString(row.text()));
             } else if (holder.itemView instanceof TextCell cell) {
-                cell.setTextAndIcon(getString(row.text()), R.drawable.ayu_ghost, false);
+                if (row == GHOST) {
+                    cell.setTextAndIcon(getString(row.text()), R.drawable.ayu_ghost, true);
+                } else {
+                    cell.setText(getString(row.text()), false);
+                }
             }
         }
 

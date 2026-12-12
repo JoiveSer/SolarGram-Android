@@ -25,4 +25,19 @@
     <string name="SolarLoginCodeText">A mensagem contém um código de login recente (%1$s). Nunca compartilhe esses códigos com ninguém, nem com o suporte do Telegram.\n\nEnviar mesmo assim?</string>
     <string name="SolarSendAnyway">Enviar mesmo assim</string>
     <string name="SolarStreaks">Sequências nos chats</string>
+    <string name="SolarMaxAnonymity">🛡 Ativar anonimato máximo</string>
+    <string name="SolarMaxAnonymityDone">O anonimato máximo está ativado</string>
+    <string name="SolarInterfaceHeader">Interface</string>
+    <string name="SolarOnlineAlerts">Avisar quando um contato ficar online</string>
+    <string name="SolarContactOnline">🟢 %1$s está online</string>
+    <string name="SolarHideBirthdays">Ocultar aniversários</string>
+    <string name="SolarHideGifts">Ocultar presentes</string>
+    <string name="SolarHideSimilarChannels">Ocultar canais semelhantes</string>
+    <string name="SolarCreditSerein">Remoção de rastreadores dos links, ocultação de dados pessoais no modo streamer, espaços entre texto CJK e latino.</string>
+    <string name="SolarCreditGhostgram">Sempre online, encaminhar sem o autor, Anti-Caps.</string>
+    <string name="SolarCreditLuxury">Chamadas pelos servidores do Telegram, confirmação de chamada, repetição de mensagem.</string>
+    <string name="SolarCreditKotatogram">Substituições de texto.</string>
+    <string name="SolarCreditEntinygram">Log de presença dos contatos.</string>
+    <string name="SolarCreditNFGram">Contadores exatos, ocultar aniversários, presentes e canais semelhantes.</string>
+    <string name="SolarCreditDecoder">Proteção contra o envio de código de login.</string>
 </resources>

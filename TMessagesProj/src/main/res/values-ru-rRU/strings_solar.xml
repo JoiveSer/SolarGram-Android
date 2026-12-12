@@ -25,4 +25,19 @@
     <string name="SolarLoginCodeText">В сообщении есть недавний код входа (%1$s). Никому не сообщайте такие коды, даже поддержке Telegram.\n\nВсё равно отправить?</string>
     <string name="SolarSendAnyway">Всё равно отправить</string>
     <string name="SolarStreaks">Огоньки в чатах</string>
+    <string name="SolarMaxAnonymity">🛡 Включить максимальную анонимность</string>
+    <string name="SolarMaxAnonymityDone">Максимальная анонимность включена</string>
+    <string name="SolarInterfaceHeader">Интерфейс</string>
+    <string name="SolarOnlineAlerts">Уведомлять, когда контакт в сети</string>
+    <string name="SolarContactOnline">🟢 %1$s в сети</string>
+    <string name="SolarHideBirthdays">Скрывать дни рождения</string>
+    <string name="SolarHideGifts">Скрывать подарки</string>
+    <string name="SolarHideSimilarChannels">Скрывать похожие каналы</string>
+    <string name="SolarCreditSerein">Очистка ссылок от трекеров, маскировка в режиме стримера, пробелы между иероглифами и латиницей.</string>
+    <string name="SolarCreditGhostgram">Вечный онлайн, пересылка без автора, Anti-Caps.</string>
+    <string name="SolarCreditLuxury">Звонки через серверы Telegram, подтверждение звонков, повтор сообщения.</string>
+    <string name="SolarCreditKotatogram">Автозамены в тексте.</string>
+    <string name="SolarCreditEntinygram">Журнал присутствия контактов.</string>
+    <string name="SolarCreditNFGram">Точные счётчики, скрытие дней рождения, подарков и похожих каналов.</string>
+    <string name="SolarCreditDecoder">Защита от отправки кода входа.</string>
 </resources>

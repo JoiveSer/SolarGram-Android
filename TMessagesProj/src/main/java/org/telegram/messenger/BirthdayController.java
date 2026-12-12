@@ -141,7 +141,7 @@ public class BirthdayController {
     }
 
     public BirthdayState getState() {
-        if (state == null)
+        if (state == null || com.joiveser.solargram.SolarConfig.HIDE_BIRTHDAYS.get())
             return null;
         if (hiddenDays.contains(state.todayKey))
             return null;
@@ -294,6 +294,7 @@ public class BirthdayController {
     }
 
     public static boolean isToday(TLRPC.UserFull userFull) {
+        if (com.joiveser.solargram.SolarConfig.HIDE_BIRTHDAYS.get()) return false;
         if (userFull == null) return false;
         return isToday(userFull.birthday) && !UserObject.areGiftsDisabled(userFull);
     }

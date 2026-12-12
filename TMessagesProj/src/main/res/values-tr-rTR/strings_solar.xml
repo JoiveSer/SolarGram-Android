@@ -25,4 +25,19 @@
     <string name="SolarLoginCodeText">Mesajda yakın zamanda alınmış bir giriş kodu var (%1$s). Bu kodları kimseyle, Telegram desteğiyle bile paylaşmayın.\n\nYine de gönderilsin mi?</string>
     <string name="SolarSendAnyway">Yine de gönder</string>
     <string name="SolarStreaks">Sohbet serileri</string>
+    <string name="SolarMaxAnonymity">🛡 Maksimum anonimliği aç</string>
+    <string name="SolarMaxAnonymityDone">Maksimum anonimlik açık</string>
+    <string name="SolarInterfaceHeader">Arayüz</string>
+    <string name="SolarOnlineAlerts">Bir kişi çevrimiçi olunca bildir</string>
+    <string name="SolarContactOnline">🟢 %1$s çevrimiçi</string>
+    <string name="SolarHideBirthdays">Doğum günlerini gizle</string>
+    <string name="SolarHideGifts">Hediyeleri gizle</string>
+    <string name="SolarHideSimilarChannels">Benzer kanalları gizle</string>
+    <string name="SolarCreditSerein">Bağlantılardaki izleyicileri temizleme, yayıncı modunda kişisel verileri gizleme, CJK ve Latin metin arasına boşluk.</string>
+    <string name="SolarCreditGhostgram">Her zaman çevrimiçi, yazar belirtmeden iletme, Anti-Caps.</string>
+    <string name="SolarCreditLuxury">Telegram sunucuları üzerinden aramalar, arama onayı, mesajı tekrarlama.</string>
+    <string name="SolarCreditKotatogram">Metin değiştirmeleri.</string>
+    <string name="SolarCreditEntinygram">Kişilerin çevrimiçi durum günlüğü.</string>
+    <string name="SolarCreditNFGram">Kesin sayaçlar, doğum günlerini, hediyeleri ve benzer kanalları gizleme.</string>
+    <string name="SolarCreditDecoder">Giriş kodu gönderilmesine karşı koruma.</string>
 </resources>

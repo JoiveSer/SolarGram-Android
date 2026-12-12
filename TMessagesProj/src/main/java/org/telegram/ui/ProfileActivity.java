@@ -11082,7 +11082,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     idDcRow = rowCount++;
                 }
                 if (userInfo != null) {
-                    if (userInfo.birthday != null) {
+                    if (userInfo.birthday != null && !com.joiveser.solargram.SolarConfig.HIDE_BIRTHDAYS.get()) {
                         birthdayRow = rowCount++;
                     }
                     if (userInfo.business_work_hours != null) {

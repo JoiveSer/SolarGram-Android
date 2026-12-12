@@ -20228,6 +20228,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                 LastSeenHelper.saveLastSeen(update.user_id, lastSeen);
                             }
                         }
+                        com.joiveser.solargram.SolarRadar.onStatus(currentAccount, currentUser, update.status);
                         if (currentUser != null) {
                             currentUser.id = update.user_id;
                             currentUser.status = update.status;
