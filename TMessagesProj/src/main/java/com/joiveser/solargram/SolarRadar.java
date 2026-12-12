@@ -65,11 +65,11 @@ public final class SolarRadar {
         return text == null ? "" : text.replace(SEPARATOR, ' ').replace('\n', ' ').replace('\r', ' ');
     }
 
-    public static void record(String title, String details) {
-        record(title, details, 0);
+    public static void logEvent(String title, String details) {
+        logEvent(title, details, 0);
     }
 
-    private static synchronized void record(String title, String details, long userId) {
+    private static synchronized void logEvent(String title, String details, long userId) {
         if (!SolarConfig.ACTIVITY_RADAR.get()) {
             return;
         }
@@ -124,7 +124,7 @@ public final class SolarRadar {
             return;
         }
         String name = UserObject.getUserName(user);
-        record(name, getString(isOnline ? R.string.SolarRadarOnline : R.string.SolarRadarOffline), user.id);
+        logEvent(name, getString(isOnline ? R.string.SolarRadarOnline : R.string.SolarRadarOffline), user.id);
         if (!alert && !watched || !isOnline || account != UserConfig.selectedAccount || ApplicationLoader.mainInterfacePaused
                 || SolarHiddenChats.hides(account, user.id)) {
             return;

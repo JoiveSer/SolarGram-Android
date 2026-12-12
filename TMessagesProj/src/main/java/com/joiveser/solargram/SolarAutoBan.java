@@ -92,7 +92,7 @@ public final class SolarAutoBan {
         ConnectionsManager.getInstance(account).sendRequest(request, (response, error) -> {
             if (response instanceof TLRPC.Updates updates) {
                 controller.processUpdates(updates, false);
-                SolarRadar.record(chat.title, formatString(R.string.SolarAutoBanned, UserObject.getUserName(user)));
+                SolarRadar.logEvent(chat.title, formatString(R.string.SolarAutoBanned, UserObject.getUserName(user)));
             }
         });
     }

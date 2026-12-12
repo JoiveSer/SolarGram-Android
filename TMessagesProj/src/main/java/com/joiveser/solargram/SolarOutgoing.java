@@ -125,7 +125,7 @@ public final class SolarOutgoing {
         String code = SolarConfig.LOGIN_CODE_GUARD.get() && params.peer != UserConfig.getInstance(account).getClientUserId()
                 ? findLeakedLoginCode(account, params.message, params.caption) : null;
         if (code != null) {
-            SolarRadar.record("SolarGram", getString(R.string.SolarLoginCodeTitle));
+            SolarRadar.logEvent("SolarGram", getString(R.string.SolarLoginCodeTitle));
             AndroidUtilities.runOnUIThread(() -> askToSend(code, params, () -> {
                 process(params);
                 resend.run();
