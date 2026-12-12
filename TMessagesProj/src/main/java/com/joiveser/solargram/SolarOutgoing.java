@@ -14,6 +14,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessageChatArguments;
 import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
@@ -160,8 +161,15 @@ public final class SolarOutgoing {
         if (user != null && user.bot) {
             return;
         }
-        long size = params.path == null ? 0 : new File(params.path).length();
-        int delay = 12 + (int) Math.max(6, Math.ceil(size / 1024.0 / 1024.0 * 0.7)) + 1;
+        int delay = 12;
+        // A new file needs time for its upload; one that Telegram already has does not.
+        if (params.photo != null && params.photo.id == 0 || params.document != null && params.document.id == 0) {
+            long size = params.path == null ? 0 : new File(params.path).length();
+            delay += (int) Math.max(6, Math.ceil(size / 1024.0 / 1024.0 * 0.7)) + 1;
+        }
+        if (SharedConfig.isProxyEnabled()) {
+            delay = (delay * 6 + 4) / 5; // everything is slower through a proxy
+        }
         params.scheduleDate = ConnectionsManager.getInstance(account).getCurrentTime() + delay;
     }
 
