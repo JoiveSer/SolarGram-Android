@@ -30,6 +30,7 @@ import xyz.nextalone.nagram.NaConfig;
 public final class SolarBrain {
 
     private static final int SUMMARY_LIMIT = 50;
+    private static final int MAX_LENGTH = 12_000;
 
     // The same prompts as in solar_brain.cpp on Windows.
     private static final String[] PROMPTS = {
@@ -84,7 +85,8 @@ public final class SolarBrain {
                 break;
             }
         }
-        return result.toString().trim();
+        // The newest messages matter most.
+        return result.substring(Math.max(0, result.length() - MAX_LENGTH)).trim();
     }
 
     private static void run(BaseFragment fragment, CharSequence title, String prompt, String text, int preset) {
