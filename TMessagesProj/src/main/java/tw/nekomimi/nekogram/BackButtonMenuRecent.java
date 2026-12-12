@@ -130,7 +130,7 @@ public class BackButtonMenuRecent {
                 chat = null;
                 user = MessagesController.getInstance(currentAccount).getUser(dialogId);
             }
-            if (chat == null && user == null) {
+            if (chat == null && user == null || com.joiveser.solargram.SolarHiddenChats.hides(currentAccount, dialogId)) {
                 continue;
             }
             FrameLayout cell = new FrameLayout(context);
