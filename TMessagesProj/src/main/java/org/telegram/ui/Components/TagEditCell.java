@@ -116,7 +116,7 @@ public class TagEditCell extends LinearLayout {
 
         avatarDrawable = new AvatarDrawable();
         avatarImageView = new BackupImageView(context);
-        avatarImageView.setRoundRadius(dp(21));
+        avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(21)));
         chatView.addView(avatarImageView, LayoutHelper.createFrame(42, 42, Gravity.BOTTOM | Gravity.LEFT, 8, 0, 0, 12));
 
         addView(chatView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.FILL_HORIZONTAL));

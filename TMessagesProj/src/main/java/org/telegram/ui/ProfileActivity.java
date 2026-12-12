@@ -4055,7 +4055,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             presentFragment(new QrActivity(args));
                         });
                         itemOptions.add(R.drawable.msg_copy, getString(R.string.ProfileCopyUsername), () -> {
-                            AndroidUtilities.addToClipboard("@" + UserObject.getPublicUsername(user));
+                            AndroidUtilities.addToClipboard(com.joiveser.solargram.SolarOutgoing.usernameToCopy(UserObject.getPublicUsername(user)));
                         });
                         itemOptions.add(R.drawable.msg_edit, getString(R.string.ProfileUsernameEdit), () -> {
                             presentFragment(new ChangeUsernameActivity());
@@ -6730,7 +6730,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return dp(needInsetForStories() ? 24 : 38);
             }
         }
-        return dp(50);
+        return com.joiveser.solargram.SolarAvatars.radius(dp(50));
     }
 
     private void updateTtlIcon() {
@@ -16886,7 +16886,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             copyButton = getString(R.string.ProfileLocationCopy);
         } else if (position == usernameRow) {
             textToCopy = UserObject.getPublicUsername(user);
-            if (textToCopy != null) textToCopy = "@" + textToCopy;
+            if (textToCopy != null) textToCopy = com.joiveser.solargram.SolarOutgoing.usernameToCopy(textToCopy);
             copyButton = getString(R.string.ProfileCopyUsername);
         } else if (position == phoneRow) {
             textToCopy = user.phone;

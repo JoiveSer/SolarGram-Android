@@ -91,7 +91,7 @@ public class SharingLiveLocationCell extends FrameLayout {
         this.padding = padding;
 
         avatarImageView = new BackupImageView(context);
-        avatarImageView.setRoundRadius(dp(21));
+        avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(21)));
 
         avatarDrawable = new AvatarDrawable();
 

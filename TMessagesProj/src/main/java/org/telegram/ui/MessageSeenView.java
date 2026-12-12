@@ -370,7 +370,7 @@ public class MessageSeenView extends FrameLayout {
         public UserCell(Context context) {
             super(context);
             avatarImageView = new BackupImageView(context);
-            avatarImageView.setRoundRadius(AndroidUtilities.dp(18));
+            avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(18)));
 
             nameView = new SimpleTextView(context);
             nameView.setTextSize(16);

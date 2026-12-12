@@ -548,7 +548,7 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
                 } else if (canApplyBoost.canApply) {
                     FrameLayout frameLayout = new FrameLayout(getContext());
                     BackupImageView fromAvatar = new BackupImageView(getContext());
-                    fromAvatar.setRoundRadius(AndroidUtilities.dp(30));
+                    fromAvatar.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(30)));
                     frameLayout.addView(fromAvatar, LayoutHelper.createFrame(60, 60));
                     frameLayout.setClipChildren(false);
 
@@ -581,7 +581,7 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
                     frameLayout.addView(imageView, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
 
                     BackupImageView toAvatar = new BackupImageView(getContext());
-                    toAvatar.setRoundRadius(AndroidUtilities.dp(30));
+                    toAvatar.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(30)));
                     frameLayout.addView(toAvatar, LayoutHelper.createFrame(60, 60, 0, 60 + 36, 0, 0, 0));
                     FrameLayout containerLayout = new FrameLayout(getContext());
                     containerLayout.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 60, Gravity.CENTER_HORIZONTAL));

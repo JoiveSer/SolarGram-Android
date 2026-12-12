@@ -2149,7 +2149,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     layout[i].addView(userLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 144, Gravity.FILL));
 
                     avatarView = new BackupImageView(context);
-                    avatarView.setRoundRadius(dp(41));
+                    avatarView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(41)));
                     userLayout.addView(avatarView, LayoutHelper.createFrame(82, 82, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 2, 0, 0));
 
                     titleView[i] = new LinkSpanDrawable.LinksTextView(context);

@@ -598,6 +598,9 @@ public abstract class AyuMessageUtils {
             if (!success) {
                 FileLog.e("Failed to move/copy media file from " + source.getAbsolutePath() + " to " + target.getAbsolutePath());
             }
+            if (success) {
+                com.joiveser.solargram.SolarAttachments.onSaved(target);
+            }
             return success ? new File(target.getAbsolutePath()) : new File("/");
         }
 
@@ -615,6 +618,7 @@ public abstract class AyuMessageUtils {
                         outputStream.write(buffer, 0, read);
                     }
                     FileLog.d("Successfully decrypted and saved media to " + target.getAbsolutePath());
+                    com.joiveser.solargram.SolarAttachments.onSaved(target);
                     return target;
                 } catch (Exception e) {
                     FileLog.e("encrypted media copy failed", e);

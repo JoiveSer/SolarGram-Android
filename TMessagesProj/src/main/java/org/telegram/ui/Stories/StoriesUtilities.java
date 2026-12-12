@@ -132,7 +132,8 @@ public class StoriesUtilities {
         int state;
         int unreadState = 0;
         boolean showProgress = storiesController.isLoading(dialogId);
-        boolean isForum = ChatObject.isForum(UserConfig.selectedAccount, dialogId) && !params.isDialogStoriesCell;
+        // The row above the chat list keeps its circles: there the rings overlap.
+        boolean isForum = (ChatObject.isForum(UserConfig.selectedAccount, dialogId) || !com.joiveser.solargram.SolarAvatars.isRound()) && !params.isDialogStoriesCell;
         if (params.drawHiddenStoriesAsSegments) {
             hasStories = storiesController.hasHiddenStories();
         }
@@ -677,7 +678,8 @@ public class StoriesUtilities {
         if (isForum) {
             forumRect.set(rectTmp);
             forumRect.inset(dp(0.5f), dp(0.5f));
-            canvas.drawRoundRect(forumRect, dp(18), dp(18), paint);
+            float radius = com.joiveser.solargram.SolarAvatars.isRound() ? dp(18) : com.joiveser.solargram.SolarAvatars.radius(forumRect.height() / 2f);
+            canvas.drawRoundRect(forumRect, radius, radius, paint);
             return;
         }
         if (params.progressToArc == 0) {
@@ -694,7 +696,7 @@ public class StoriesUtilities {
 
     private static void drawSegment(Canvas canvas, RectF rectTmp, Paint paint, float startAngle, float endAngle, AvatarStoryParams params, boolean isForum) {
         if (isForum) {
-            float r = rectTmp.height() * 0.32f;
+            float r = com.joiveser.solargram.SolarAvatars.isRound() ? rectTmp.height() * 0.32f : com.joiveser.solargram.SolarAvatars.radius(rectTmp.height() / 2f);
             float rotateAngle = (((int)(startAngle)) / 90) * 90 + 90;
             float pathAngleStart = -199 + rotateAngle;
             float percentFrom = (startAngle - pathAngleStart) / 360;

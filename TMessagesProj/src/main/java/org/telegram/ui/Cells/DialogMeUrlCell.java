@@ -61,7 +61,7 @@ public class DialogMeUrlCell extends BaseCell {
         super(context);
 
         Theme.createDialogsResources(context);
-        avatarImage.setRoundRadius(AndroidUtilities.dp(26));
+        avatarImage.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(26)));
     }
 
     public void setRecentMeUrl(TLRPC.RecentMeUrl url) {

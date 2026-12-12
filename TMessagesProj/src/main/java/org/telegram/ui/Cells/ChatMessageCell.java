@@ -1961,7 +1961,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         backgroundDrawable = new MessageBackgroundDrawable(this);
         avatarImage = new ImageReceiver();
         avatarImage.setAllowLoadingOnAttachedOnly(true);
-        avatarImage.setRoundRadius(dp(21));
+        avatarImage.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(21)));
         avatarDrawable = new AvatarDrawable();
         replyImageReceiver = new ImageReceiver(this);
         replyImageReceiver.setAllowLoadingOnAttachedOnly(true);
@@ -2125,7 +2125,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         commentAvatarImagesVisible = new boolean[3];
         for (int a = 0; a < commentAvatarImages.length; a++) {
             commentAvatarImages[a] = new ImageReceiver(this);
-            commentAvatarImages[a].setRoundRadius(dp(12));
+            commentAvatarImages[a].setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(12)));
             commentAvatarDrawables[a] = new AvatarDrawable();
             commentAvatarDrawables[a].setTextSize(dp(18));
         }
@@ -11943,7 +11943,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
                 if (button.avatarImageReceiver == null) {
                     button.avatarImageReceiver = new ImageReceiver(this);
-                    button.avatarImageReceiver.setRoundRadius(dp(20));
+                    button.avatarImageReceiver.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(20)));
                 }
                 if (isCellAttachedToWindow()) {
                     button.attach();

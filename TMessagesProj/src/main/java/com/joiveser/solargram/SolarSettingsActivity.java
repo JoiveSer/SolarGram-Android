@@ -52,6 +52,12 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
 
     private static final Row STREAK_MIN_DAYS = new Row(TYPE_TEXT, R.string.SolarStreakMinDays, null);
 
+    private static final Row AVATAR_CORNERS = new Row(TYPE_TEXT, R.string.SolarAvatarCorners, null);
+
+    private static final Row FONT = new Row(TYPE_TEXT, R.string.SolarMainFont, null);
+
+    private static final Row ATTACHMENTS_LIMIT = new Row(TYPE_TEXT, R.string.SolarAttachmentsMaxSize, null);
+
     private static final Row[] ROWS = {
             GHOST,
             MAX_ANONYMITY,
@@ -97,10 +103,17 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.check(R.string.SolarRadar, SolarConfig.ACTIVITY_RADAR),
             RADAR_LOG,
             Row.check(R.string.SolarOnlineAlerts, SolarConfig.ONLINE_ALERTS),
+            AVATAR_CORNERS,
+            FONT,
+            Row.check(R.string.SolarCopyUsernameAsLink, SolarConfig.COPY_USERNAME_LINK),
             Row.check(R.string.SolarSimpleQuotesAndReplies, SolarConfig.SIMPLE_REPLIES),
             Row.check(R.string.SolarHideBirthdays, SolarConfig.HIDE_BIRTHDAYS),
             Row.check(R.string.SolarHideGifts, SolarConfig.HIDE_GIFTS),
             Row.check(R.string.SolarHideSimilarChannels, SolarConfig.HIDE_SIMILAR_CHANNELS),
+            Row.info(0),
+            Row.header(R.string.SolarConfirmationsTitle),
+            Row.check(R.string.SolarStickerConfirmation, SolarConfig.CONFIRM_STICKERS),
+            Row.check(R.string.SolarGIFConfirmation, SolarConfig.CONFIRM_GIFS),
             Row.info(0),
             Row.header(R.string.SolarHideReactions),
             Row.check(R.string.SolarHideReactionsInChannels, SolarConfig.HIDE_REACTIONS_CHANNELS),
@@ -109,6 +122,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.info(0),
             Row.check(R.string.SolarLocalFolders, SolarConfig.LOCAL_FOLDERS),
             Row.info(R.string.SolarLocalFoldersAbout),
+            ATTACHMENTS_LIMIT,
+            Row.info(0),
     };
 
     @Override
@@ -147,6 +162,21 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
         }
         if (row == STREAK_MIN_DAYS) {
             SolarDialogs.editStreakMinDays(this);
+            return;
+        }
+        if (row == AVATAR_CORNERS) {
+            SolarDialogs.chooseAvatarCorners(this, () -> {
+                listAdapter.notifyItemChanged(position);
+                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+            });
+            return;
+        }
+        if (row == FONT) {
+            SolarDialogs.chooseFont(this, () -> listAdapter.notifyItemChanged(position));
+            return;
+        }
+        if (row == ATTACHMENTS_LIMIT) {
+            SolarDialogs.chooseAttachmentsLimit(this, () -> listAdapter.notifyItemChanged(position));
             return;
         }
         if (row == DURESS_PIN) {
@@ -207,6 +237,12 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             } else if (holder.itemView instanceof TextCell cell) {
                 if (row == GHOST) {
                     cell.setTextAndIcon(getString(row.text()), R.drawable.ayu_ghost, true);
+                } else if (row == AVATAR_CORNERS) {
+                    cell.setTextAndValue(getString(row.text()), SolarDialogs.describeCorners(SolarAvatars.percent()), divider);
+                } else if (row == FONT) {
+                    cell.setTextAndValue(getString(row.text()), SolarDialogs.describeFont(SolarFonts.selected()), divider);
+                } else if (row == ATTACHMENTS_LIMIT) {
+                    cell.setTextAndValue(getString(row.text()), SolarAttachments.describe(SolarAttachments.limitMb()), divider);
                 } else {
                     cell.setText(getString(row.text()), divider);
                 }

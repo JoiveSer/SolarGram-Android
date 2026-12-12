@@ -184,7 +184,7 @@ public class GroupCallFullscreenAdapter extends RecyclerListView.SelectionAdapte
             super(context);
             avatarDrawable.setTextSize((int) (AndroidUtilities.dp(18) / 1.15f));
             avatarImageView = new BackupImageView(context);
-            avatarImageView.setRoundRadius(AndroidUtilities.dp(20));
+            avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(20)));
             addView(avatarImageView, LayoutHelper.createFrame(40, 40, Gravity.CENTER_HORIZONTAL, 0, 9, 0, 9));
             setWillNotDraw(false);
 

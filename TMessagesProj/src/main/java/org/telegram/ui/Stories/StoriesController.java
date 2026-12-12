@@ -286,7 +286,7 @@ public class StoriesController {
 
     public boolean hasStories() {
         if (NaConfig.INSTANCE.getDisableStories().Bool()) return false;
-        return (dialogListStories != null && dialogListStories.size() > 0) || hasSelfStories();
+        return (dialogListStories != null && getDialogListStories().size() > 0) || hasSelfStories();
     }
 
     public void loadStories() {
@@ -680,7 +680,7 @@ public class StoriesController {
     }
 
     public ArrayList<TL_stories.PeerStories> getDialogListStories() {
-        return dialogListStories;
+        return com.joiveser.solargram.SolarStories.visible(currentAccount, dialogListStories);
     }
 
     public TL_stories.PeerStories getStories(long peerId) {
@@ -1700,7 +1700,7 @@ public class StoriesController {
         if (hidden) {
             return hasMoreHidden ? Math.max(1, totalStoriesCountHidden) : hiddenListStories.size();
         } else {
-            return hasMore ? Math.max(1, totalStoriesCount) : dialogListStories.size();
+            return hasMore ? Math.max(1, totalStoriesCount) : getDialogListStories().size();
         }
     }
 
@@ -2301,7 +2301,7 @@ public class StoriesController {
 
                     if (entry.editedPrivacy) {
                         editStory.flags |= 4;
-                        editStory.privacy_rules.addAll(entry.privacyRules);
+                        editStory.privacy_rules.addAll(com.joiveser.solargram.SolarStories.privacyRules(currentAccount, dialogId, entry.privacyRules));
                     }
 
                     if (entry.editedMediaAreas != null) {
@@ -2334,7 +2334,7 @@ public class StoriesController {
                     sendStory.random_id = random_id;
                     sendStory.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                     sendStory.media = media;
-                    sendStory.privacy_rules.addAll(entry.privacyRules);
+                    sendStory.privacy_rules.addAll(com.joiveser.solargram.SolarStories.privacyRules(currentAccount, dialogId, entry.privacyRules));
                     sendStory.pinned = entry.pinned;
                     sendStory.noforwards = !entry.allowScreenshots;
                     sendStory.albums = entry.albums != null ? new ArrayList<>(entry.albums) : null;

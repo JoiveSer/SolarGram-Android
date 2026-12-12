@@ -118,4 +118,20 @@
     <string name="SolarOnlineBlink">Aparecer online por ~1,5 s</string>
     <string name="SolarOnlineBlinkAbout">Você aparece online por um instante e depois fica offline.</string>
     <string name="SolarBulkDeleteMonth">Últimos 30 dias</string>
+    <string name="SolarCopyUsernameAsLink">Copiar nome de usuário como link</string>
+    <string name="SolarConfirmationsTitle">Perguntar antes de enviar</string>
+    <string name="SolarStickerConfirmation">Figurinhas</string>
+    <string name="SolarGIFConfirmation">GIFs</string>
+    <string name="SolarConfirmationSticker">Enviar esta figurinha?</string>
+    <string name="SolarConfirmationGIF">Enviar este GIF?</string>
+    <string name="SolarAttachmentsMaxSize">Espaço para mídia</string>
+    <string name="SolarAvatarCorners">Cantos dos avatares</string>
+    <string name="SolarAvatarCornersCircle">Círculo</string>
+    <string name="SolarAvatarCornersSquare">Quadrado</string>
+    <string name="SolarMainFont">Fonte do app</string>
+    <string name="SolarFontDefault">Padrão</string>
+    <string name="SolarHideMyStoriesFromUser">Ocultar meus stories</string>
+    <string name="SolarUnhideMyStoriesFromUser">Mostrar meus stories</string>
+    <string name="SolarHidePeerStoriesFeed">Ocultar os stories deles</string>
+    <string name="SolarUnhidePeerStoriesFeed">Mostrar os stories deles</string>
 </resources>

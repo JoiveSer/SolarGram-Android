@@ -26,6 +26,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
 /** Dialogs shared by the SolarGram settings and the profile menu. */
 public final class SolarDialogs {
@@ -174,6 +175,76 @@ public final class SolarDialogs {
                 .create());
     }
 
+    private static void choose(BaseFragment fragment, int title, CharSequence[] items, IntConsumer onChosen) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(title))
+                .setItems(items, (dialog, which) -> onChosen.accept(which))
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .create());
+    }
+
+    static String describeCorners(int percent) {
+        return percent == 100 ? getString(R.string.SolarAvatarCornersCircle) : percent == 0 ? getString(R.string.SolarAvatarCornersSquare) : percent + "%";
+    }
+
+    static String describeFont(int index) {
+        return index == 0 ? getString(R.string.SolarFontDefault) : SolarFonts.NAMES[index];
+    }
+
+    static void chooseAvatarCorners(BaseFragment fragment, Runnable onChanged) {
+        int[] percents = SolarAvatars.PERCENTS;
+        CharSequence[] items = new CharSequence[percents.length];
+        for (int a = 0; a < items.length; a++) {
+            items[a] = describeCorners(percents[a]);
+        }
+        choose(fragment, R.string.SolarAvatarCorners, items, which -> {
+            SolarAvatars.setPercent(percents[which]);
+            onChanged.run();
+        });
+    }
+
+    static void chooseFont(BaseFragment fragment, Runnable onChanged) {
+        CharSequence[] items = new CharSequence[SolarFonts.FAMILIES.length];
+        for (int a = 0; a < items.length; a++) {
+            items[a] = describeFont(a);
+        }
+        choose(fragment, R.string.SolarMainFont, items, which -> {
+            SolarFonts.select(which);
+            onChanged.run();
+            toast(fragment, getString(R.string.RestartAppToTakeEffect));
+        });
+    }
+
+    static void chooseAttachmentsLimit(BaseFragment fragment, Runnable onChanged) {
+        int[] limits = SolarAttachments.LIMITS_MB;
+        CharSequence[] items = new CharSequence[limits.length];
+        for (int a = 0; a < items.length; a++) {
+            items[a] = SolarAttachments.describe(limits[a]);
+        }
+        choose(fragment, R.string.SolarAttachmentsMaxSize, items, which -> {
+            SolarAttachments.setLimitMb(limits[which]);
+            onChanged.run();
+        });
+    }
+
+    /** Asks before something is sent when the setting says so, otherwise sends it at once. */
+    public static void confirmSending(Context context, Theme.ResourcesProvider resourcesProvider, SolarConfig setting, int text, Runnable send) {
+        if (context == null || !setting.get()) {
+            send.run();
+            return;
+        }
+        new AlertDialog.Builder(context, resourcesProvider)
+                .setTitle("SolarGram")
+                .setMessage(getString(text))
+                .setPositiveButton(getString(R.string.Send), (dialog, which) -> send.run())
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .show();
+    }
+
     public static void showRadarLog(BaseFragment fragment) {
         showRadarLog(fragment, 0);
     }
@@ -225,7 +296,24 @@ public final class SolarDialogs {
             actions.add(() -> SolarBulkDelete.choosePeriod(fragment, account, dialogId));
         }
         TLRPC.User user = dialogId > 0 ? MessagesController.getInstance(account).getUser(dialogId) : null;
+        if (!DialogObject.isEncryptedDialog(dialogId)) {
+            boolean storiesHidden = SolarPeers.HIDE_THEIR_STORIES.contains(account, dialogId);
+            titles.add(getString(storiesHidden ? R.string.SolarUnhidePeerStoriesFeed : R.string.SolarHidePeerStoriesFeed));
+            actions.add(() -> {
+                SolarPeers.HIDE_THEIR_STORIES.toggle(account, dialogId);
+                NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.storiesUpdated);
+            });
+        }
         if (user != null && !user.bot) {
+            boolean hiddenFromUser = SolarPeers.HIDE_MY_STORIES.contains(account, dialogId);
+            titles.add(getString(hiddenFromUser ? R.string.SolarUnhideMyStoriesFromUser : R.string.SolarHideMyStoriesFromUser));
+            actions.add(() -> {
+                boolean added = SolarPeers.HIDE_MY_STORIES.toggle(account, dialogId);
+                if (added) {
+                    SolarStories.updatePublished(account);
+                }
+                toast(fragment, getString(added ? R.string.SolarListAdded : R.string.SolarListRemoved));
+            });
             boolean watched = SolarPeers.WATCH_ONLINE.contains(account, dialogId);
             titles.add(getString(R.string.SolarWatchOnlineAction) + (watched ? " ✓" : ""));
             actions.add(() -> toast(fragment, getString(SolarPeers.WATCH_ONLINE.toggle(account, dialogId) ? R.string.SolarListAdded : R.string.SolarListRemoved)));

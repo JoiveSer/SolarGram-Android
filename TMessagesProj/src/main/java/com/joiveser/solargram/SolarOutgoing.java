@@ -83,6 +83,11 @@ public final class SolarOutgoing {
     private SolarOutgoing() {
     }
 
+    /** What "Copy username" puts on the clipboard. */
+    public static String usernameToCopy(String username) {
+        return (SolarConfig.COPY_USERNAME_LINK.get() ? "https://t.me/" : "@") + username;
+    }
+
     /** Asks Telegram to forbid forwarding and saving the message. Works only in chats where the server supports it. */
     public static void applyNoForwards(int account, TLObject request) {
         if (!SolarConfig.NO_FORWARDS.get()) {

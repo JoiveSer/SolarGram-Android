@@ -13420,9 +13420,12 @@ public class ChatActivityEnterView extends FrameLayout implements
                                 delegate.onMessageSend(null, notify, scheduleDate, 0, 0);
                             }
                         };
-                        if (!showConfirmAlert(runnable)) {
-                            runnable.run();
-                        }
+                        // An edited video was already shown full screen before sending.
+                        com.joiveser.solargram.SolarDialogs.confirmSending(entry == null ? parentActivity : null, resourcesProvider, com.joiveser.solargram.SolarConfig.CONFIRM_GIFS, R.string.SolarConfirmationGIF, () -> {
+                            if (!showConfirmAlert(runnable)) {
+                                runnable.run();
+                            }
+                        });
                     });
                 }
             }
@@ -13697,9 +13700,11 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
                     MediaDataController.getInstance(currentAccount).addRecentSticker(MediaDataController.TYPE_IMAGE, parent, sticker, (int) (System.currentTimeMillis() / 1000), false);
                 };
-                if (!showConfirmAlert(runnable)) {
-                    runnable.run();
-                }
+                com.joiveser.solargram.SolarDialogs.confirmSending(parentActivity, resourcesProvider, com.joiveser.solargram.SolarConfig.CONFIRM_STICKERS, R.string.SolarConfirmationSticker, () -> {
+                    if (!showConfirmAlert(runnable)) {
+                        runnable.run();
+                    }
+                });
             });
         }
     }

@@ -8,7 +8,9 @@ import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UserConfig;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -16,7 +18,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public enum SolarPeers {
     HIDDEN_CHATS("hiddenChatIds"),
     AUTO_BAN("channelBlockedUserIds"),
-    WATCH_ONLINE("watchOnlineUserIds");
+    WATCH_ONLINE("watchOnlineUserIds"),
+    /** People who don't see the user's stories. */
+    HIDE_MY_STORIES("storyHiddenUserIds"),
+    /** Chats whose stories are not shown above the chat list. */
+    HIDE_THEIR_STORIES("storyFeedHiddenPeerIds");
 
     private final String key;
     private final ConcurrentHashMap<Long, Set<String>> cache = new ConcurrentHashMap<>();
@@ -50,6 +56,14 @@ public enum SolarPeers {
 
     public boolean isEmpty(int account) {
         return ids(account).isEmpty();
+    }
+
+    public List<Long> list(int account) {
+        List<Long> result = new ArrayList<>();
+        for (String id : ids(account)) {
+            result.add(Long.parseLong(id));
+        }
+        return result;
     }
 
     public boolean contains(int account, long peerId) {

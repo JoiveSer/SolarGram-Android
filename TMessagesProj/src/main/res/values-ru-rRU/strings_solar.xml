@@ -118,4 +118,20 @@
     <string name="SolarOnlineBlink">Появляться в сети на ~1,5 с</string>
     <string name="SolarOnlineBlinkAbout">Вы ненадолго появляетесь в сети и сразу уходите.</string>
     <string name="SolarBulkDeleteMonth">За последние 30 дней</string>
+    <string name="SolarCopyUsernameAsLink">Копировать имя пользователя как ссылку</string>
+    <string name="SolarConfirmationsTitle">Спрашивать перед отправкой</string>
+    <string name="SolarStickerConfirmation">Стикеров</string>
+    <string name="SolarGIFConfirmation">GIF</string>
+    <string name="SolarConfirmationSticker">Отправить этот стикер?</string>
+    <string name="SolarConfirmationGIF">Отправить эту GIF?</string>
+    <string name="SolarAttachmentsMaxSize">Сколько места отвести под медиа</string>
+    <string name="SolarAvatarCorners">Углы аватаров</string>
+    <string name="SolarAvatarCornersCircle">Круг</string>
+    <string name="SolarAvatarCornersSquare">Квадрат</string>
+    <string name="SolarMainFont">Шрифт приложения</string>
+    <string name="SolarFontDefault">По умолчанию</string>
+    <string name="SolarHideMyStoriesFromUser">Скрыть мои истории</string>
+    <string name="SolarUnhideMyStoriesFromUser">Показывать мои истории</string>
+    <string name="SolarHidePeerStoriesFeed">Не показывать эти истории</string>
+    <string name="SolarUnhidePeerStoriesFeed">Показывать эти истории</string>
 </resources>

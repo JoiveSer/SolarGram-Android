@@ -175,6 +175,7 @@ public class AnimatedTextView extends View {
             this.preserveIndex = preserveIndex;
             this.startFromEnd = startFromEnd;
             this.enforceByLetter = enforceByLetter;
+            com.joiveser.solargram.SolarFonts.apply(textPaint);
         }
 
         public void setAllowCancel(boolean allowCancel) {

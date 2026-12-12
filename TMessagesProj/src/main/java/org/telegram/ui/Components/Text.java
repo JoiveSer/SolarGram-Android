@@ -47,7 +47,11 @@ public class Text {
     public Text(CharSequence text, float textSizeDp, Typeface typeface) {
         paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         paint.setTextSize(dp(textSizeDp));
-        paint.setTypeface(typeface);
+        if (typeface != null) {
+            paint.setTypeface(typeface);
+        } else {
+            com.joiveser.solargram.SolarFonts.apply(paint);
+        }
         setText(text);
     }
 

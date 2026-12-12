@@ -649,7 +649,7 @@ public class GiveawayResultsMessageCell {
         for (int a = 0; a < avatarImageReceivers.length; a++) {
             avatarImageReceivers[a] = new ImageReceiver(parentView);
             avatarImageReceivers[a].setAllowLoadingOnAttachedOnly(true);
-            avatarImageReceivers[a].setRoundRadius(AndroidUtilities.dp(12));
+            avatarImageReceivers[a].setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(12)));
             avatarDrawables[a] = new AvatarDrawable();
             avatarDrawables[a].setTextSize(AndroidUtilities.dp(18));
             clickRect[a] = new Rect();
@@ -671,7 +671,7 @@ public class GiveawayResultsMessageCell {
             for (int i = oldLength - 1; i < channelsCount; i++) {
                 avatarImageReceivers[i] = new ImageReceiver(parentView);
                 avatarImageReceivers[i].setAllowLoadingOnAttachedOnly(true);
-                avatarImageReceivers[i].setRoundRadius(AndroidUtilities.dp(12));
+                avatarImageReceivers[i].setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(12)));
                 avatarDrawables[i] = new AvatarDrawable();
                 avatarDrawables[i].setTextSize(AndroidUtilities.dp(18));
                 clickRect[i] = new Rect();

@@ -118,4 +118,20 @@
     <string name="SolarOnlineBlink">~1,5 sn çevrimiçi görün</string>
     <string name="SolarOnlineBlinkAbout">Kısa süre çevrimiçi görünür, sonra çevrimdışı olursunuz.</string>
     <string name="SolarBulkDeleteMonth">Son 30 gün</string>
+    <string name="SolarCopyUsernameAsLink">Kullanıcı adını bağlantı olarak kopyala</string>
+    <string name="SolarConfirmationsTitle">Göndermeden önce sor</string>
+    <string name="SolarStickerConfirmation">Çıkartmalar</string>
+    <string name="SolarGIFConfirmation">GIF\'ler</string>
+    <string name="SolarConfirmationSticker">Bu çıkartma gönderilsin mi?</string>
+    <string name="SolarConfirmationGIF">Bu GIF gönderilsin mi?</string>
+    <string name="SolarAttachmentsMaxSize">Medya için ayrılacak alan</string>
+    <string name="SolarAvatarCorners">Avatar köşeleri</string>
+    <string name="SolarAvatarCornersCircle">Daire</string>
+    <string name="SolarAvatarCornersSquare">Kare</string>
+    <string name="SolarMainFont">Uygulama yazı tipi</string>
+    <string name="SolarFontDefault">Varsayılan</string>
+    <string name="SolarHideMyStoriesFromUser">Hikayelerimi gizle</string>
+    <string name="SolarUnhideMyStoriesFromUser">Hikayelerimi göster</string>
+    <string name="SolarHidePeerStoriesFeed">Hikayelerini gizle</string>
+    <string name="SolarUnhidePeerStoriesFeed">Hikayelerini göster</string>
 </resources>

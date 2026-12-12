@@ -140,7 +140,7 @@ public class StorageDiagramView extends View implements NotificationCenter.Notif
         }
         if (avatarImageReceiver != null) {
             avatarImageReceiver.setImageCoords(left + AndroidUtilities.dp(10), AndroidUtilities.dp(10), AndroidUtilities.dp(90), AndroidUtilities.dp(90));
-            avatarImageReceiver.setRoundRadius(AndroidUtilities.dp(45));
+            avatarImageReceiver.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(45)));
         }
 
         updateDescription();

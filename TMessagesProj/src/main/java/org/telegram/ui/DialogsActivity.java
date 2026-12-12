@@ -14682,7 +14682,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             avatarView.setScaleX(0.833f);
             avatarView.setScaleY(0.833f);
         }
-        avatarView.setRoundRadius(dp(16));
+        avatarView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(16)));
         avatarView.getImageReceiver().setCurrentAccount(account);
         avatarView.setForUserOrChat(user, avatarDrawable);
         avatarContainer.addView(avatarView, LayoutHelper.createLinear(32, 32, Gravity.CENTER, 1, 1, 1, 1));

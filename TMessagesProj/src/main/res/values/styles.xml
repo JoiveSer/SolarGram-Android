@@ -89,6 +89,33 @@
         <item name="android:hyphenationFrequency">none</item>
     </style>
 
+    <style name="SolarTextSerif" parent="MyTextViewStyle">
+        <item name="android:fontFamily">serif</item>
+    </style>
+
+    <style name="SolarFontSerif" parent="">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textViewStyle">@style/SolarTextSerif</item>
+    </style>
+
+    <style name="SolarTextMonospace" parent="MyTextViewStyle">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="SolarFontMonospace" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textViewStyle">@style/SolarTextMonospace</item>
+    </style>
+
+    <style name="SolarTextCondensed" parent="MyTextViewStyle">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+
+    <style name="SolarFontCondensed" parent="">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textViewStyle">@style/SolarTextCondensed</item>
+    </style>
+
     <style name="EditTextNoBackgroundStyle" parent="android:Widget.EditText">
         <item name="android:background">@null</item>
     </style>

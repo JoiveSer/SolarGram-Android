@@ -3244,7 +3244,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
                 topView.addView(particlesView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
                 avatarImageView = new BackupImageView(context);
-                avatarImageView.setRoundRadius(dp(50));
+                avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(50)));
                 topView.addView(avatarImageView, LayoutHelper.createFrame(100, 100, Gravity.CENTER, 0, 32, 0, 24));
 
                 addView(topView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 150));

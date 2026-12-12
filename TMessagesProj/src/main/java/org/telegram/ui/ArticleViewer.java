@@ -8773,7 +8773,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             this.adapter = adapter;
 
             avatarImageView = new ImageReceiver(this);
-            avatarImageView.setRoundRadius(dp(20));
+            avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(20)));
             avatarImageView.setImageCoords(dp(18 + 14), dp(8), dp(40), dp(40));
 
             avatarDrawable = new AvatarDrawable();

@@ -378,7 +378,7 @@ public class QrActivity extends BaseFragment {
         rootLayout.addView(logoImageView);
 
         avatarImageView = new BackupImageView(context);
-        avatarImageView.setRoundRadius(dp(42));
+        avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(42)));
         avatarImageView.setSize(dp(84), dp(84));
         rootLayout.addView(avatarImageView, LayoutHelper.createFrame(84, 84, Gravity.LEFT | Gravity.TOP));
         avatarImageView.setImage(imageLocation, "84_84", imageLocationSmall, "50_50", avatarDrawable, null, null, 0, null);

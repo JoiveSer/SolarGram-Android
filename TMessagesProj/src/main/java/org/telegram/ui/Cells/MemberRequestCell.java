@@ -35,7 +35,7 @@ public class MemberRequestCell extends FrameLayout {
     public MemberRequestCell(@NonNull Context context, OnClickListener clickListener, boolean isChannel) {
         super(context);
 
-        avatarImageView.setRoundRadius(AndroidUtilities.dp(23));
+        avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(AndroidUtilities.dp(23)));
         avatarImageView.setOnClickListener(v -> {
             if (clickListener != null && importer != null) {
                 clickListener.onAvatarClicked(this);

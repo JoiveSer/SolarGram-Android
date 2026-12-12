@@ -7888,8 +7888,10 @@ public class Theme {
     public static void createCommonDialogResources(Context context) {
         if (dialogs_countTextPaint == null) {
             dialogs_countTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_countTextPaint);
             dialogs_countTextPaint.setTypeface(AndroidUtilities.bold());
             dialogs_countTextPaint2 = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_countTextPaint2);
             dialogs_countTextPaint2.setTypeface(AndroidUtilities.bold());
             dialogs_countPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             dialogs_onlineCirclePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -7912,28 +7914,43 @@ public class Theme {
             dialogs_messagePrintingPaint = new TextPaint[2];
             for (int a = 0; a < 2; a++) {
                 dialogs_namePaint[a] = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(dialogs_namePaint[a]);
                 dialogs_namePaint[a].setTypeface(AndroidUtilities.bold());
                 dialogs_nameEncryptedPaint[a] = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(dialogs_nameEncryptedPaint[a]);
                 dialogs_nameEncryptedPaint[a].setTypeface(AndroidUtilities.bold());
                 dialogs_messagePaint[a] = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(dialogs_messagePaint[a]);
                 dialogs_messagePrintingPaint[a] = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(dialogs_messagePrintingPaint[a]);
             }
             dialogs_searchNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_searchNamePaint);
             dialogs_searchNamePaint.setTypeface(AndroidUtilities.bold());
             dialogs_searchNameEncryptedPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_searchNameEncryptedPaint);
             dialogs_searchNameEncryptedPaint.setTypeface(AndroidUtilities.bold());
             dialogs_messageNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_messageNamePaint);
             dialogs_messageNamePaint.setTypeface(AndroidUtilities.bold());
             dialogs_timePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_timePaint);
             dialogs_timePaintBold = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_timePaintBold);
             dialogs_timePaintBoldAccent = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_timePaintBoldAccent);
             dialogs_archiveTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_archiveTextPaint);
             dialogs_archiveTextPaint.setTypeface(AndroidUtilities.bold());
             dialogs_archiveTextPaintSmall = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_archiveTextPaintSmall);
             dialogs_archiveTextPaintSmall.setTypeface(AndroidUtilities.bold());
             dialogs_onlinePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_onlinePaint);
             dialogs_offlinePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_offlinePaint);
             dialogs_tagTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(dialogs_tagTextPaint);
             dialogs_tagTextPaint.setTypeface(AndroidUtilities.bold());
 
             dialogs_tabletSeletedPaint = new Paint();
@@ -8097,39 +8114,61 @@ public class Theme {
         synchronized (sync) {
             if (chat_msgTextPaint == null) {
                 chat_msgTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextPaint);
                 chat_msgGameTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgGameTextPaint);
                 chat_msgTextPaintEmoji = new TextPaint[6];
                 chat_msgTextPaintOneEmoji = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextPaintOneEmoji);
                 chat_msgTextPaintTwoEmoji = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextPaintTwoEmoji);
                 chat_msgTextPaintThreeEmoji = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextPaintThreeEmoji);
                 chat_msgBotButtonPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgBotButtonPaint);
                 chat_msgBotButtonPaint.setTypeface(AndroidUtilities.bold());
                 chat_namePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_namePaint);
                 chat_namePaint.setTypeface(AndroidUtilities.bold());
                 chat_replyNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_replyNamePaint);
                 chat_replyNamePaint.setTypeface(AndroidUtilities.bold());
                 chat_replyTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_replyTextPaint);
                 chat_quoteTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_quoteTextPaint);
                 chat_explanationTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_explanationTextPaint);
                 chat_titleLabelTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_titleLabelTextPaint);
                 chat_topicTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_topicTextPaint);
                 chat_topicTextPaint.setTypeface(AndroidUtilities.bold());
                 chat_forwardNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_forwardNamePaint);
                 chat_adminPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_adminPaint);
                 chat_timePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_timePaint);
                 chat_msgTextCodePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextCodePaint);
                 chat_msgTextCodePaint.setTypeface(Typeface.MONOSPACE);
                 chat_msgTextCode2Paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextCode2Paint);
                 chat_msgTextCode2Paint.setTypeface(Typeface.MONOSPACE);
                 chat_msgTextCode3Paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextCode3Paint);
                 chat_msgTextCode3Paint.setTypeface(Typeface.MONOSPACE);
                 chat_msgCodeBgPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgCodeBgPaint);
                 chat_ephemeralPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_ephemeralPaint);
             }
 
             final float[] emojiSizePercents = new float[] {.68f, .46f, .34f, .28f, .22f, .19f};
             for (int i = 0; i < chat_msgTextPaintEmoji.length; ++i) {
                 chat_msgTextPaintEmoji[i] = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                com.joiveser.solargram.SolarFonts.apply(chat_msgTextPaintEmoji[i]);
                 chat_msgTextPaintEmoji[i].setTextSize(dp(emojiSizePercents[i] * 120f));
             }
             chat_msgTextPaintOneEmoji.setTextSize(dp(28 + 18));
@@ -8160,19 +8199,25 @@ public class Theme {
 
         if (chat_infoPaint == null) {
             chat_infoPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_infoPaint);
             chat_infoBoldPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_infoBoldPaint);
             chat_infoBoldPaint.setTypeface(AndroidUtilities.bold());
             chat_stickerCommentCountPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_stickerCommentCountPaint);
             chat_stickerCommentCountPaint.setTypeface(AndroidUtilities.bold());
             chat_docNamePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_docNamePaint);
             chat_docNamePaint.setTypeface(AndroidUtilities.bold());
             chat_docBackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             chat_deleteProgressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             chat_deleteProgressPaint.setStyle(Paint.Style.STROKE);
             chat_deleteProgressPaint.setStrokeCap(Paint.Cap.ROUND);
             chat_locationTitlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_locationTitlePaint);
             chat_locationTitlePaint.setTypeface(AndroidUtilities.bold());
             chat_locationAddressPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_locationAddressPaint);
             chat_urlPaint = new Paint();
             chat_urlPaint.setPathEffect(LinkPath.getRoundedEffect());
             chat_outUrlPaint = new Paint();
@@ -8187,34 +8232,55 @@ public class Theme {
             chat_radialProgress2Paint.setStrokeCap(Paint.Cap.ROUND);
             chat_radialProgress2Paint.setStyle(Paint.Style.STROKE);
             chat_audioTimePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_audioTimePaint);
             chat_livePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_livePaint);
             chat_livePaint.setTypeface(Typeface.DEFAULT_BOLD);
             chat_audioTitlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_audioTitlePaint);
             chat_audioTitlePaint.setTypeface(AndroidUtilities.bold());
             chat_audioPerformerPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_audioPerformerPaint);
             chat_botButtonPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_botButtonPaint);
             chat_botButtonPaint.setTypeface(AndroidUtilities.bold());
             chat_contactNamePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_contactNamePaint);
             chat_contactNamePaint.setTypeface(AndroidUtilities.bold());
             chat_contactPhonePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_contactPhonePaint);
             chat_durationPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_durationPaint);
             chat_gamePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_gamePaint);
             chat_gamePaint.setTypeface(AndroidUtilities.bold());
             chat_shipmentPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_shipmentPaint);
             chat_timePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_timePaint);
             chat_adminPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_adminPaint);
             chat_ephemeralPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_ephemeralPaint);
             chat_namePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_namePaint);
             chat_namePaint.setTypeface(AndroidUtilities.bold());
             chat_forwardNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_forwardNamePaint);
             chat_replyNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_replyNamePaint);
             chat_replyNamePaint.setTypeface(AndroidUtilities.bold());
             chat_replyTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_replyTextPaint);
             chat_topicTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_topicTextPaint);
             chat_topicTextPaint.setTypeface(AndroidUtilities.bold());
             chat_titleLabelTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_titleLabelTextPaint);
             chat_commentTextPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_commentTextPaint);
             chat_instantViewPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_instantViewPaint);
             chat_instantViewPaint.setTypeface(AndroidUtilities.bold());
             chat_instantViewRectPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             chat_instantViewRectPaint.setStyle(Paint.Style.STROKE);
@@ -8230,17 +8296,23 @@ public class Theme {
             chat_statusRecordPaint.setStyle(Paint.Style.STROKE);
             chat_statusRecordPaint.setStrokeCap(Paint.Cap.ROUND);
             chat_actionTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_actionTextPaint);
             chat_actionTextPaint2 = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_actionTextPaint2);
             chat_actionTextPaint3 = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_actionTextPaint3);
             chat_actionTextPaint.setTypeface(AndroidUtilities.bold());
             chat_unlockExtendedMediaTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_unlockExtendedMediaTextPaint);
             chat_unlockExtendedMediaTextPaint.setTypeface(AndroidUtilities.bold());
             chat_actionBackgroundGradientDarkenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             chat_actionBackgroundGradientDarkenPaint.setColor(0x15000000);
             chat_timeBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             chat_contextResult_titleTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_contextResult_titleTextPaint);
             chat_contextResult_titleTextPaint.setTypeface(AndroidUtilities.bold());
             chat_contextResult_descriptionTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(chat_contextResult_descriptionTextPaint);
             chat_composeBackgroundPaint = new Paint();
             chat_radialProgressPausedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             chat_radialProgressPausedSeekbarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -8963,6 +9035,7 @@ public class Theme {
     public static void createProfileResources(Context context) {
         if (profile_verifiedDrawable == null) {
             profile_aboutTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            com.joiveser.solargram.SolarFonts.apply(profile_aboutTextPaint);
 
             Resources resources = context.getResources();
 

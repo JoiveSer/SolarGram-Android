@@ -268,6 +268,9 @@ public class AndroidUtilities {
 
     public static Typeface bold() {
         if (mediumTypeface == null) {
+            mediumTypeface = com.joiveser.solargram.SolarFonts.create(TYPEFACE_ROBOTO_MEDIUM);
+        }
+        if (mediumTypeface == null) {
             if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 mediumTypeface = Typeface.create(null, 500, false);
             } else {
@@ -2399,6 +2402,10 @@ public class AndroidUtilities {
     public static Typeface getTypeface(String assetPath) {
         return typefaceCache.computeIfAbsent(assetPath, path -> {
             try {
+                Typeface chosen = com.joiveser.solargram.SolarFonts.create(path);
+                if (chosen != null) {
+                    return chosen;
+                }
                 if (NekoConfig.typeface.Bool()) {
                     return TypefaceHelper.createTypeface(path);
                 }

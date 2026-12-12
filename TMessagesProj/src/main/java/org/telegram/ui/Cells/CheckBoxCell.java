@@ -220,7 +220,7 @@ public class CheckBoxCell extends FrameLayout {
         } else if (type == TYPE_CHECK_BOX_USER) {
             avatarDrawable = new AvatarDrawable();
             avatarImageView = new BackupImageView(context);
-            avatarImageView.setRoundRadius(dp(17));
+            avatarImageView.setRoundRadius(com.joiveser.solargram.SolarAvatars.radius(dp(17)));
             addView(avatarImageView, LayoutHelper.createFrameRelatively(34, 34, Gravity.START | Gravity.CENTER_VERTICAL, 56, 0, 0, 0));
         }
 
