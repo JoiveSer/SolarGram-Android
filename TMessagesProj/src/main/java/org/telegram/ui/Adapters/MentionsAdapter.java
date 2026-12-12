@@ -1107,12 +1107,13 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
                     });
                 }
             }
-            if (SharedConfig.suggestStickers == 0 || serverStickersOnly) {
+            boolean suggestNewStickers = SharedConfig.suggestStickers == 0 && !com.joiveser.solargram.SolarConfig.ONLY_ADDED_STICKERS.get();
+            if (suggestNewStickers || serverStickersOnly) {
                 searchServerStickers(lastSticker, originalEmoji);
             }
 
             if (stickers != null && !stickers.isEmpty()) {
-                if (SharedConfig.suggestStickers == 0 && stickers.size() < 5) {
+                if (suggestNewStickers && stickers.size() < 5) {
                     delayLocalResults = true;
                     delegate.needChangePanelVisibility(false);
                     visibleByStickersSearch = false;

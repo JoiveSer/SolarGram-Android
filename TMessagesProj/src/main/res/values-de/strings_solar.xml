@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Meine Stories anzeigen</string>
     <string name="SolarHidePeerStoriesFeed">Ihre Stories ausblenden</string>
     <string name="SolarUnhidePeerStoriesFeed">Ihre Stories anzeigen</string>
+    <string name="SolarRemoveMessageTail">Nachrichtenschwänzchen entfernen</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Nur hinzugefügte Emoji und Sticker</string>
 </resources>

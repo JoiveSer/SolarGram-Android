@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Pokazuj moje relacje</string>
     <string name="SolarHidePeerStoriesFeed">Nie pokazuj ich relacji</string>
     <string name="SolarUnhidePeerStoriesFeed">Pokazuj ich relacje</string>
+    <string name="SolarRemoveMessageTail">Usuń ogonek wiadomości</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Tylko dodane emoji i naklejki</string>
 </resources>

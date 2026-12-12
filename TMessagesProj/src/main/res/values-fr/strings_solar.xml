@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Afficher mes stories</string>
     <string name="SolarHidePeerStoriesFeed">Masquer leurs stories</string>
     <string name="SolarUnhidePeerStoriesFeed">Afficher leurs stories</string>
+    <string name="SolarRemoveMessageTail">Supprimer la queue des bulles</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Seulement les émojis et stickers ajoutés</string>
 </resources>

@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Show My Stories</string>
     <string name="SolarHidePeerStoriesFeed">Hide Their Stories</string>
     <string name="SolarUnhidePeerStoriesFeed">Show Their Stories</string>
+    <string name="SolarRemoveMessageTail">Remove Message Tail</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Show Only Added Emojis &amp; Stickers</string>
 </resources>

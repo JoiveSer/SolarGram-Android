@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Показувати мої історії</string>
     <string name="SolarHidePeerStoriesFeed">Не показувати ці історії</string>
     <string name="SolarUnhidePeerStoriesFeed">Показувати ці історії</string>
+    <string name="SolarRemoveMessageTail">Прибрати хвостик у повідомлень</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Лише додані емодзі та стікери</string>
 </resources>

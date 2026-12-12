@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Показывать мои истории</string>
     <string name="SolarHidePeerStoriesFeed">Не показывать эти истории</string>
     <string name="SolarUnhidePeerStoriesFeed">Показывать эти истории</string>
+    <string name="SolarRemoveMessageTail">Убрать хвостик у сообщений</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Только добавленные эмодзи и стикеры</string>
 </resources>

@@ -7617,7 +7617,7 @@ public class EmojiView extends FrameLayout implements
                     }
                 }
             }
-            for (int i = 0; i < featuredEmojiSets.size(); ++i) {
+            for (int i = 0; i < featuredEmojiSets.size() && !com.joiveser.solargram.SolarConfig.ONLY_ADDED_STICKERS.get(); ++i) {
                 TLRPC.StickerSetCovered set = featuredEmojiSets.get(i);
 //                if (!isPremium && !MessageObject.isPremiumEmojiPack(set) && mediaDataController.isStickerPackInstalled(set.set.id)) {
 //                    continue;

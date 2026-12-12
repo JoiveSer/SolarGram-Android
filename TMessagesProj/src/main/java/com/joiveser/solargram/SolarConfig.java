@@ -36,6 +36,8 @@ public enum SolarConfig {
     RANDOM_FILE_NAMES("randomDownloadNames", false),
     BLOCK_LOOKUPS("blockExternalLookups", true),
     SIMPLE_REPLIES("simpleQuotesAndReplies", false),
+    REMOVE_TAIL("removeMessageTail", false),
+    ONLY_ADDED_STICKERS("showOnlyAddedEmojisAndStickers", false),
     COPY_USERNAME_LINK("copyUsernameAsLink", true),
     CONFIRM_STICKERS("stickerConfirmation", false),
     CONFIRM_GIFS("gifConfirmation", false),

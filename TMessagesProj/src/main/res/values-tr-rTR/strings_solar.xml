@@ -134,4 +134,6 @@
     <string name="SolarUnhideMyStoriesFromUser">Hikayelerimi göster</string>
     <string name="SolarHidePeerStoriesFeed">Hikayelerini gizle</string>
     <string name="SolarUnhidePeerStoriesFeed">Hikayelerini göster</string>
+    <string name="SolarRemoveMessageTail">Mesaj kuyruğunu kaldır</string>
+    <string name="SolarShowOnlyAddedEmojisAndStickers">Yalnızca eklenen emoji ve çıkartmalar</string>
 </resources>

@@ -105,6 +105,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.check(R.string.SolarOnlineAlerts, SolarConfig.ONLINE_ALERTS),
             AVATAR_CORNERS,
             FONT,
+            Row.check(R.string.SolarRemoveMessageTail, SolarConfig.REMOVE_TAIL),
+            Row.check(R.string.SolarShowOnlyAddedEmojisAndStickers, SolarConfig.ONLY_ADDED_STICKERS),
             Row.check(R.string.SolarCopyUsernameAsLink, SolarConfig.COPY_USERNAME_LINK),
             Row.check(R.string.SolarSimpleQuotesAndReplies, SolarConfig.SIMPLE_REPLIES),
             Row.check(R.string.SolarHideBirthdays, SolarConfig.HIDE_BIRTHDAYS),
