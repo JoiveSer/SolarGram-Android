@@ -952,6 +952,11 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
             }
             boolean unlocked = PasscodeHelper.checkPasscode((Activity) getContext(), password) || SharedConfig.checkPasscode(password);
             boolean duress = !unlocked && com.joiveser.solargram.SolarHiddenChats.isDuressPin(password);
+            if (duress && com.joiveser.solargram.SolarConfig.DURESS_ERASES.get()) {
+                setEnabled(false);
+                com.joiveser.solargram.SolarEraser.eraseAndExit();
+                return;
+            }
             if (unlocked || duress) {
                 com.joiveser.solargram.SolarHiddenChats.setDecoy(duress);
             } else {

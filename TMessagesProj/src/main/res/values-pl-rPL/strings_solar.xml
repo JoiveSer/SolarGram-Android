@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Pokazuj ich relacje</string>
     <string name="SolarRemoveMessageTail">Usuń ogonek wiadomości</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Tylko dodane emoji i naklejki</string>
+    <string name="SolarDuressAction">Co robi alarmowy kod PIN</string>
+    <string name="SolarDuressActionDecoy">Otwiera tryb wabika bez czatów</string>
+    <string name="SolarDuressActionWipe">Usuwa dane i zamyka aplikację</string>
+    <string name="SolarDuressActionDecoyShort">Tryb wabika</string>
+    <string name="SolarDuressActionWipeShort">Usuwaj</string>
+    <string name="SolarDuressWipeTitle">Usuwać dane?</string>
+    <string name="SolarDuressWipeText">Gdy wpiszesz alarmowy kod PIN na ekranie blokady, aplikacja bez pytania usunie archiwum usuniętych i edytowanych wiadomości wraz z multimediami, dziennik aktywności i ostatnie czaty, a potem się zamknie. Tego nie można cofnąć. Konta i zwykłe czaty pozostaną.</string>
+    <string name="SolarMessageFieldElementsHeader">Przyciski w polu wiadomości</string>
+    <string name="SolarMessageFieldElementAttach">Załącz</string>
+    <string name="SolarMessageFieldElementEmoji">Emoji</string>
+    <string name="SolarMessageFieldElementVoice">Głosowa</string>
+    <string name="SolarSettingsShowMessageShot">Pokazuj „Zrzut wiadomości”</string>
+    <string name="SolarMessageFieldElementAiEditor">Edytor AI</string>
 </resources>

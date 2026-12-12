@@ -48,6 +48,10 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
 
     private static final Row DURESS_PIN = new Row(TYPE_TEXT, R.string.SolarDuressPin, null);
 
+    private static final Row DURESS_ACTION = new Row(TYPE_TEXT, R.string.SolarDuressAction, null);
+
+    private static final Row DURESS_INFO = Row.info(R.string.SolarDuressPinInfo);
+
     private static final Row SECTION_PIN = new Row(TYPE_TEXT, R.string.SolarSectionPin, null);
 
     private static final Row STREAK_MIN_DAYS = new Row(TYPE_TEXT, R.string.SolarStreakMinDays, null);
@@ -88,7 +92,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.header(R.string.SolarHiddenChatsHeader),
             Row.check(R.string.SolarRevealHidden, SolarConfig.REVEAL_HIDDEN_CHATS),
             DURESS_PIN,
-            Row.info(R.string.SolarDuressPinInfo),
+            DURESS_ACTION,
+            DURESS_INFO,
             Row.header(R.string.SolarTextHeader),
             Row.check(R.string.SolarStripTracking, SolarConfig.STRIP_TRACKING),
             Row.check(R.string.SolarAntiCaps, SolarConfig.ANTI_CAPS),
@@ -107,11 +112,18 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             FONT,
             Row.check(R.string.SolarRemoveMessageTail, SolarConfig.REMOVE_TAIL),
             Row.check(R.string.SolarShowOnlyAddedEmojisAndStickers, SolarConfig.ONLY_ADDED_STICKERS),
+            Row.check(R.string.SolarSettingsShowMessageShot, SolarConfig.SHOW_MESSAGE_SHOT),
             Row.check(R.string.SolarCopyUsernameAsLink, SolarConfig.COPY_USERNAME_LINK),
             Row.check(R.string.SolarSimpleQuotesAndReplies, SolarConfig.SIMPLE_REPLIES),
             Row.check(R.string.SolarHideBirthdays, SolarConfig.HIDE_BIRTHDAYS),
             Row.check(R.string.SolarHideGifts, SolarConfig.HIDE_GIFTS),
             Row.check(R.string.SolarHideSimilarChannels, SolarConfig.HIDE_SIMILAR_CHANNELS),
+            Row.info(0),
+            Row.header(R.string.SolarMessageFieldElementsHeader),
+            Row.check(R.string.SolarMessageFieldElementAttach, SolarConfig.SHOW_ATTACH_BUTTON),
+            Row.check(R.string.SolarMessageFieldElementEmoji, SolarConfig.SHOW_EMOJI_BUTTON),
+            Row.check(R.string.SolarMessageFieldElementVoice, SolarConfig.SHOW_MICROPHONE_BUTTON),
+            Row.check(R.string.SolarMessageFieldElementAiEditor, SolarConfig.SHOW_AI_BUTTON),
             Row.info(0),
             Row.header(R.string.SolarConfirmationsTitle),
             Row.check(R.string.SolarStickerConfirmation, SolarConfig.CONFIRM_STICKERS),
@@ -185,6 +197,10 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             SolarDialogs.editDuressPin(this);
             return;
         }
+        if (row == DURESS_ACTION) {
+            SolarDialogs.chooseDuressAction(this, () -> listAdapter.notifyItemRangeChanged(position, 2));
+            return;
+        }
         if (row.config() == null) {
             return;
         }
@@ -235,12 +251,18 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             } else if (holder.itemView instanceof HeaderCell cell) {
                 cell.setText(getString(row.text()));
             } else if (holder.itemView instanceof TextInfoPrivacyCell cell) {
-                cell.setText(row.text() == 0 ? null : getString(row.text()));
+                if (row == DURESS_INFO && SolarConfig.DURESS_ERASES.get()) {
+                    cell.setText(getString(R.string.SolarDuressWipeText));
+                } else {
+                    cell.setText(row.text() == 0 ? null : getString(row.text()));
+                }
             } else if (holder.itemView instanceof TextCell cell) {
                 if (row == GHOST) {
                     cell.setTextAndIcon(getString(row.text()), R.drawable.ayu_ghost, true);
                 } else if (row == AVATAR_CORNERS) {
                     cell.setTextAndValue(getString(row.text()), SolarDialogs.describeCorners(SolarAvatars.percent()), divider);
+                } else if (row == DURESS_ACTION) {
+                    cell.setTextAndValue(getString(row.text()), getString(SolarConfig.DURESS_ERASES.get() ? R.string.SolarDuressActionWipeShort : R.string.SolarDuressActionDecoyShort), divider);
                 } else if (row == FONT) {
                     cell.setTextAndValue(getString(row.text()), SolarDialogs.describeFont(SolarFonts.selected()), divider);
                 } else if (row == ATTACHMENTS_LIMIT) {

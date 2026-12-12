@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Показувати ці історії</string>
     <string name="SolarRemoveMessageTail">Прибрати хвостик у повідомлень</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Лише додані емодзі та стікери</string>
+    <string name="SolarDuressAction">Що робить аварійний PIN-код</string>
+    <string name="SolarDuressActionDecoy">Відкриває оманливий режим без чатів</string>
+    <string name="SolarDuressActionWipe">Стирає дані й закриває застосунок</string>
+    <string name="SolarDuressActionDecoyShort">Оманливий режим</string>
+    <string name="SolarDuressActionWipeShort">Стирати</string>
+    <string name="SolarDuressWipeTitle">Стирати дані?</string>
+    <string name="SolarDuressWipeText">Коли ви введете аварійний PIN-код на екрані блокування, застосунок без запитань зітре архів видалених і змінених повідомлень разом із медіа, журнал активності й нещодавні чати, а потім закриється. Повернути стерте неможливо. Акаунти й звичайні чати залишаться.</string>
+    <string name="SolarMessageFieldElementsHeader">Кнопки в полі введення</string>
+    <string name="SolarMessageFieldElementAttach">Прикріпити</string>
+    <string name="SolarMessageFieldElementEmoji">Емодзі</string>
+    <string name="SolarMessageFieldElementVoice">Голосове</string>
+    <string name="SolarSettingsShowMessageShot">Показувати «Знімок повідомлень»</string>
+    <string name="SolarMessageFieldElementAiEditor">ШІ-редактор</string>
 </resources>

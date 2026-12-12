@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Mostrar sus historias</string>
     <string name="SolarRemoveMessageTail">Quitar la cola de los mensajes</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Solo emojis y stickers añadidos</string>
+    <string name="SolarDuressAction">Qué hace el PIN de emergencia</string>
+    <string name="SolarDuressActionDecoy">Abre el modo señuelo sin chats</string>
+    <string name="SolarDuressActionWipe">Borra los datos y cierra la app</string>
+    <string name="SolarDuressActionDecoyShort">Modo señuelo</string>
+    <string name="SolarDuressActionWipeShort">Borrar</string>
+    <string name="SolarDuressWipeTitle">¿Borrar los datos?</string>
+    <string name="SolarDuressWipeText">Cuando introduzcas el PIN de emergencia en la pantalla de bloqueo, la app borrará sin preguntar el archivo de mensajes eliminados y editados con sus medios, el registro de actividad y los chats recientes, y luego se cerrará. No se puede deshacer. Tus cuentas y tus chats normales se conservarán.</string>
+    <string name="SolarMessageFieldElementsHeader">Botones del campo de mensaje</string>
+    <string name="SolarMessageFieldElementAttach">Adjuntar</string>
+    <string name="SolarMessageFieldElementEmoji">Emoji</string>
+    <string name="SolarMessageFieldElementVoice">Voz</string>
+    <string name="SolarSettingsShowMessageShot">Mostrar «Captura de mensajes»</string>
+    <string name="SolarMessageFieldElementAiEditor">Editor de IA</string>
 </resources>

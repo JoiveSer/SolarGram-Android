@@ -776,6 +776,10 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private Activity parentActivity;
     private ChatActivity parentFragment;
+    // SolarGram: the buttons of a chat's message field that are switched off in the settings.
+    private boolean solarHidesAttachButton;
+    private boolean solarHidesEmojiButton;
+    private boolean solarHidesMicrophone;
     private long dialog_id;
     private boolean ignoreTextChange;
     private int innerTextChange;
@@ -2673,6 +2677,13 @@ public class ChatActivityEnterView extends FrameLayout implements
         parentActivity = context;
         parentFragment = fragment;
         if (fragment != null) {
+            // With the attachment menu of NagramX these buttons open its menu, so they stay.
+            final boolean opensMenu = NekoConfig.useChatAttachMediaMenu.Bool();
+            solarHidesAttachButton = !opensMenu && !com.joiveser.solargram.SolarConfig.SHOW_ATTACH_BUTTON.get();
+            solarHidesMicrophone = !opensMenu && !com.joiveser.solargram.SolarConfig.SHOW_MICROPHONE_BUTTON.get();
+            solarHidesEmojiButton = !com.joiveser.solargram.SolarConfig.SHOW_EMOJI_BUTTON.get();
+        }
+        if (fragment != null) {
             recordingGuid = parentFragment.getClassGuid();
         }
         sizeNotifierLayout = parent;
@@ -2791,6 +2802,9 @@ public class ChatActivityEnterView extends FrameLayout implements
         });
         messageEditTextContainer.addView(emojiButton, LayoutHelper.createFrame(DEFAULT_HEIGHT, DEFAULT_HEIGHT, Gravity.BOTTOM | Gravity.LEFT, 2, 0, 0, 0));
         setEmojiButtonImage(false, false);
+        if (solarHidesEmojiButton) {
+            emojiButton.setVisibility(View.GONE);
+        }
 
         deleteRichDraftButton = new ImageView(context);
         deleteRichDraftButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -2828,7 +2842,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             attachLayout.setOrientation(LinearLayout.HORIZONTAL);
             attachLayout.setEnabled(false);
             attachLayout.setClipChildren(false);
-            messageEditTextContainer.addView(attachLayout, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, DEFAULT_HEIGHT, Gravity.BOTTOM | Gravity.RIGHT, 0, 0, DEFAULT_HEIGHT, 0));
+            messageEditTextContainer.addView(attachLayout, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, DEFAULT_HEIGHT, Gravity.BOTTOM | Gravity.RIGHT, 0, 0, solarHidesAttachButton ? 0 : DEFAULT_HEIGHT, 0));
 
             if (chatMode != ChatActivity.MODE_WELCOME_MESSAGES) {
                 notifyButton = new ImageView(context);
@@ -2882,6 +2896,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                 delegate.didPressAttachButton();
             });
             attachButton.setContentDescription(getString(R.string.AccDescrAttachButton));
+            if (solarHidesAttachButton) {
+                attachButton.setVisibility(View.GONE);
+            }
             updateFieldRight(1);
         }
 
@@ -3018,6 +3035,13 @@ public class ChatActivityEnterView extends FrameLayout implements
             @Override
             public void setVisibility(int visibility) {
                 super.setVisibility(visibility);
+            }
+
+            // The switched off microphone keeps its place and its visibility: the send button's animations start from it.
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent ev) {
+                if (solarHidesMicrophone) return false;
+                return super.dispatchTouchEvent(ev);
             }
 
             @Override
@@ -3272,6 +3296,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
             @Override
             protected void dispatchDraw(@NonNull Canvas canvas) {
+                if (solarHidesMicrophone) return;
                 boolean isMenuState = audioVideoSendButton != null
                         && audioVideoSendButton.getCurrentState() == ChatActivityEnterViewAnimatedIconView.State.MENU;
                 if (!audioVideoButtonContainerForbidden && !isMenuState) {
@@ -3328,8 +3353,8 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
         audioVideoButtonContainer.setSoundEffectsEnabled(false);
         sendButtonContainer.addView(audioVideoButtonContainer, LayoutHelper.createFrame(DEFAULT_HEIGHT, DEFAULT_HEIGHT, Gravity.RIGHT | Gravity.BOTTOM));
-        audioVideoButtonContainer.setFocusable(true);
-        audioVideoButtonContainer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        audioVideoButtonContainer.setFocusable(!solarHidesMicrophone);
+        audioVideoButtonContainer.setImportantForAccessibility(solarHidesMicrophone ? View.IMPORTANT_FOR_ACCESSIBILITY_NO : View.IMPORTANT_FOR_ACCESSIBILITY_YES);
 
 //        audioVideoButtonContainer.setOnTouchListener((view, motionEvent) -> {
 //            createRecordCircle();
@@ -3774,12 +3799,12 @@ public class ChatActivityEnterView extends FrameLayout implements
             @Override
             public void setTranslationX(float translationX) {
                 innerTranslationX = translationX;
-                super.setTranslationX(
+                final float x =
                     dp(-DEFAULT_HEIGHT) +
                     innerTranslationX + attachLayoutPaddingTranslationX + attachLayoutTranslationX +
                     dp(giftButton != null && giftButton.getVisibility() == View.VISIBLE ? -DEFAULT_HEIGHT : 0) * (giftButton == null ? 0 : giftButton.getAlpha()) +
-                    dp(botButton != null && botButton.getVisibility() == VISIBLE ? -DEFAULT_HEIGHT : 0) * (botButton == null ? 0 : botButton.getAlpha())
-                );
+                    dp(botButton != null && botButton.getVisibility() == VISIBLE ? -DEFAULT_HEIGHT : 0) * (botButton == null ? 0 : botButton.getAlpha());
+                super.setTranslationX(solarHidesAttachButton ? Math.min(0, x + dp(DEFAULT_HEIGHT)) : x);
             }
         };
         scheduledButton.setImageDrawable(combinedDrawable);
@@ -6637,7 +6662,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
-        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat();
+        final boolean show = (show_ && com.joiveser.solargram.SolarConfig.SHOW_AI_BUTTON.get() || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat();
 
         if (shownAiButton == show) return;
         if (show) {
@@ -9790,12 +9815,15 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (isStories && isLiveComment) {
             layoutParams.rightMargin = dp(suggestButtonVisible ? 50 : 2) + Math.max(0, sendButton.width() - dp(DEFAULT_HEIGHT));
         } else if (attachVisible == 1 || attachVisible == 2/* && layoutParams.rightMargin != dp(2)*/) {
-            if (botButton != null && botButton.getVisibility() == VISIBLE && scheduledButton != null && scheduledButton.getVisibility() == VISIBLE && attachButton != null && attachButton.getVisibility() == VISIBLE) {
+            if (botButton != null && botButton.getVisibility() == VISIBLE && scheduledButton != null && scheduledButton.getVisibility() == VISIBLE && attachButton != null && (attachButton.getVisibility() == VISIBLE || solarHidesAttachButton)) {
                 layoutParams.rightMargin = dp(146);
             } else if (botButton != null && botButton.getVisibility() == VISIBLE || notifyButton != null && notifyButton.getVisibility() == VISIBLE || scheduledButton != null && scheduledButton.getTag() != null) {
                 layoutParams.rightMargin = dp(98);
             } else {
                 layoutParams.rightMargin = dp(50);
+            }
+            if (solarHidesAttachButton) {
+                layoutParams.rightMargin -= dp(DEFAULT_HEIGHT);
             }
         } else {
             if (scheduledButton != null && scheduledButton.getTag() != null) {
@@ -11823,7 +11851,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (messageEditText != null) {
                 messageEditText.setVisibility(View.VISIBLE);
             }
-            emojiButton.setVisibility(View.VISIBLE);
+            emojiButton.setVisibility(solarHidesEmojiButton ? View.GONE : View.VISIBLE);
             deleteRichDraftButton.setVisibility(View.GONE);
             sendButton.setLocked(false);
         }
@@ -15616,6 +15644,9 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (richDraftPreview != null) {
                 ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(50);
             }
+        }
+        if (solarHidesEmojiButton && messageEditText != null) {
+            ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin -= dp(34);
         }
         updateBotCommandsMenuContainerTopPadding();
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);

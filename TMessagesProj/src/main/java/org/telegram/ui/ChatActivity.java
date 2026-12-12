@@ -11052,7 +11052,9 @@ public class ChatActivity extends BaseFragment implements
         if (canSendMessages) {
             actionModeOtherItem.addSubItem(nkbtn_repeatascopy, R.drawable.msg_repeat, LocaleController.getString(R.string.RepeatAsCopy));
         }
-        actionModeOtherItem.addSubItem(solar_message_shot, R.drawable.msg_gallery, LocaleController.getString(R.string.SolarMessageShot));
+        if (com.joiveser.solargram.SolarConfig.SHOW_MESSAGE_SHOT.get()) {
+            actionModeOtherItem.addSubItem(solar_message_shot, R.drawable.msg_gallery, LocaleController.getString(R.string.SolarMessageShot));
+        }
         actionModeOtherItem.addSubItem(solar_brain, R.drawable.magic_stick_solar, "SolarBrain AI");
         actionModeOtherItem.addSubItem(nkbtn_hide, R.drawable.msg_disable, LocaleController.getString(R.string.Hide));
         actionModeOtherItem.addSubItem(nkbtn_report, R.drawable.msg_report, LocaleController.getString(R.string.ReportChat));

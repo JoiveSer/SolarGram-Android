@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Mostrar os stories deles</string>
     <string name="SolarRemoveMessageTail">Remover ponta do balão</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Só emojis e figurinhas adicionados</string>
+    <string name="SolarDuressAction">O que o PIN de emergência faz</string>
+    <string name="SolarDuressActionDecoy">Abre o modo isca sem chats</string>
+    <string name="SolarDuressActionWipe">Apaga os dados e fecha o app</string>
+    <string name="SolarDuressActionDecoyShort">Modo isca</string>
+    <string name="SolarDuressActionWipeShort">Apagar</string>
+    <string name="SolarDuressWipeTitle">Apagar os dados?</string>
+    <string name="SolarDuressWipeText">Quando você digitar o PIN de emergência na tela de bloqueio, o app apagará sem perguntar o arquivo de mensagens apagadas e editadas com suas mídias, o registro de atividade e os chats recentes e depois será fechado. Não é possível desfazer. Suas contas e os chats normais permanecem.</string>
+    <string name="SolarMessageFieldElementsHeader">Botões do campo de mensagem</string>
+    <string name="SolarMessageFieldElementAttach">Anexar</string>
+    <string name="SolarMessageFieldElementEmoji">Emoji</string>
+    <string name="SolarMessageFieldElementVoice">Voz</string>
+    <string name="SolarSettingsShowMessageShot">Mostrar “Captura de mensagens”</string>
+    <string name="SolarMessageFieldElementAiEditor">Editor de IA</string>
 </resources>

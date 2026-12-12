@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Показывать эти истории</string>
     <string name="SolarRemoveMessageTail">Убрать хвостик у сообщений</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Только добавленные эмодзи и стикеры</string>
+    <string name="SolarDuressAction">Что делает экстренный PIN-код</string>
+    <string name="SolarDuressActionDecoy">Открывает ложный режим без чатов</string>
+    <string name="SolarDuressActionWipe">Стирает данные и закрывает приложение</string>
+    <string name="SolarDuressActionDecoyShort">Ложный режим</string>
+    <string name="SolarDuressActionWipeShort">Стирать</string>
+    <string name="SolarDuressWipeTitle">Стирать данные?</string>
+    <string name="SolarDuressWipeText">Когда вы введёте экстренный PIN-код на экране блокировки, приложение без вопросов сотрёт архив удалённых и изменённых сообщений вместе с медиа, журнал активности и недавние чаты, а затем закроется. Вернуть стёртое нельзя. Аккаунты и обычные чаты останутся.</string>
+    <string name="SolarMessageFieldElementsHeader">Кнопки в поле ввода</string>
+    <string name="SolarMessageFieldElementAttach">Прикрепить</string>
+    <string name="SolarMessageFieldElementEmoji">Эмодзи</string>
+    <string name="SolarMessageFieldElementVoice">Голосовое</string>
+    <string name="SolarSettingsShowMessageShot">Показывать «Снимок сообщений»</string>
+    <string name="SolarMessageFieldElementAiEditor">ИИ-редактор</string>
 </resources>

@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Ihre Stories anzeigen</string>
     <string name="SolarRemoveMessageTail">Nachrichtenschwänzchen entfernen</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Nur hinzugefügte Emoji und Sticker</string>
+    <string name="SolarDuressAction">Was die Notfall-PIN bewirkt</string>
+    <string name="SolarDuressActionDecoy">Öffnet den Tarnmodus ohne Chats</string>
+    <string name="SolarDuressActionWipe">Löscht Daten und schließt die App</string>
+    <string name="SolarDuressActionDecoyShort">Tarnmodus</string>
+    <string name="SolarDuressActionWipeShort">Löschen</string>
+    <string name="SolarDuressWipeTitle">Daten löschen?</string>
+    <string name="SolarDuressWipeText">Wenn du die Notfall-PIN auf dem Sperrbildschirm eingibst, löscht die App ohne Nachfrage das Archiv gelöschter und bearbeiteter Nachrichten samt Medien, das Aktivitätsprotokoll und die letzten Chats und schließt sich dann. Das lässt sich nicht rückgängig machen. Deine Konten und normalen Chats bleiben erhalten.</string>
+    <string name="SolarMessageFieldElementsHeader">Schaltflächen im Eingabefeld</string>
+    <string name="SolarMessageFieldElementAttach">Anhängen</string>
+    <string name="SolarMessageFieldElementEmoji">Emoji</string>
+    <string name="SolarMessageFieldElementVoice">Sprachnachricht</string>
+    <string name="SolarSettingsShowMessageShot">„Nachrichten-Screenshot“ anzeigen</string>
+    <string name="SolarMessageFieldElementAiEditor">KI-Editor</string>
 </resources>

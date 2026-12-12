@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Afficher leurs stories</string>
     <string name="SolarRemoveMessageTail">Supprimer la queue des bulles</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Seulement les émojis et stickers ajoutés</string>
+    <string name="SolarDuressAction">Ce que fait le PIN de contrainte</string>
+    <string name="SolarDuressActionDecoy">Ouvre le mode leurre sans discussions</string>
+    <string name="SolarDuressActionWipe">Efface les données et ferme l\'app</string>
+    <string name="SolarDuressActionDecoyShort">Mode leurre</string>
+    <string name="SolarDuressActionWipeShort">Effacer</string>
+    <string name="SolarDuressWipeTitle">Effacer les données ?</string>
+    <string name="SolarDuressWipeText">Quand vous saisirez le PIN de contrainte sur l\'écran de verrouillage, l\'app effacera sans demander l\'archive des messages supprimés et modifiés avec leurs médias, le journal d\'activité et les discussions récentes, puis se fermera. Cette action est irréversible. Vos comptes et vos discussions habituelles sont conservés.</string>
+    <string name="SolarMessageFieldElementsHeader">Boutons du champ de saisie</string>
+    <string name="SolarMessageFieldElementAttach">Joindre</string>
+    <string name="SolarMessageFieldElementEmoji">Émoji</string>
+    <string name="SolarMessageFieldElementVoice">Vocal</string>
+    <string name="SolarSettingsShowMessageShot">Afficher « Capture de messages »</string>
+    <string name="SolarMessageFieldElementAiEditor">Éditeur IA</string>
 </resources>

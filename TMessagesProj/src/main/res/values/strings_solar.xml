@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Show Their Stories</string>
     <string name="SolarRemoveMessageTail">Remove Message Tail</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Show Only Added Emojis &amp; Stickers</string>
+    <string name="SolarDuressAction">What the Duress PIN Does</string>
+    <string name="SolarDuressActionDecoy">Opens Decoy Mode Without Chats</string>
+    <string name="SolarDuressActionWipe">Erases Data and Closes the App</string>
+    <string name="SolarDuressActionDecoyShort">Decoy</string>
+    <string name="SolarDuressActionWipeShort">Erase</string>
+    <string name="SolarDuressWipeTitle">Erase data?</string>
+    <string name="SolarDuressWipeText">When you enter the duress PIN on the lock screen, the app will erase the archive of deleted and edited messages with its media, the activity log and the recent chats without asking, and then close. This cannot be undone. Your accounts and regular chats stay.</string>
+    <string name="SolarMessageFieldElementsHeader">Message Field Elements</string>
+    <string name="SolarMessageFieldElementAttach">Attach</string>
+    <string name="SolarMessageFieldElementEmoji">Emoji</string>
+    <string name="SolarMessageFieldElementVoice">Voice</string>
+    <string name="SolarSettingsShowMessageShot">Show Message Shot</string>
+    <string name="SolarMessageFieldElementAiEditor">AI Editor</string>
 </resources>

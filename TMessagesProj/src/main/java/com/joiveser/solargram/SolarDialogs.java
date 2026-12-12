@@ -107,6 +107,31 @@ public final class SolarDialogs {
         fragment.showDialog(builder.create());
     }
 
+    static void chooseDuressAction(BaseFragment fragment, Runnable onChanged) {
+        CharSequence[] items = {getString(R.string.SolarDuressActionDecoy), getString(R.string.SolarDuressActionWipe)};
+        choose(fragment, R.string.SolarDuressAction, items, which -> {
+            if (which == 0) {
+                SolarConfig.DURESS_ERASES.set(false);
+                onChanged.run();
+                return;
+            }
+            Context context = fragment.getParentActivity();
+            if (context == null) {
+                return;
+            }
+            fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                    .setTitle(getString(R.string.SolarDuressWipeTitle))
+                    .setMessage(getString(R.string.SolarDuressWipeText))
+                    .setPositiveButton(getString(R.string.SolarDuressActionWipeShort), (dialog, button) -> {
+                        SolarConfig.DURESS_ERASES.set(true);
+                        onChanged.run();
+                    })
+                    .setNegativeButton(getString(R.string.Cancel), null)
+                    .makeRed(AlertDialog.BUTTON_POSITIVE)
+                    .create());
+        });
+    }
+
     public static void editSectionPin(BaseFragment fragment) {
         Context context = fragment.getParentActivity();
         if (context == null) {

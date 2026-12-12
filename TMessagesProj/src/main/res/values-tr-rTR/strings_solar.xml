@@ -136,4 +136,17 @@
     <string name="SolarUnhidePeerStoriesFeed">Hikayelerini göster</string>
     <string name="SolarRemoveMessageTail">Mesaj kuyruğunu kaldır</string>
     <string name="SolarShowOnlyAddedEmojisAndStickers">Yalnızca eklenen emoji ve çıkartmalar</string>
+    <string name="SolarDuressAction">Acil durum PIN\'i ne yapar</string>
+    <string name="SolarDuressActionDecoy">Sohbetsiz sahte modu açar</string>
+    <string name="SolarDuressActionWipe">Verileri siler ve uygulamayı kapatır</string>
+    <string name="SolarDuressActionDecoyShort">Sahte mod</string>
+    <string name="SolarDuressActionWipeShort">Sil</string>
+    <string name="SolarDuressWipeTitle">Veriler silinsin mi?</string>
+    <string name="SolarDuressWipeText">Acil durum PIN\'ini kilit ekranında girdiğinizde uygulama silinen ve düzenlenen mesajların arşivini medyalarıyla birlikte, etkinlik günlüğünü ve son sohbetleri sormadan siler ve ardından kapanır. Bu işlem geri alınamaz. Hesaplarınız ve normal sohbetleriniz kalır.</string>
+    <string name="SolarMessageFieldElementsHeader">Mesaj alanı düğmeleri</string>
+    <string name="SolarMessageFieldElementAttach">Ekle</string>
+    <string name="SolarMessageFieldElementEmoji">Emoji</string>
+    <string name="SolarMessageFieldElementVoice">Sesli</string>
+    <string name="SolarSettingsShowMessageShot">«Mesaj görüntüsü» göster</string>
+    <string name="SolarMessageFieldElementAiEditor">Yapay zekâ düzenleyicisi</string>
 </resources>
