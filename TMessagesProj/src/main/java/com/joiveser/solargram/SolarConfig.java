@@ -29,6 +29,8 @@ public enum SolarConfig {
     AUTO_BAN("channelAutoBanEnabled", false),
     REVEAL_HIDDEN_CHATS("hiddenChatsRevealed", false),
     LOCAL_FOLDERS("localFolders", false),
+    SCHEDULED_SENDING("useScheduledMessages", false),
+    RANDOM_FILE_NAMES("randomDownloadNames", false),
     HIDE_REACTIONS_CHANNELS("hideReactionsInChannels", false),
     HIDE_REACTIONS_GROUPS("hideReactionsInGroups", false),
     HIDE_REACTIONS_PRIVATE("hideReactionsInPrivateChats", false);

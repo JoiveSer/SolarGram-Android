@@ -107,4 +107,7 @@
     <string name="SolarLocalFolderGroups">Групи</string>
     <string name="SolarLocalFolderChannels">Канали</string>
     <string name="SolarLocalFolderBots">Боти</string>
+    <string name="SolarUseScheduledMessages">Надсилати через відкладені</string>
+    <string name="SolarUseScheduledMessagesDescription">Повідомлення надсилаються як відкладені приблизно за 12 секунд, з медіа довше. Так ви не з’являєтеся в мережі.\nНе користуйтеся цим за поганого зв’язку.</string>
+    <string name="SolarRandomDownloadNames">Випадкові імена для збережених файлів</string>
 </resources>

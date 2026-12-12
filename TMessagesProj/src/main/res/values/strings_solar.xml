@@ -107,4 +107,7 @@
     <string name="SolarLocalFolderGroups">Groups</string>
     <string name="SolarLocalFolderChannels">Channels</string>
     <string name="SolarLocalFolderBots">Bots</string>
+    <string name="SolarUseScheduledMessages">Schedule Messages</string>
+    <string name="SolarUseScheduledMessagesDescription">Automatically schedules outgoing messages to send after ~12 seconds (longer for media). Using this feature, you won\'t appear online.\nAvoid using on unreliable networks.</string>
+    <string name="SolarRandomDownloadNames">Random Names for Saved Files</string>
 </resources>

@@ -8,11 +8,14 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
+import org.telegram.messenger.SendMessageChatArguments;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
@@ -22,6 +25,7 @@ import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashMap;
@@ -32,6 +36,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.MessageHelper;
 
 /** Filters applied to outgoing text. The same rules as SolarOutgoingGuard.swift on iOS and outgoing_guard.cpp on Windows. */
@@ -128,12 +133,46 @@ public final class SolarOutgoing {
             SolarRadar.logEvent("SolarGram", getString(R.string.SolarLoginCodeTitle));
             AndroidUtilities.runOnUIThread(() -> askToSend(code, params, () -> {
                 process(params);
+                schedule(account, params);
                 resend.run();
             }));
             return true;
         }
         process(params);
+        schedule(account, params);
         return false;
+    }
+
+    /** In the ghost mode a message can go through the scheduled ones, so that sending it does not show the user online. The same delay as on Windows. */
+    private static void schedule(int account, SendMessagesHelper.SendMessageParams params) {
+        if (!SolarConfig.SCHEDULED_SENDING.get() || !NekoConfig.isGhostModeActive() || params.scheduleDate != 0
+                || params.payStars != 0 || params.suggestionParams != null || params.monoForumPeer != 0 || params.game != null || params.ttl != 0
+                || params.quick_reply_shortcut != null || params.quick_reply_shortcut_id != 0 || isTemplate(params.sendMessageChatArguments)
+                || DialogObject.isEncryptedDialog(params.peer) || params.peer == UserConfig.getInstance(account).getClientUserId()) {
+            return;
+        }
+        TLRPC.User user = params.peer > 0 ? MessagesController.getInstance(account).getUser(params.peer) : null;
+        if (user != null && user.bot) {
+            return;
+        }
+        long size = params.path == null ? 0 : new File(params.path).length();
+        int delay = 12 + (int) Math.max(6, Math.ceil(size / 1024.0 / 1024.0 * 0.7)) + 1;
+        params.scheduleDate = ConnectionsManager.getInstance(account).getCurrentTime() + delay;
+    }
+
+    /** Quick replies and welcome messages are stored, not sent. */
+    private static boolean isTemplate(SendMessageChatArguments arguments) {
+        return arguments != null && (arguments.welcomeMessageChatId != 0 || arguments.quickReplyShortcut != null || arguments.quickReplyShortcutId != 0);
+    }
+
+    /** A saved file keeps its extension but not the name that tells where it came from. */
+    public static String savedFileName(String name) {
+        if (name == null || !SolarConfig.RANDOM_FILE_NAMES.get()) {
+            return name;
+        }
+        int dot = name.lastIndexOf('.');
+        String random = Long.toString(Utilities.random.nextLong() & Long.MAX_VALUE, 36);
+        return dot > 0 ? random + name.substring(dot) : random;
     }
 
     private static boolean isForward(SendMessagesHelper.SendMessageParams params) {

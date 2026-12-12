@@ -107,4 +107,7 @@
     <string name="SolarLocalFolderGroups">Gruplar</string>
     <string name="SolarLocalFolderChannels">Kanallar</string>
     <string name="SolarLocalFolderBots">Botlar</string>
+    <string name="SolarUseScheduledMessages">Zamanlanmış gönder</string>
+    <string name="SolarUseScheduledMessagesDescription">Mesajlar yaklaşık 12 saniye sonra zamanlanmış mesaj olarak gönderilir (medyada daha uzun). Böylece çevrimiçi görünmezsiniz.\nZayıf bağlantıda kullanmayın.</string>
+    <string name="SolarRandomDownloadNames">Kaydedilen dosyalar için rastgele adlar</string>
 </resources>

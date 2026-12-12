@@ -5510,7 +5510,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         saveFile(selectedObject, fullPath, context, type, name, mime, onSaved, true);
     }
 
-    public static void saveFile(MessageObject selectedObject, String fullPath, Context context, final int type, final String name, final String mime, final Utilities.Callback<Uri> onSaved, boolean showProgress) {
+    public static void saveFile(MessageObject selectedObject, String fullPath, Context context, final int type, final String originalName, final String mime, final Utilities.Callback<Uri> onSaved, boolean showProgress) {
+        final String name = com.joiveser.solargram.SolarOutgoing.savedFileName(originalName);
         if (fullPath == null || context == null) {
             return;
         }

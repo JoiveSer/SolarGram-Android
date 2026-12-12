@@ -107,4 +107,7 @@
     <string name="SolarLocalFolderGroups">Grupos</string>
     <string name="SolarLocalFolderChannels">Canales</string>
     <string name="SolarLocalFolderBots">Bots</string>
+    <string name="SolarUseScheduledMessages">Programar mensajes</string>
+    <string name="SolarUseScheduledMessagesDescription">Los mensajes salientes se programan automáticamente para enviarse tras unos 12 segundos (más con archivos). Así no apareces en línea.\nNo lo uses con una conexión poco fiable.</string>
+    <string name="SolarRandomDownloadNames">Nombres aleatorios para los archivos guardados</string>
 </resources>
