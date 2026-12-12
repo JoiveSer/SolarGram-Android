@@ -117,4 +117,5 @@
     <string name="SolarBlockExternalLookupsAbout">Örneğin uygulama, albüm kapaklarını internette aramaz.</string>
     <string name="SolarOnlineBlink">~1,5 sn çevrimiçi görün</string>
     <string name="SolarOnlineBlinkAbout">Kısa süre çevrimiçi görünür, sonra çevrimdışı olursunuz.</string>
+    <string name="SolarBulkDeleteMonth">Son 30 gün</string>
 </resources>

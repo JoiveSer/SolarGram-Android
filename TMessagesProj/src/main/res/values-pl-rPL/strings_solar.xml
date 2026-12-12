@@ -117,4 +117,5 @@
     <string name="SolarBlockExternalLookupsAbout">Na przykład aplikacja nie będzie szukać okładek albumów w internecie.</string>
     <string name="SolarOnlineBlink">Pojawiaj się online na ~1,5 s</string>
     <string name="SolarOnlineBlinkAbout">Na chwilę pojawiasz się online, a potem od razu wychodzisz.</string>
+    <string name="SolarBulkDeleteMonth">Ostatnie 30 dni</string>
 </resources>

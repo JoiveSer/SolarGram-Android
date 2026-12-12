@@ -41,9 +41,9 @@ public final class SolarBulkDelete {
     }
 
     public static void choosePeriod(BaseFragment fragment, int account, long dialogId) {
-        String[] titles = {getString(R.string.SolarBulkDelete100), getString(R.string.SolarBulkDeleteDay), getString(R.string.SolarBulkDeleteWeek)};
+        String[] titles = {getString(R.string.SolarBulkDelete100), getString(R.string.SolarBulkDeleteDay), getString(R.string.SolarBulkDeleteWeek), getString(R.string.SolarBulkDeleteMonth)};
         int now = ConnectionsManager.getInstance(account).getCurrentTime();
-        int[] minDates = {0, now - DAY, now - 7 * DAY};
+        int[] minDates = {0, now - DAY, now - 7 * DAY, now - 30 * DAY};
         fragment.showDialog(new AlertDialog.Builder(fragment.getParentActivity(), fragment.getResourceProvider())
                 .setTitle(getString(R.string.SolarBulkDelete))
                 .setItems(titles, (dialog, which) -> new SolarBulkDelete(fragment, account, dialogId, titles[which], minDates[which], which == 0 ? PAGE : Integer.MAX_VALUE).search(0))

@@ -117,4 +117,5 @@
     <string name="SolarBlockExternalLookupsAbout">For example, the app won\'t look up album covers on the Internet.</string>
     <string name="SolarOnlineBlink">Show Online for ~1.5 s</string>
     <string name="SolarOnlineBlinkAbout">You appear online for a moment and then go offline.</string>
+    <string name="SolarBulkDeleteMonth">Delete Last 30 Days</string>
 </resources>
