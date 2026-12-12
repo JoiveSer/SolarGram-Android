@@ -110,4 +110,6 @@
     <string name="SolarUseScheduledMessages">Schedule Messages</string>
     <string name="SolarUseScheduledMessagesDescription">Automatically schedules outgoing messages to send after ~12 seconds (longer for media). Using this feature, you won\'t appear online.\nAvoid using on unreliable networks.</string>
     <string name="SolarRandomDownloadNames">Random Names for Saved Files</string>
+    <string name="SolarStreamerMaskPrivacy">Hide Phone and Username in Streamer Mode</string>
+    <string name="SolarStreamerMaskNotifications">Hide Notification Text in Streamer Mode</string>
 </resources>

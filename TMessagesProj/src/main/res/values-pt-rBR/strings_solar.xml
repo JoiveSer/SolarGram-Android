@@ -110,4 +110,6 @@
     <string name="SolarUseScheduledMessages">Agendar mensagens</string>
     <string name="SolarUseScheduledMessagesDescription">As mensagens são enviadas como agendadas, após cerca de 12 segundos (mais para mídia). Assim você não aparece online.\nNão use em redes instáveis.</string>
     <string name="SolarRandomDownloadNames">Nomes aleatórios para arquivos salvos</string>
+    <string name="SolarStreamerMaskPrivacy">Ocultar telefone e nome de usuário no modo streamer</string>
+    <string name="SolarStreamerMaskNotifications">Ocultar texto das notificações no modo streamer</string>
 </resources>

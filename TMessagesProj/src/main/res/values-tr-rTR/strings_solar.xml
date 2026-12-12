@@ -110,4 +110,6 @@
     <string name="SolarUseScheduledMessages">Zamanlanmış gönder</string>
     <string name="SolarUseScheduledMessagesDescription">Mesajlar yaklaşık 12 saniye sonra zamanlanmış mesaj olarak gönderilir (medyada daha uzun). Böylece çevrimiçi görünmezsiniz.\nZayıf bağlantıda kullanmayın.</string>
     <string name="SolarRandomDownloadNames">Kaydedilen dosyalar için rastgele adlar</string>
+    <string name="SolarStreamerMaskPrivacy">Yayıncı modunda numarayı ve kullanıcı adını gizle</string>
+    <string name="SolarStreamerMaskNotifications">Yayıncı modunda bildirim metnini gizle</string>
 </resources>

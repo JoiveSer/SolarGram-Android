@@ -110,4 +110,6 @@
     <string name="SolarUseScheduledMessages">Wysyłaj jako zaplanowane</string>
     <string name="SolarUseScheduledMessagesDescription">Wiadomości są wysyłane jako zaplanowane po około 12 sekundach, z multimediami dłużej. Dzięki temu nie pojawiasz się online.\nNie używaj przy słabym połączeniu.</string>
     <string name="SolarRandomDownloadNames">Losowe nazwy zapisywanych plików</string>
+    <string name="SolarStreamerMaskPrivacy">Ukryj numer i nazwę użytkownika w trybie streamera</string>
+    <string name="SolarStreamerMaskNotifications">Ukryj treść powiadomień w trybie streamera</string>
 </resources>

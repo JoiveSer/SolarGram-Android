@@ -110,4 +110,6 @@
     <string name="SolarUseScheduledMessages">Programma i messaggi</string>
     <string name="SolarUseScheduledMessagesDescription">I messaggi vengono inviati come programmati dopo circa 12 secondi, più a lungo con i media. In questo modo non risulti online.\nNon usarlo con una connessione instabile.</string>
     <string name="SolarRandomDownloadNames">Nomi casuali per i file salvati</string>
+    <string name="SolarStreamerMaskPrivacy">Nascondi telefono e nome utente in modalità streamer</string>
+    <string name="SolarStreamerMaskNotifications">Nascondi il testo delle notifiche in modalità streamer</string>
 </resources>

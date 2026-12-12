@@ -11,6 +11,8 @@ public enum SolarConfig {
     RELAY_CALLS("forceRelayCalls", true),
     REJECT_SECRET_CHATS("autoRejectSecretChats", false),
     STREAMER_MODE("streamerMode", false),
+    STREAMER_MASK_PRIVACY("streamerMaskPrivacy", true),
+    STREAMER_MASK_NOTIFICATIONS("streamerMaskNotifications", true),
     LOGIN_CODE_GUARD("loginCodeLeakGuard", true),
     STRIP_TRACKING("stripTrackingOnSend", true),
     ANTI_CAPS("antiCapsEnabled", false),
@@ -59,6 +61,16 @@ public enum SolarConfig {
             value = current = preferences().getBoolean(key, defaultValue);
         }
         return current;
+    }
+
+    /** The streamer mode hides the user's own phone number and username. */
+    public static boolean masksPrivacy() {
+        return STREAMER_MODE.get() && STREAMER_MASK_PRIVACY.get();
+    }
+
+    /** The streamer mode hides what notifications say. */
+    public static boolean masksNotifications() {
+        return STREAMER_MODE.get() && STREAMER_MASK_NOTIFICATIONS.get();
     }
 
     public boolean toggle() {

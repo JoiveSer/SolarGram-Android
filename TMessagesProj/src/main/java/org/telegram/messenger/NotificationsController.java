@@ -1816,7 +1816,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     private boolean shouldHideNotificationContentForPasscode() {
-        return (AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter) &&
+        return com.joiveser.solargram.SolarConfig.masksNotifications() || (AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter) &&
                 !NaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
     }
 
@@ -4934,8 +4934,9 @@ public class NotificationsController extends BaseController implements Notificat
         }
 
         long selfUserId = getUserConfig().getClientUserId();
-        boolean waitingForPasscode = AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter;
-        boolean hideNotificationContent = waitingForPasscode && !NaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
+        boolean masked = com.joiveser.solargram.SolarConfig.masksNotifications();
+        boolean waitingForPasscode = masked || AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter;
+        boolean hideNotificationContent = masked || waitingForPasscode && !NaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
         boolean passcode = SharedConfig.passcodeHash.length() > 0;
         FileLog.d("showExtraNotifications: passcode="+passcode+" waitingForPasscode=" + waitingForPasscode + " hideNotificationContent=" + hideNotificationContent + " selfUserId=" + selfUserId + " useSummaryNotification=" + useSummaryNotification);
 

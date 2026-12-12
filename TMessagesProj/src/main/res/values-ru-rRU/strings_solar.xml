@@ -110,4 +110,6 @@
     <string name="SolarUseScheduledMessages">Отправлять через отложенные</string>
     <string name="SolarUseScheduledMessagesDescription">Сообщения отправляются как отложенные примерно через 12 секунд, с медиа дольше. Так вы не появляетесь в сети.\nНе используйте при плохой связи.</string>
     <string name="SolarRandomDownloadNames">Случайные имена для сохранённых файлов</string>
+    <string name="SolarStreamerMaskPrivacy">Скрывать номер и имя пользователя в режиме стримера</string>
+    <string name="SolarStreamerMaskNotifications">Скрывать текст уведомлений в режиме стримера</string>
 </resources>

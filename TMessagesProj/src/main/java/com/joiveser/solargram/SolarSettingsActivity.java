@@ -67,6 +67,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.check(R.string.SolarRandomDownloadNames, SolarConfig.RANDOM_FILE_NAMES),
             Row.check(R.string.SolarStoryPrompt, SolarConfig.STORY_PROMPT),
             Row.check(R.string.SolarStreamerMode, SolarConfig.STREAMER_MODE),
+            Row.check(R.string.SolarStreamerMaskPrivacy, SolarConfig.STREAMER_MASK_PRIVACY),
+            Row.check(R.string.SolarStreamerMaskNotifications, SolarConfig.STREAMER_MASK_NOTIFICATIONS),
             Row.info(R.string.SolarStreamerInfo),
             Row.header(R.string.SolarSecurityHeader),
             Row.check(R.string.SolarPhishingGuard, SolarConfig.PHISHING_GUARD),
