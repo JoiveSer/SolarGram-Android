@@ -74,4 +74,23 @@
     <string name="SolarListAdded">Ajouté à la liste</string>
     <string name="SolarListRemoved">Retiré de la liste</string>
     <string name="SolarCreditPartisan">Code PIN de contrainte et discussions masquées.</string>
+    <string name="SolarSectionPin">Code PIN pour la section SolarGram</string>
+    <string name="SolarSectionPinAbout">Le code PIN est enregistré uniquement sur cet appareil, sous forme de hachage. Sans lui, la section ne s\'ouvre pas depuis les réglages de SolarGram.</string>
+    <string name="SolarSectionPinEnter">Saisissez votre code PIN pour ouvrir les réglages d\'anonymat.</string>
+    <string name="SolarSectionPinWrong">Code PIN incorrect</string>
+    <string name="SolarBrainSummarize">Résumer le texte</string>
+    <string name="SolarBrainReplies">Proposer 3 réponses</string>
+    <string name="SolarBrainProofread">Corriger les fautes et adoucir le ton</string>
+    <string name="SolarBrainExplain">Expliquer et lister les tâches</string>
+    <string name="SolarSummarizeChat">Résumer la discussion (50 derniers messages)</string>
+    <string name="SolarSummaryEmpty">Aucun message texte à résumer.</string>
+    <string name="SolarBrainEmpty">Le serveur a renvoyé une réponse vide.</string>
+    <string name="SolarBrainConfig">Modèle et serveur</string>
+    <string name="SolarMessageShot">Capture</string>
+    <string name="SolarBulkDelete">Supprimer mes messages par période</string>
+    <string name="SolarBulkDelete100">Supprimer mes 100 derniers messages</string>
+    <string name="SolarBulkDeleteDay">Supprimer les dernières 24 heures</string>
+    <string name="SolarBulkDeleteWeek">Supprimer les 7 derniers jours</string>
+    <string name="SolarStreakOnlyPrivate">Discussions privées uniquement</string>
+    <string name="SolarStreakMinDays">Afficher à partir de (jours)</string>
 </resources>

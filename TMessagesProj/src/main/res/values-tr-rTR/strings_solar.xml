@@ -74,4 +74,23 @@
     <string name="SolarListAdded">Listeye eklendi</string>
     <string name="SolarListRemoved">Listeden kaldırıldı</string>
     <string name="SolarCreditPartisan">Acil durum PIN\'i ve gizli sohbetler.</string>
+    <string name="SolarSectionPin">SolarGram bölümü için PIN</string>
+    <string name="SolarSectionPinAbout">PIN yalnızca bu cihazda karma olarak saklanır. PIN olmadan bölüm SolarGram ayarlarından açılmaz.</string>
+    <string name="SolarSectionPinEnter">Anonimlik ayarlarını açmak için PIN\'inizi girin.</string>
+    <string name="SolarSectionPinWrong">Yanlış PIN</string>
+    <string name="SolarBrainSummarize">Metni özetle</string>
+    <string name="SolarBrainReplies">3 yanıt öner</string>
+    <string name="SolarBrainProofread">Hataları düzelt ve tonu yumuşat</string>
+    <string name="SolarBrainExplain">Açıkla ve yapılacakları listele</string>
+    <string name="SolarSummarizeChat">Sohbeti özetle (son 50 mesaj)</string>
+    <string name="SolarSummaryEmpty">Özetlenecek metin mesajı yok.</string>
+    <string name="SolarBrainEmpty">Sunucu boş yanıt döndürdü.</string>
+    <string name="SolarBrainConfig">Model ve sunucu</string>
+    <string name="SolarMessageShot">Görüntü</string>
+    <string name="SolarBulkDelete">Mesajlarımı döneme göre sil</string>
+    <string name="SolarBulkDelete100">Son 100 mesajımı sil</string>
+    <string name="SolarBulkDeleteDay">Son 24 saatteki mesajlarımı sil</string>
+    <string name="SolarBulkDeleteWeek">Son 7 gündeki mesajlarımı sil</string>
+    <string name="SolarStreakOnlyPrivate">Yalnızca özel sohbetlerde</string>
+    <string name="SolarStreakMinDays">Şuradan itibaren göster (gün)</string>
 </resources>

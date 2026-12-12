@@ -22,7 +22,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /** Chat streaks: days in a row on which both sides wrote. The same rules as SolarStreakStore on iOS. */
 public final class SolarStreaks {
 
-    private static final int MIN_DAYS = 2;
+    private static final int DEFAULT_MIN_DAYS = 2;
+    private static final String MIN_DAYS_KEY = "streakMinDays";
     private static final ConcurrentHashMap<String, Streak> CACHE = new ConcurrentHashMap<>();
 
     private record Streak(int current, int best, int outDay, int inDay, int streakDay, boolean pinned) {
@@ -112,6 +113,18 @@ public final class SolarStreaks {
         return streak.current() > 0 && (streak.pinned() || streak.streakDay() >= today() - 1);
     }
 
+    static int minDays() {
+        try {
+            return Math.max(1, Integer.parseInt(SolarConfig.getText(MIN_DAYS_KEY)));
+        } catch (NumberFormatException e) {
+            return DEFAULT_MIN_DAYS;
+        }
+    }
+
+    static void setMinDays(int days) {
+        SolarConfig.setText(MIN_DAYS_KEY, Integer.toString(days));
+    }
+
     static int days(int account, long dialogId) {
         Streak streak = load(key(account, dialogId));
         return isActive(streak) ? streak.current() : 0;
@@ -128,11 +141,11 @@ public final class SolarStreaks {
 
     /** Adds "🔥5" to a chat's name in the chat list. */
     public static CharSequence decorate(int account, long dialogId, CharSequence name) {
-        if (name == null || dialogId == 0 || !SolarConfig.STREAKS.get()) {
+        if (name == null || dialogId == 0 || !SolarConfig.STREAKS.get() || dialogId < 0 && SolarConfig.STREAKS_ONLY_PRIVATE.get()) {
             return name;
         }
         Streak streak = load(key(account, dialogId));
-        if (streak.current() < MIN_DAYS || !isActive(streak)) {
+        if (streak.current() < minDays() || !isActive(streak)) {
             return name;
         }
         return TextUtils.concat(name, " 🔥" + streak.current());

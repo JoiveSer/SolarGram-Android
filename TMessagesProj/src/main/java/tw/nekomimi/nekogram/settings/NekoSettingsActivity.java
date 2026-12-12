@@ -55,7 +55,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.UUID;
 
-import com.joiveser.solargram.SolarSettingsActivity;
+import com.joiveser.solargram.SolarDialogs;
 
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.AppRestartHelper;
@@ -338,7 +338,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         if (position == chatRow) {
             presentFragment(new NekoChatSettingsActivity());
         } else if (position == solarRow) {
-            presentFragment(new SolarSettingsActivity());
+            SolarDialogs.openSettings(this);
         } else if (position == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
         } else if (position == passcodeRow) {

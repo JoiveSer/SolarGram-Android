@@ -74,4 +74,23 @@
     <string name="SolarListAdded">Добавлен в список</string>
     <string name="SolarListRemoved">Удалён из списка</string>
     <string name="SolarCreditPartisan">Экстренный PIN-код и скрытые чаты.</string>
+    <string name="SolarSectionPin">PIN-код на раздел SolarGram</string>
+    <string name="SolarSectionPinAbout">PIN-код хранится только на этом устройстве в виде хеша. Без него раздел не открыть из настроек SolarGram.</string>
+    <string name="SolarSectionPinEnter">Введите PIN-код, чтобы открыть настройки анонимности.</string>
+    <string name="SolarSectionPinWrong">Неверный PIN-код</string>
+    <string name="SolarBrainSummarize">Кратко пересказать</string>
+    <string name="SolarBrainReplies">Предложить 3 ответа</string>
+    <string name="SolarBrainProofread">Исправить ошибки и смягчить тон</string>
+    <string name="SolarBrainExplain">Объяснить и выписать задачи</string>
+    <string name="SolarSummarizeChat">Пересказать чат (последние 50 сообщений)</string>
+    <string name="SolarSummaryEmpty">Нет текстовых сообщений для пересказа.</string>
+    <string name="SolarBrainEmpty">Сервер прислал пустой ответ.</string>
+    <string name="SolarBrainConfig">Модель и сервер</string>
+    <string name="SolarMessageShot">Снимок</string>
+    <string name="SolarBulkDelete">Удалить мои сообщения за период</string>
+    <string name="SolarBulkDelete100">Последние 100 моих сообщений</string>
+    <string name="SolarBulkDeleteDay">За последние 24 часа</string>
+    <string name="SolarBulkDeleteWeek">За последние 7 дней</string>
+    <string name="SolarStreakOnlyPrivate">Только в личных чатах</string>
+    <string name="SolarStreakMinDays">Показывать начиная с (дней)</string>
 </resources>

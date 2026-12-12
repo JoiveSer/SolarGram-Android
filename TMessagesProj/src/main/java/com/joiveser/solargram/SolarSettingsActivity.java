@@ -48,10 +48,15 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
 
     private static final Row DURESS_PIN = new Row(TYPE_TEXT, R.string.SolarDuressPin, null);
 
+    private static final Row SECTION_PIN = new Row(TYPE_TEXT, R.string.SolarSectionPin, null);
+
+    private static final Row STREAK_MIN_DAYS = new Row(TYPE_TEXT, R.string.SolarStreakMinDays, null);
+
     private static final Row[] ROWS = {
             GHOST,
             MAX_ANONYMITY,
-            Row.info(0),
+            SECTION_PIN,
+            Row.info(R.string.SolarSectionPinAbout),
             Row.header(R.string.SolarPrivacyHeader),
             Row.check(R.string.SolarAlwaysOnline, SolarConfig.ALWAYS_ONLINE),
             Row.check(R.string.SolarRelayCalls, SolarConfig.RELAY_CALLS),
@@ -78,6 +83,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.info(0),
             Row.header(R.string.SolarInterfaceHeader),
             Row.check(R.string.SolarStreaks, SolarConfig.STREAKS),
+            Row.check(R.string.SolarStreakOnlyPrivate, SolarConfig.STREAKS_ONLY_PRIVATE),
+            STREAK_MIN_DAYS,
             Row.check(R.string.SolarRadar, SolarConfig.ACTIVITY_RADAR),
             RADAR_LOG,
             Row.check(R.string.SolarOnlineAlerts, SolarConfig.ONLINE_ALERTS),
@@ -117,6 +124,14 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             SolarDialogs.showRadarLog(this);
             return;
         }
+        if (row == SECTION_PIN) {
+            SolarDialogs.editSectionPin(this);
+            return;
+        }
+        if (row == STREAK_MIN_DAYS) {
+            SolarDialogs.editStreakMinDays(this);
+            return;
+        }
         if (row == DURESS_PIN) {
             SolarDialogs.editDuressPin(this);
             return;
@@ -129,7 +144,7 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             FlagSecureReason.refresh(getParentActivity().getWindow());
         } else if (row.config() == SolarConfig.REVEAL_HIDDEN_CHATS) {
             SolarHiddenChats.refresh();
-        } else if (row.config() == SolarConfig.STREAKS) {
+        } else if (row.config() == SolarConfig.STREAKS || row.config() == SolarConfig.STREAKS_ONLY_PRIVATE) {
             getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
         }
     }

@@ -74,4 +74,23 @@
     <string name="SolarListAdded">Додано до списку</string>
     <string name="SolarListRemoved">Видалено зі списку</string>
     <string name="SolarCreditPartisan">Аварійний PIN-код і приховані чати.</string>
+    <string name="SolarSectionPin">PIN-код на розділ SolarGram</string>
+    <string name="SolarSectionPinAbout">PIN-код зберігається лише на цьому пристрої у вигляді хешу. Без нього розділ не відкрити з налаштувань SolarGram.</string>
+    <string name="SolarSectionPinEnter">Введіть PIN-код, щоб відкрити налаштування анонімності.</string>
+    <string name="SolarSectionPinWrong">Неправильний PIN-код</string>
+    <string name="SolarBrainSummarize">Коротко переказати</string>
+    <string name="SolarBrainReplies">Запропонувати 3 відповіді</string>
+    <string name="SolarBrainProofread">Виправити помилки й пом’якшити тон</string>
+    <string name="SolarBrainExplain">Пояснити та виписати завдання</string>
+    <string name="SolarSummarizeChat">Переказати чат (останні 50 повідомлень)</string>
+    <string name="SolarSummaryEmpty">Немає текстових повідомлень для переказу.</string>
+    <string name="SolarBrainEmpty">Сервер надіслав порожню відповідь.</string>
+    <string name="SolarBrainConfig">Модель і сервер</string>
+    <string name="SolarMessageShot">Знімок</string>
+    <string name="SolarBulkDelete">Видалити мої повідомлення за період</string>
+    <string name="SolarBulkDelete100">Останні 100 моїх повідомлень</string>
+    <string name="SolarBulkDeleteDay">За останні 24 години</string>
+    <string name="SolarBulkDeleteWeek">За останні 7 днів</string>
+    <string name="SolarStreakOnlyPrivate">Лише в особистих чатах</string>
+    <string name="SolarStreakMinDays">Показувати від (днів)</string>
 </resources>

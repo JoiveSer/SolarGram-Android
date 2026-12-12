@@ -74,4 +74,23 @@
     <string name="SolarListAdded">Aggiunto all\'elenco</string>
     <string name="SolarListRemoved">Rimosso dalla lista</string>
     <string name="SolarCreditPartisan">PIN di emergenza e chat nascoste.</string>
+    <string name="SolarSectionPin">PIN per la sezione SolarGram</string>
+    <string name="SolarSectionPinAbout">Il PIN è salvato solo su questo dispositivo, come hash. Senza, la sezione non si apre dalle impostazioni di SolarGram.</string>
+    <string name="SolarSectionPinEnter">Inserisci il PIN per aprire le impostazioni di anonimato.</string>
+    <string name="SolarSectionPinWrong">PIN errato</string>
+    <string name="SolarBrainSummarize">Riassumi il testo</string>
+    <string name="SolarBrainReplies">Suggerisci 3 risposte</string>
+    <string name="SolarBrainProofread">Correggi gli errori e addolcisci il tono</string>
+    <string name="SolarBrainExplain">Spiega ed elenca cosa fare</string>
+    <string name="SolarSummarizeChat">Riassumi la chat (ultimi 50 messaggi)</string>
+    <string name="SolarSummaryEmpty">Non ci sono messaggi di testo da riassumere.</string>
+    <string name="SolarBrainEmpty">Il server ha restituito una risposta vuota.</string>
+    <string name="SolarBrainConfig">Modello e server</string>
+    <string name="SolarMessageShot">Istantanea</string>
+    <string name="SolarBulkDelete">Elimina i miei messaggi per periodo</string>
+    <string name="SolarBulkDelete100">Ultimi 100 miei messaggi</string>
+    <string name="SolarBulkDeleteDay">Ultime 24 ore</string>
+    <string name="SolarBulkDeleteWeek">Ultimi 7 giorni</string>
+    <string name="SolarStreakOnlyPrivate">Solo nelle chat private</string>
+    <string name="SolarStreakMinDays">Mostra a partire da (giorni)</string>
 </resources>

@@ -488,6 +488,9 @@ public class ChatActivity extends BaseFragment implements
     private final static int nkbtn_report = 2041;
     private final static int nkbtn_clearDeleted = 2100;
     private final static int nkbtn_viewDeleted = 2101;
+    private final static int solar_chat_menu = 2110;
+    private final static int solar_brain = 2111;
+    private final static int solar_message_shot = 2112;
 
     public int shareAlertDebugMode = DEBUG_SHARE_ALERT_MODE_NORMAL;
     public boolean shareAlertDebugTopicsSlowMotion;
@@ -4955,6 +4958,9 @@ public class ChatActivity extends BaseFragment implements
             if (NaConfig.INSTANCE.getShowAddToBookmark().Bool()) {
                 bookmarksItem = headerItem.lazilyAddSubItem(nkbtn_bookmarks_manager, R.drawable.msg_fave, getString(R.string.BookmarksManager));
                 headerItem.setSubItemShown(nkbtn_bookmarks_manager, BookmarksHelper.getBookmarkedMessageIds(currentAccount, dialog_id).length > 0);
+            }
+            if (!isTopic && chatMode == 0 && currentEncryptedChat == null && !UserObject.isUserSelf(currentUser)) {
+                headerItem.lazilyAddSubItem(solar_chat_menu, R.drawable.ayu_ghost, "SolarGram");
             }
             hideTitleItem = NaConfig.INSTANCE.getChatMenuItemHideTitle().Bool() ? headerItem.lazilyAddSubItem(nkheaderbtn_hide_title, R.drawable.hide_title, getString(R.string.HideTitle)) : null;
             if (NaConfig.INSTANCE.getChatMenuItemViewDeleted().Bool() && NaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) headerItem.lazilyAddSubItem(nkbtn_viewDeleted, R.drawable.msg_view_file, getString(R.string.ViewDeleted));
@@ -11046,6 +11052,8 @@ public class ChatActivity extends BaseFragment implements
         if (canSendMessages) {
             actionModeOtherItem.addSubItem(nkbtn_repeatascopy, R.drawable.msg_repeat, LocaleController.getString(R.string.RepeatAsCopy));
         }
+        actionModeOtherItem.addSubItem(solar_message_shot, R.drawable.msg_gallery, LocaleController.getString(R.string.SolarMessageShot));
+        actionModeOtherItem.addSubItem(solar_brain, R.drawable.magic_stick_solar, "SolarBrain AI");
         actionModeOtherItem.addSubItem(nkbtn_hide, R.drawable.msg_disable, LocaleController.getString(R.string.Hide));
         actionModeOtherItem.addSubItem(nkbtn_report, R.drawable.msg_report, LocaleController.getString(R.string.ReportChat));
         actionModeOtherItem.addSubItem(nkbtn_detail,R.drawable.msg_info,LocaleController.getString(R.string.MessageDetails));
@@ -46548,6 +46556,14 @@ public class ChatActivity extends BaseFragment implements
             clearSelectionMode();
         } else if (id == nkactionbarbtn_selectBetween) {
             performSelectBetweenMessages();
+        } else if (id == solar_chat_menu) {
+            com.joiveser.solargram.SolarDialogs.showPeerMenu(ChatActivity.this, currentAccount, dialog_id);
+        } else if (id == solar_brain) {
+            ArrayList<MessageObject> messages = getSelectedMessages();
+            Collections.reverse(messages);
+            com.joiveser.solargram.SolarBrain.showActions(ChatActivity.this, messages);
+        } else if (id == solar_message_shot) {
+            com.joiveser.solargram.SolarMessageShot.share(ChatActivity.this, getSelectedMessages());
         } else if (id == nkheaderbtn_zibi) {
             getMessageHelper().createDeleteHistoryAlert(ChatActivity.this, currentChat, forumTopic, mergeDialogId, themeDelegate);
         } else if (id == nkbtn_clearDeleted) {

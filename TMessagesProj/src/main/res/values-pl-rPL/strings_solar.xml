@@ -74,4 +74,23 @@
     <string name="SolarListAdded">Dodano do listy</string>
     <string name="SolarListRemoved">Usunięto z listy</string>
     <string name="SolarCreditPartisan">Alarmowy kod PIN i ukryte czaty.</string>
+    <string name="SolarSectionPin">PIN do sekcji SolarGram</string>
+    <string name="SolarSectionPinAbout">PIN jest przechowywany tylko na tym urządzeniu w postaci skrótu. Bez niego sekcji nie otworzysz z ustawień SolarGram.</string>
+    <string name="SolarSectionPinEnter">Wpisz kod PIN, aby otworzyć ustawienia anonimowości.</string>
+    <string name="SolarSectionPinWrong">Nieprawidłowy kod PIN</string>
+    <string name="SolarBrainSummarize">Streść tekst</string>
+    <string name="SolarBrainReplies">Zaproponuj 3 odpowiedzi</string>
+    <string name="SolarBrainProofread">Popraw błędy i złagodź ton</string>
+    <string name="SolarBrainExplain">Wyjaśnij i wypisz zadania</string>
+    <string name="SolarSummarizeChat">Streść czat (ostatnie 50 wiadomości)</string>
+    <string name="SolarSummaryEmpty">Brak wiadomości tekstowych do streszczenia.</string>
+    <string name="SolarBrainEmpty">Serwer zwrócił pustą odpowiedź.</string>
+    <string name="SolarBrainConfig">Model i serwer</string>
+    <string name="SolarMessageShot">Zrzut</string>
+    <string name="SolarBulkDelete">Usuń moje wiadomości z okresu</string>
+    <string name="SolarBulkDelete100">Ostatnie 100 moich wiadomości</string>
+    <string name="SolarBulkDeleteDay">Z ostatnich 24 godzin</string>
+    <string name="SolarBulkDeleteWeek">Z ostatnich 7 dni</string>
+    <string name="SolarStreakOnlyPrivate">Tylko w czatach prywatnych</string>
+    <string name="SolarStreakMinDays">Pokazuj od (dni)</string>
 </resources>

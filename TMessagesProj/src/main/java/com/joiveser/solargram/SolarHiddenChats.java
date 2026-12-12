@@ -13,6 +13,7 @@ public final class SolarHiddenChats {
 
     private static final String PIN_KEY = "duressPinHash";
     private static final String DECOY_KEY = "decoyModeActive";
+    private static final String SECTION_PIN_KEY = "anonymousPasscodeHash";
 
     private static volatile Boolean decoy;
 
@@ -62,6 +63,19 @@ public final class SolarHiddenChats {
 
     public static boolean isDuressPin(String code) {
         return hasDuressPin() && hash(code).equals(SolarConfig.getText(PIN_KEY));
+    }
+
+    public static boolean hasSectionPin() {
+        return !SolarConfig.getText(SECTION_PIN_KEY).isEmpty();
+    }
+
+    /** An empty PIN removes the lock of the SolarGram settings. */
+    public static void setSectionPin(String pin) {
+        SolarConfig.setText(SECTION_PIN_KEY, pin.isEmpty() ? "" : hash(pin));
+    }
+
+    public static boolean isSectionPin(String pin) {
+        return hash(pin).equals(SolarConfig.getText(SECTION_PIN_KEY));
     }
 
     private static String hash(String pin) {

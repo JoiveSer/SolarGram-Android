@@ -16,6 +16,7 @@ public enum SolarConfig {
     ANTI_CAPS("antiCapsEnabled", false),
     TEXT_REPLACEMENTS("textReplacementsEnabled", true),
     STREAKS("chatStreaksEnabled", true),
+    STREAKS_ONLY_PRIVATE("streakOnlyPrivate", false),
     ONLINE_ALERTS("presenceOnlineAlerts", false),
     HIDE_BIRTHDAYS("hideBirthdays", false),
     HIDE_GIFTS("hideGiftsUi", false),

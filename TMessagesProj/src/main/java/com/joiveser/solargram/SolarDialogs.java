@@ -9,6 +9,8 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.FrameLayout;
 
+import org.telegram.messenger.ChatObject;
+import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
@@ -16,6 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
@@ -103,6 +106,74 @@ public final class SolarDialogs {
         fragment.showDialog(builder.create());
     }
 
+    public static void editSectionPin(BaseFragment fragment) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        EditTextBoldCursor input = createInput(context, "", "PIN", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.SolarSectionPin))
+                .setMessage(getString(R.string.SolarSectionPinAbout))
+                .setView(wrap(context, input))
+                .setPositiveButton(getString(R.string.Save), (dialog, which) -> {
+                    if (input.length() >= 4) {
+                        SolarHiddenChats.setSectionPin(input.getText().toString());
+                    } else {
+                        toast(fragment, getString(R.string.SolarDuressPinLength));
+                    }
+                })
+                .setNegativeButton(getString(R.string.Cancel), null);
+        if (SolarHiddenChats.hasSectionPin()) {
+            builder.setNeutralButton(getString(R.string.Delete), (dialog, which) -> SolarHiddenChats.setSectionPin(""));
+        }
+        fragment.showDialog(builder.create());
+    }
+
+    /** Opens the SolarGram settings, asking for the PIN first when one is set. */
+    public static void openSettings(BaseFragment fragment) {
+        Context context = fragment.getParentActivity();
+        if (context == null || !SolarHiddenChats.hasSectionPin()) {
+            fragment.presentFragment(new SolarSettingsActivity());
+            return;
+        }
+        EditTextBoldCursor input = createInput(context, "", "PIN", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle("SolarGram")
+                .setMessage(getString(R.string.SolarSectionPinEnter))
+                .setView(wrap(context, input))
+                .setPositiveButton(getString(R.string.OK), (dialog, which) -> {
+                    if (SolarHiddenChats.isSectionPin(input.getText().toString())) {
+                        fragment.presentFragment(new SolarSettingsActivity());
+                    } else {
+                        toast(fragment, getString(R.string.SolarSectionPinWrong));
+                    }
+                })
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .create());
+    }
+
+    public static void editStreakMinDays(BaseFragment fragment) {
+        Context context = fragment.getParentActivity();
+        if (context == null) {
+            return;
+        }
+        EditTextBoldCursor input = createInput(context, Integer.toString(SolarStreaks.minDays()), "2", InputType.TYPE_CLASS_NUMBER);
+        fragment.showDialog(new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.SolarStreakMinDays))
+                .setView(wrap(context, input))
+                .setPositiveButton(getString(R.string.Save), (dialog, which) -> {
+                    try {
+                        SolarStreaks.setMinDays(Integer.parseInt(input.getText().toString()));
+                    } catch (NumberFormatException e) {
+                        return;
+                    }
+                    fragment.getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+                })
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .create());
+    }
+
     public static void showRadarLog(BaseFragment fragment) {
         Context context = fragment.getParentActivity();
         if (context == null) {
@@ -140,6 +211,14 @@ public final class SolarDialogs {
         if (SolarStreaks.isEligible(account, dialogId)) {
             titles.add(getString(R.string.SolarEditStreak));
             actions.add(() -> editStreak(fragment, account, dialogId));
+        }
+        if (fragment instanceof ChatActivity chat) {
+            titles.add(getString(R.string.SolarSummarizeChat));
+            actions.add(() -> SolarBrain.summarizeChat(chat));
+        }
+        if (!DialogObject.isEncryptedDialog(dialogId) && !ChatObject.isChannelAndNotMegaGroup(MessagesController.getInstance(account).getChat(-dialogId))) {
+            titles.add(getString(R.string.SolarBulkDelete));
+            actions.add(() -> SolarBulkDelete.choosePeriod(fragment, account, dialogId));
         }
         TLRPC.User user = dialogId > 0 ? MessagesController.getInstance(account).getUser(dialogId) : null;
         if (user != null && !user.bot) {
