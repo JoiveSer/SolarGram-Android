@@ -1,0 +1,122 @@
+package com.joiveser.solargram;
+
+import static org.telegram.messenger.LocaleController.getString;
+
+import android.content.Context;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.telegram.messenger.FlagSecureReason;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.R;
+import org.telegram.ui.Cells.TextCell;
+import org.telegram.ui.Cells.TextCheckCell;
+import org.telegram.ui.Cells.TextInfoPrivacyCell;
+
+import tw.nekomimi.nekogram.settings.BaseNekoSettingsActivity;
+import tw.nekomimi.nekogram.settings.GhostModeActivity;
+import tw.nekomimi.nekogram.ui.cells.HeaderCell;
+
+/** Functions SolarGram has on every platform on top of the NagramX ones. */
+public class SolarSettingsActivity extends BaseNekoSettingsActivity {
+
+    private record Row(int type, int text, SolarConfig config) {
+        static Row header(int text) {
+            return new Row(TYPE_HEADER, text, null);
+        }
+
+        static Row check(int text, SolarConfig config) {
+            return new Row(TYPE_CHECK, text, config);
+        }
+
+        static Row info(int text) {
+            return new Row(TYPE_INFO_PRIVACY, text, null);
+        }
+    }
+
+    private static final Row GHOST = new Row(TYPE_TEXT, R.string.SolarGhostMode, null);
+
+    private static final Row[] ROWS = {
+            GHOST,
+            Row.info(0),
+            Row.header(R.string.SolarPrivacyHeader),
+            Row.check(R.string.SolarAlwaysOnline, SolarConfig.ALWAYS_ONLINE),
+            Row.check(R.string.SolarRelayCalls, SolarConfig.RELAY_CALLS),
+            Row.check(R.string.SolarRejectSecretChats, SolarConfig.REJECT_SECRET_CHATS),
+            Row.check(R.string.SolarStreamerMode, SolarConfig.STREAMER_MODE),
+            Row.info(R.string.SolarStreamerInfo),
+            Row.header(R.string.SolarSecurityHeader),
+            Row.check(R.string.SolarLoginCodeGuard, SolarConfig.LOGIN_CODE_GUARD),
+            Row.info(R.string.SolarLoginCodeInfo),
+            Row.header(R.string.SolarTextHeader),
+            Row.check(R.string.SolarStripTracking, SolarConfig.STRIP_TRACKING),
+            Row.check(R.string.SolarAntiCaps, SolarConfig.ANTI_CAPS),
+            Row.check(R.string.SolarTextReplacements, SolarConfig.TEXT_REPLACEMENTS),
+            Row.info(0),
+            Row.check(R.string.SolarStreaks, SolarConfig.STREAKS),
+            Row.info(0),
+    };
+
+    @Override
+    protected void updateRows() {
+        super.updateRows();
+        rowCount = ROWS.length;
+    }
+
+    @Override
+    protected String getActionBarTitle() {
+        return getString(R.string.SolarFunctions);
+    }
+
+    @Override
+    protected void onItemClick(View view, int position, float x, float y) {
+        Row row = ROWS[position];
+        if (row == GHOST) {
+            presentFragment(new GhostModeActivity());
+            return;
+        }
+        if (row.config() == null) {
+            return;
+        }
+        ((TextCheckCell) view).setChecked(row.config().toggle());
+        if (row.config() == SolarConfig.STREAMER_MODE && getParentActivity() != null) {
+            FlagSecureReason.refresh(getParentActivity().getWindow());
+        } else if (row.config() == SolarConfig.STREAKS) {
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+        }
+    }
+
+    @Override
+    protected BaseListAdapter createAdapter(Context context) {
+        return new ListAdapter(context);
+    }
+
+    private class ListAdapter extends BaseListAdapter {
+
+        public ListAdapter(Context context) {
+            super(context);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean partial) {
+            Row row = ROWS[position];
+            boolean divider = position + 1 < ROWS.length && ROWS[position + 1].type() == TYPE_CHECK;
+            if (holder.itemView instanceof TextCheckCell cell) {
+                cell.setTextAndCheck(getString(row.text()), row.config().get(), divider);
+            } else if (holder.itemView instanceof HeaderCell cell) {
+                cell.setText(getString(row.text()));
+            } else if (holder.itemView instanceof TextInfoPrivacyCell cell) {
+                cell.setText(row.text() == 0 ? null : getString(row.text()));
+            } else if (holder.itemView instanceof TextCell cell) {
+                cell.setTextAndIcon(getString(row.text()), R.drawable.ayu_ghost, false);
+            }
+        }
+
+        @Override
+        public int getItemViewType(int position) {
+            return ROWS[position].type();
+        }
+    }
+}

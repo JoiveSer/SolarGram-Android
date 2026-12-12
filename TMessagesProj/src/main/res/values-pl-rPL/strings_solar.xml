@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">Podstawa tej aplikacji: tryb ducha, filtry, tłumacze i ustawienia.</string>
     <string name="SolarCreditTelegram">Podstawa aplikacji: oficjalny klient Telegram.</string>
     <string name="SolarCreditAyuGram">Tryb ducha, zapisywanie usuniętych wiadomości i edycji, jednorazowe multimedia, daty odczytu, filtry Regex, tryb streamera, potwierdzenia wysyłania.</string>
+    <string name="SolarFunctions">Funkcje SolarGram</string>
+    <string name="SolarTextHeader">Wysyłany tekst</string>
+    <string name="SolarSecurityHeader">Bezpieczeństwo</string>
+    <string name="SolarPrivacyHeader">Prywatność</string>
+    <string name="SolarGhostMode">Tryb ducha</string>
+    <string name="SolarStreamerInfo">W trybie streamera aplikacja jest czarna na zrzutach, nagraniach i transmisjach ekranu.</string>
+    <string name="SolarAlwaysOnline">Zawsze online</string>
+    <string name="SolarRelayCalls">Połączenia tylko przez serwery Telegram (ukryj IP)</string>
+    <string name="SolarRejectSecretChats">Odrzucaj tajne czaty</string>
+    <string name="SolarStreamerMode">Tryb streamera</string>
+    <string name="SolarStripTracking">Usuwaj trackery z linków</string>
+    <string name="SolarAntiCaps">Anti-Caps: usuwaj WIELKIE LITERY</string>
+    <string name="SolarTextReplacements">Autokorekty (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Ochrona kodu logowania</string>
+    <string name="SolarLoginCodeInfo">Jeśli wiadomość zawiera kod logowania, który Telegram przysłał w ciągu ostatnich 15 minut, aplikacja zatrzyma wysyłanie i poprosi o potwierdzenie.</string>
+    <string name="SolarLoginCodeTitle">Kod logowania do Telegrama</string>
+    <string name="SolarLoginCodeText">Wiadomość zawiera niedawny kod logowania (%1$s). Nikomu nie podawaj takich kodów, nawet pomocy technicznej Telegrama.\n\nWysłać mimo to?</string>
+    <string name="SolarSendAnyway">Wyślij mimo to</string>
+    <string name="SolarStreaks">Serie w czatach</string>
 </resources>

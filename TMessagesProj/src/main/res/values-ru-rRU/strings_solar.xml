@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">Основа этого приложения: режим призрака, фильтры, переводчики и настройки.</string>
     <string name="SolarCreditTelegram">Основа приложения: официальный клиент Telegram.</string>
     <string name="SolarCreditAyuGram">Режим призрака, сохранение удалённых сообщений и правок, исчезающие медиа, даты прочтения, Regex-фильтры, режим стримера, подтверждения отправки.</string>
+    <string name="SolarFunctions">Функции SolarGram</string>
+    <string name="SolarTextHeader">Отправляемый текст</string>
+    <string name="SolarSecurityHeader">Безопасность</string>
+    <string name="SolarPrivacyHeader">Приватность</string>
+    <string name="SolarGhostMode">Режим призрака</string>
+    <string name="SolarStreamerInfo">В режиме стримера приложение выглядит чёрным на скриншотах, записи экрана и трансляции.</string>
+    <string name="SolarAlwaysOnline">Всегда в сети</string>
+    <string name="SolarRelayCalls">Звонки только через серверы Telegram (скрыть IP)</string>
+    <string name="SolarRejectSecretChats">Отклонять секретные чаты</string>
+    <string name="SolarStreamerMode">Режим стримера</string>
+    <string name="SolarStripTracking">Удалять трекеры из ссылок</string>
+    <string name="SolarAntiCaps">Anti-Caps: убирать КАПС</string>
+    <string name="SolarTextReplacements">Автозамены (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Защита от отправки кода входа</string>
+    <string name="SolarLoginCodeInfo">Если в сообщении есть код входа, который Telegram прислал за последние 15 минут, приложение остановит отправку и спросит подтверждение.</string>
+    <string name="SolarLoginCodeTitle">Код входа в Telegram</string>
+    <string name="SolarLoginCodeText">В сообщении есть недавний код входа (%1$s). Никому не сообщайте такие коды, даже поддержке Telegram.\n\nВсё равно отправить?</string>
+    <string name="SolarSendAnyway">Всё равно отправить</string>
+    <string name="SolarStreaks">Огоньки в чатах</string>
 </resources>

@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">La base di questa app: modalità fantasma, filtri, traduttori e impostazioni.</string>
     <string name="SolarCreditTelegram">L\'app in sé: il client ufficiale di Telegram.</string>
     <string name="SolarCreditAyuGram">Modalità fantasma, salvataggio di messaggi eliminati e modifiche, media a visualizzazione singola, date di lettura, filtri regex, modalità streamer, conferme di invio.</string>
+    <string name="SolarFunctions">Funzioni di SolarGram</string>
+    <string name="SolarTextHeader">Testo in uscita</string>
+    <string name="SolarSecurityHeader">Sicurezza</string>
+    <string name="SolarPrivacyHeader">Privacy</string>
+    <string name="SolarGhostMode">Modalità fantasma</string>
+    <string name="SolarStreamerInfo">In modalità streamer l’app appare nera in screenshot, registrazioni e trasmissioni.</string>
+    <string name="SolarAlwaysOnline">Sempre online</string>
+    <string name="SolarRelayCalls">Chiamate solo tramite i server di Telegram (nascondi IP)</string>
+    <string name="SolarRejectSecretChats">Rifiuta le chat segrete</string>
+    <string name="SolarStreamerMode">Modalità streamer</string>
+    <string name="SolarStripTracking">Rimuovi i tracker dai link</string>
+    <string name="SolarAntiCaps">Anti-Caps: rimuovi il MAIUSCOLO</string>
+    <string name="SolarTextReplacements">Sostituzioni nel testo (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Protezione codice di accesso</string>
+    <string name="SolarLoginCodeInfo">Se un messaggio contiene un codice di accesso inviato da Telegram negli ultimi 15 minuti, l\'app lo blocca e ti chiede conferma.</string>
+    <string name="SolarLoginCodeTitle">Codice di accesso a Telegram</string>
+    <string name="SolarLoginCodeText">Il messaggio contiene un codice di accesso recente (%1$s). Non condividere mai questi codici con nessuno, nemmeno con l\'assistenza di Telegram.\n\nInviare comunque?</string>
+    <string name="SolarSendAnyway">Invia comunque</string>
+    <string name="SolarStreaks">Streak nelle chat</string>
 </resources>

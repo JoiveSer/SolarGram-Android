@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">La base de cette application : mode fantôme, filtres, traducteurs et réglages.</string>
     <string name="SolarCreditTelegram">L\'app elle-même : le client Telegram officiel.</string>
     <string name="SolarCreditAyuGram">Mode fantôme, conservation des messages supprimés et des modifications, médias à vue unique, dates de lecture, filtres Regex, mode streamer, confirmations d\'envoi.</string>
+    <string name="SolarFunctions">Fonctions de SolarGram</string>
+    <string name="SolarTextHeader">Texte envoyé</string>
+    <string name="SolarSecurityHeader">Sécurité</string>
+    <string name="SolarPrivacyHeader">Confidentialité</string>
+    <string name="SolarGhostMode">Mode fantôme</string>
+    <string name="SolarStreamerInfo">En mode streamer, l’application apparaît noire sur les captures, enregistrements et diffusions.</string>
+    <string name="SolarAlwaysOnline">Toujours en ligne</string>
+    <string name="SolarRelayCalls">Appels uniquement via les serveurs Telegram (masquer l\'IP)</string>
+    <string name="SolarRejectSecretChats">Refuser les discussions secrètes</string>
+    <string name="SolarStreamerMode">Mode streamer</string>
+    <string name="SolarStripTracking">Supprimer les traqueurs des liens</string>
+    <string name="SolarAntiCaps">Anti-Caps : supprimer les MAJUSCULES</string>
+    <string name="SolarTextReplacements">Remplacements de texte (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Protection du code de connexion</string>
+    <string name="SolarLoginCodeInfo">Si un message contient un code de connexion envoyé par Telegram au cours des 15 dernières minutes, l\'app bloque l\'envoi et demande une confirmation.</string>
+    <string name="SolarLoginCodeTitle">Code de connexion Telegram</string>
+    <string name="SolarLoginCodeText">Le message contient un code de connexion récent (%1$s). Ne communiquez jamais ces codes à qui que ce soit, pas même au support Telegram.\n\nEnvoyer quand même ?</string>
+    <string name="SolarSendAnyway">Envoyer quand même</string>
+    <string name="SolarStreaks">Séries dans les discussions</string>
 </resources>

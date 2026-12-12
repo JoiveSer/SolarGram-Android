@@ -1,0 +1,52 @@
+package com.joiveser.solargram;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.telegram.messenger.ApplicationLoader;
+
+/** SolarGram's own switches. Names and defaults match SolarSettings.swift on iOS. */
+public enum SolarConfig {
+    ALWAYS_ONLINE("eternalOnline", false),
+    RELAY_CALLS("forceRelayCalls", true),
+    REJECT_SECRET_CHATS("autoRejectSecretChats", false),
+    STREAMER_MODE("streamerMode", false),
+    LOGIN_CODE_GUARD("loginCodeLeakGuard", true),
+    STRIP_TRACKING("stripTrackingOnSend", true),
+    ANTI_CAPS("antiCapsEnabled", false),
+    TEXT_REPLACEMENTS("textReplacementsEnabled", true),
+    STREAKS("chatStreaksEnabled", true);
+
+    private static SharedPreferences preferences;
+
+    private final String key;
+    private final boolean defaultValue;
+    private volatile Boolean value;
+
+    SolarConfig(String key, boolean defaultValue) {
+        this.key = key;
+        this.defaultValue = defaultValue;
+    }
+
+    static synchronized SharedPreferences preferences() {
+        if (preferences == null) {
+            preferences = ApplicationLoader.applicationContext.getSharedPreferences("solargram", Context.MODE_PRIVATE);
+        }
+        return preferences;
+    }
+
+    public boolean get() {
+        Boolean current = value;
+        if (current == null) {
+            value = current = preferences().getBoolean(key, defaultValue);
+        }
+        return current;
+    }
+
+    public boolean toggle() {
+        boolean updated = !get();
+        value = updated;
+        preferences().edit().putBoolean(key, updated).apply();
+        return updated;
+    }
+}

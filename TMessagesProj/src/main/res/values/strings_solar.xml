@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">The base of this app: ghost mode, filters, translators and settings.</string>
     <string name="SolarCreditTelegram">The app itself: the official Telegram client.</string>
     <string name="SolarCreditAyuGram">Ghost Mode, saving deleted messages and edits, one-time media, read dates, regex filters, Streamer Mode, send confirmations.</string>
+    <string name="SolarFunctions">SolarGram functions</string>
+    <string name="SolarTextHeader">Outgoing text</string>
+    <string name="SolarSecurityHeader">Security</string>
+    <string name="SolarPrivacyHeader">Privacy</string>
+    <string name="SolarGhostMode">Ghost mode</string>
+    <string name="SolarStreamerInfo">In streamer mode the app is black in screenshots, screen recordings and broadcasts.</string>
+    <string name="SolarAlwaysOnline">Always Online</string>
+    <string name="SolarRelayCalls">Calls Only Through Telegram Servers (Hide IP)</string>
+    <string name="SolarRejectSecretChats">Decline Secret Chats</string>
+    <string name="SolarStreamerMode">Streamer Mode</string>
+    <string name="SolarStripTracking">Remove Trackers from Links</string>
+    <string name="SolarAntiCaps">Anti-Caps: Remove ALL CAPS</string>
+    <string name="SolarTextReplacements">Text Replacements (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Login Code Guard</string>
+    <string name="SolarLoginCodeInfo">If a message contains a login code that Telegram sent in the last 15 minutes, the app stops it and asks you to confirm.</string>
+    <string name="SolarLoginCodeTitle">Telegram Login Code</string>
+    <string name="SolarLoginCodeText">The message contains a recent login code (%1$s). Never share these codes with anyone, not even Telegram support.\n\nSend anyway?</string>
+    <string name="SolarSendAnyway">Send Anyway</string>
+    <string name="SolarStreaks">Chat Streaks</string>
 </resources>

@@ -2283,6 +2283,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
         if (topicIconInName == null) {
             nameString = MessageHelper.zalgoFilter(nameString);
+            if (!isTopic && currentDialogFolderId == 0) {
+                nameString = com.joiveser.solargram.SolarStreaks.decorate(currentAccount, currentDialogId, nameString);
+            }
         }
         int timeWidth;
         if (drawTime) {

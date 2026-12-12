@@ -17923,6 +17923,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 windowLayoutParams.flags &=~ WindowManager.LayoutParams.FLAG_SECURE;
                 AndroidUtilities.logFlagSecure();
             }*/
+            if (com.joiveser.solargram.SolarConfig.STREAMER_MODE.get()) {
+                windowLayoutParams.flags |= WindowManager.LayoutParams.FLAG_SECURE;
+            } else {
+                windowLayoutParams.flags &= ~WindowManager.LayoutParams.FLAG_SECURE;
+            }
             windowLayoutParams.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_IS_FORWARD_NAVIGATION;
             windowView.setFocusable(false);
             containerView.setFocusable(false);

@@ -471,6 +471,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
         flagSecureReason = new FlagSecureReason(getWindow(), () -> SharedConfig.passcodeHash.length() > 0 && !SharedConfig.allowScreenCapture);
         flagSecureReason.attach();
+        FlagSecureReason.refresh(getWindow());
 
         super.onCreate(savedInstanceState);
         if (Build.VERSION.SDK_INT >= 24) {

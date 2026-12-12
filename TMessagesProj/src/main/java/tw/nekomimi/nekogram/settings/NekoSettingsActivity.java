@@ -55,6 +55,8 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.UUID;
 
+import com.joiveser.solargram.SolarSettingsActivity;
+
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.AppRestartHelper;
 import tw.nekomimi.nekogram.helpers.CloudSettingsHelper;
@@ -69,6 +71,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private static final int MENU_SEARCH = 1;
     private static final int MENU_SYNC = 2;
 
+    private int solarRow;
     private int generalRow;
     private int translatorRow;
     private int chatRow;
@@ -89,6 +92,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     protected void updateRows() {
         super.updateRows();
 
+        solarRow = addRow();
         generalRow = addRow();
         translatorRow = addRow();
         chatRow = addRow();
@@ -333,6 +337,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     protected void onItemClick(View view, int position, float x, float y) {
         if (position == chatRow) {
             presentFragment(new NekoChatSettingsActivity());
+        } else if (position == solarRow) {
+            presentFragment(new SolarSettingsActivity());
         } else if (position == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
         } else if (position == passcodeRow) {
@@ -394,6 +400,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                     TextCell textCell = (TextCell) holder.itemView;
                     if (position == chatRow) {
                         textCell.setTextAndIcon(getString(R.string.Chat), R.drawable.msg_discussion, true);
+                    } else if (position == solarRow) {
+                        textCell.setTextAndIcon(getString(R.string.SolarFunctions), R.drawable.ayu_ghost, true);
                     } else if (position == generalRow) {
                         textCell.setTextAndIcon(getString(R.string.General), R.drawable.msg_theme, true);
                     } else if (position == translatorRow) {
@@ -411,7 +419,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                     } else if (position == appRestartRow) {
                         textCell.setTextAndIcon(getString(R.string.RestartApp), R.drawable.msg_retry_solar, true);
                     } else if (position == aboutRow) {
-                        textCell.setTextAndIcon(getString(R.string.About), R.drawable.msg_info, true);
+                        textCell.setTextAndIcon(getString(R.string.SolarCredits), R.drawable.msg_info, true);
                     }
                     break;
                 }
@@ -423,7 +431,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         public int getItemViewType(int position) {
             if (position == categoriesEndRow || position == nSettingsEndRow) {
                 return TYPE_SHADOW;
-            } else if (position == chatRow || position == generalRow || position == passcodeRow || position == experimentRow || position == translatorRow ||
+            } else if (position == solarRow || position == chatRow || position == generalRow || position == passcodeRow || position == experimentRow || position == translatorRow ||
                     position == importSettingsRow || position == exportSettingsRow || position == resetSettingsRow || position == appRestartRow ||
                     position == aboutRow) {
                 return TYPE_TEXT;

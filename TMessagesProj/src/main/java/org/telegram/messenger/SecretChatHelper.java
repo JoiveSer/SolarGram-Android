@@ -194,6 +194,10 @@ public class SecretChatHelper extends BaseController {
         TLRPC.EncryptedChat existingChat = getMessagesController().getEncryptedChatDB(newChat.id, false);
 
         if (newChat instanceof TLRPC.TL_encryptedChatRequested && existingChat == null) {
+            if (com.joiveser.solargram.SolarConfig.REJECT_SECRET_CHATS.get()) {
+                declineSecretChat(newChat.id, false);
+                return;
+            }
 
             long userId = newChat.participant_id;
             if (userId == getUserConfig().getClientUserId()) {

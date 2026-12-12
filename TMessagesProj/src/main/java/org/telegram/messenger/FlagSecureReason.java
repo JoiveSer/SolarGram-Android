@@ -3,6 +3,8 @@ package org.telegram.messenger;
 import android.view.Window;
 import android.view.WindowManager;
 
+import com.joiveser.solargram.SolarConfig;
+
 import java.util.HashMap;
 
 public class FlagSecureReason {
@@ -59,6 +61,10 @@ public class FlagSecureReason {
         updateWindowSecure(window);
     }
 
+    public static void refresh(Window window) {
+        updateWindowSecure(window);
+    }
+
     private static void updateWindowSecure(Window window) {
         if (window == null) {
             return;
@@ -74,7 +80,7 @@ public class FlagSecureReason {
     }
 
     public static boolean isSecuredNow(Window window) {
-        return false/*currentSecureReasons != null && currentSecureReasons.get(window) != null*/;
+        return SolarConfig.STREAMER_MODE.get()/*currentSecureReasons != null && currentSecureReasons.get(window) != null*/;
     }
 
     public interface FlagSecureCondition {

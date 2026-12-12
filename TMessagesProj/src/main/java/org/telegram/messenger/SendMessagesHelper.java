@@ -4291,6 +4291,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendMessage(SendMessageParams sendMessageParams) {
+        if (com.joiveser.solargram.SolarOutgoing.intercept(currentAccount, sendMessageParams, () -> sendMessage(sendMessageParams))) {
+            return;
+        }
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;
@@ -12184,6 +12187,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public static class SendMessageParams {
+        /** SolarGram has already checked and changed the text. */
+        public boolean solarProcessed;
         public String message;
         public String caption;
         public TLRPC.MessageMedia location;

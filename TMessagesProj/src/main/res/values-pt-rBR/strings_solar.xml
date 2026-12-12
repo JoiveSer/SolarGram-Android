@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">A base deste app: modo fantasma, filtros, tradutores e configurações.</string>
     <string name="SolarCreditTelegram">O próprio app: o cliente oficial do Telegram.</string>
     <string name="SolarCreditAyuGram">Modo fantasma, salvamento de mensagens apagadas e edições, mídia de visualização única, datas de leitura, filtros regex, modo streamer, confirmações de envio.</string>
+    <string name="SolarFunctions">Funções do SolarGram</string>
+    <string name="SolarTextHeader">Texto enviado</string>
+    <string name="SolarSecurityHeader">Segurança</string>
+    <string name="SolarPrivacyHeader">Privacidade</string>
+    <string name="SolarGhostMode">Modo fantasma</string>
+    <string name="SolarStreamerInfo">No modo streamer, o app aparece preto em capturas, gravações e transmissões.</string>
+    <string name="SolarAlwaysOnline">Sempre online</string>
+    <string name="SolarRelayCalls">Chamadas somente pelos servidores do Telegram (ocultar IP)</string>
+    <string name="SolarRejectSecretChats">Recusar chats secretos</string>
+    <string name="SolarStreamerMode">Modo streamer</string>
+    <string name="SolarStripTracking">Remover rastreadores dos links</string>
+    <string name="SolarAntiCaps">Anti-Caps: remover TEXTO EM MAIÚSCULAS</string>
+    <string name="SolarTextReplacements">Substituições de texto (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Proteção do código de login</string>
+    <string name="SolarLoginCodeInfo">Se uma mensagem contém um código de login que o Telegram enviou nos últimos 15 minutos, o app a bloqueia e pede sua confirmação.</string>
+    <string name="SolarLoginCodeTitle">Código de login do Telegram</string>
+    <string name="SolarLoginCodeText">A mensagem contém um código de login recente (%1$s). Nunca compartilhe esses códigos com ninguém, nem com o suporte do Telegram.\n\nEnviar mesmo assim?</string>
+    <string name="SolarSendAnyway">Enviar mesmo assim</string>
+    <string name="SolarStreaks">Sequências nos chats</string>
 </resources>

@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">Die Basis dieser App: Geistermodus, Filter, Übersetzer und Einstellungen.</string>
     <string name="SolarCreditTelegram">Die App selbst: der offizielle Telegram-Client.</string>
     <string name="SolarCreditAyuGram">Geistermodus, Speichern gelöschter und bearbeiteter Nachrichten, Einmal-Medien, Lesezeiten, Regex-Filter, Streamer-Modus, Sendebestätigungen.</string>
+    <string name="SolarFunctions">SolarGram-Funktionen</string>
+    <string name="SolarTextHeader">Ausgehender Text</string>
+    <string name="SolarSecurityHeader">Sicherheit</string>
+    <string name="SolarPrivacyHeader">Privatsphäre</string>
+    <string name="SolarGhostMode">Geistermodus</string>
+    <string name="SolarStreamerInfo">Im Streamer-Modus erscheint die App in Screenshots, Aufnahmen und Übertragungen schwarz.</string>
+    <string name="SolarAlwaysOnline">Immer online</string>
+    <string name="SolarRelayCalls">Anrufe nur über Telegram-Server (IP verbergen)</string>
+    <string name="SolarRejectSecretChats">Geheime Chats ablehnen</string>
+    <string name="SolarStreamerMode">Streamer-Modus</string>
+    <string name="SolarStripTracking">Tracker aus Links entfernen</string>
+    <string name="SolarAntiCaps">Anti-Caps: GROSSSCHREIBUNG entfernen</string>
+    <string name="SolarTextReplacements">Textersetzungen (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Schutz vor Anmeldecode-Versand</string>
+    <string name="SolarLoginCodeInfo">Wenn eine Nachricht einen Anmeldecode enthält, den Telegram in den letzten 15 Minuten gesendet hat, hält die App sie an und bittet um Bestätigung.</string>
+    <string name="SolarLoginCodeTitle">Telegram-Anmeldecode</string>
+    <string name="SolarLoginCodeText">Die Nachricht enthält einen aktuellen Anmeldecode (%1$s). Gib solche Codes niemals weiter, auch nicht an den Telegram-Support.\n\nTrotzdem senden?</string>
+    <string name="SolarSendAnyway">Trotzdem senden</string>
+    <string name="SolarStreaks">Chat-Streaks</string>
 </resources>

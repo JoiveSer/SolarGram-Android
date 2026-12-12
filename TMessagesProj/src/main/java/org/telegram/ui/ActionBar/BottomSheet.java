@@ -1315,6 +1315,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        org.telegram.messenger.FlagSecureReason.refresh(getWindow());
         onCreateInternal();
     }
 

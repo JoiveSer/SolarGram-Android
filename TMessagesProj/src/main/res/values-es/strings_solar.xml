@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">La base de esta app: modo fantasma, filtros, traductores y ajustes.</string>
     <string name="SolarCreditTelegram">La base de la app: el cliente oficial de Telegram.</string>
     <string name="SolarCreditAyuGram">Modo fantasma, guardado de mensajes eliminados y ediciones, multimedia de un solo uso, fechas de lectura, filtros regex, modo streamer, confirmaciones de envío.</string>
+    <string name="SolarFunctions">Funciones de SolarGram</string>
+    <string name="SolarTextHeader">Texto saliente</string>
+    <string name="SolarSecurityHeader">Seguridad</string>
+    <string name="SolarPrivacyHeader">Privacidad</string>
+    <string name="SolarGhostMode">Modo fantasma</string>
+    <string name="SolarStreamerInfo">En el modo streamer, la app se ve negra en capturas, grabaciones y retransmisiones.</string>
+    <string name="SolarAlwaysOnline">Siempre en línea</string>
+    <string name="SolarRelayCalls">Llamadas solo por los servidores de Telegram (ocultar IP)</string>
+    <string name="SolarRejectSecretChats">Rechazar chats secretos</string>
+    <string name="SolarStreamerMode">Modo streamer</string>
+    <string name="SolarStripTracking">Eliminar rastreadores de los enlaces</string>
+    <string name="SolarAntiCaps">Anti-Caps: quitar MAYÚSCULAS</string>
+    <string name="SolarTextReplacements">Reemplazos de texto (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Protección de códigos</string>
+    <string name="SolarLoginCodeInfo">Si un mensaje contiene un código de inicio de sesión que Telegram envió en los últimos 15 minutos, la app detiene el envío y te pide confirmación.</string>
+    <string name="SolarLoginCodeTitle">Código de inicio de sesión de Telegram</string>
+    <string name="SolarLoginCodeText">El mensaje contiene un código de inicio de sesión reciente (%1$s). No compartas nunca estos códigos con nadie, ni siquiera con el soporte de Telegram.\n\n¿Enviar de todos modos?</string>
+    <string name="SolarSendAnyway">Enviar de todos modos</string>
+    <string name="SolarStreaks">Rachas en los chats</string>
 </resources>

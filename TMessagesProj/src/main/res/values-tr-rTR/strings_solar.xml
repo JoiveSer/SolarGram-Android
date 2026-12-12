@@ -6,4 +6,23 @@
     <string name="SolarCreditNagramX">Bu uygulamanın temeli: hayalet modu, filtreler, çevirmenler ve ayarlar.</string>
     <string name="SolarCreditTelegram">Uygulamanın temeli: resmi Telegram istemcisi.</string>
     <string name="SolarCreditAyuGram">Hayalet modu, silinen mesajların ve düzenlemelerin kaydı, tek seferlik medya, okunma tarihleri, regex filtreleri, yayıncı modu, gönderme onayları.</string>
+    <string name="SolarFunctions">SolarGram işlevleri</string>
+    <string name="SolarTextHeader">Gönderilen metin</string>
+    <string name="SolarSecurityHeader">Güvenlik</string>
+    <string name="SolarPrivacyHeader">Gizlilik</string>
+    <string name="SolarGhostMode">Hayalet modu</string>
+    <string name="SolarStreamerInfo">Yayıncı modunda uygulama ekran görüntülerinde, kayıtlarda ve yayınlarda siyah görünür.</string>
+    <string name="SolarAlwaysOnline">Her zaman çevrimiçi</string>
+    <string name="SolarRelayCalls">Aramalar yalnızca Telegram sunucuları üzerinden (IP\'yi gizle)</string>
+    <string name="SolarRejectSecretChats">Gizli sohbetleri reddet</string>
+    <string name="SolarStreamerMode">Yayıncı modu</string>
+    <string name="SolarStripTracking">Bağlantılardaki izleyicileri kaldır</string>
+    <string name="SolarAntiCaps">Anti-Caps: BÜYÜK HARFLERİ kaldır</string>
+    <string name="SolarTextReplacements">Metin değiştirmeleri (:shrug:, --&gt;, !=)</string>
+    <string name="SolarLoginCodeGuard">Giriş kodu koruması</string>
+    <string name="SolarLoginCodeInfo">Mesajda Telegram\'ın son 15 dakika içinde gönderdiği bir giriş kodu varsa uygulama gönderimi durdurur ve onayınızı ister.</string>
+    <string name="SolarLoginCodeTitle">Telegram giriş kodu</string>
+    <string name="SolarLoginCodeText">Mesajda yakın zamanda alınmış bir giriş kodu var (%1$s). Bu kodları kimseyle, Telegram desteğiyle bile paylaşmayın.\n\nYine de gönderilsin mi?</string>
+    <string name="SolarSendAnyway">Yine de gönder</string>
+    <string name="SolarStreaks">Sohbet serileri</string>
 </resources>
