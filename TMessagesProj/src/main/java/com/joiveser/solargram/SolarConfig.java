@@ -32,6 +32,7 @@ public enum SolarConfig {
     REVEAL_HIDDEN_CHATS("hiddenChatsRevealed", false),
     LOCAL_FOLDERS("localFolders", false),
     SCHEDULED_SENDING("useScheduledMessages", false),
+    ONLINE_BLINK("onlineBlink", false),
     RANDOM_FILE_NAMES("randomDownloadNames", false),
     BLOCK_LOOKUPS("blockExternalLookups", true),
     SIMPLE_REPLIES("simpleQuotesAndReplies", false),

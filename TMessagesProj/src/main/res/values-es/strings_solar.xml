@@ -115,4 +115,6 @@
     <string name="SolarSimpleQuotesAndReplies">Respuestas simples sin colores</string>
     <string name="SolarBlockExternalLookups">No contactar con servicios de terceros</string>
     <string name="SolarBlockExternalLookupsAbout">Por ejemplo, la app no buscará carátulas de álbumes en internet.</string>
+    <string name="SolarOnlineBlink">Aparecer en línea ~1,5 s</string>
+    <string name="SolarOnlineBlinkAbout">Apareces en línea un momento y luego te desconectas.</string>
 </resources>

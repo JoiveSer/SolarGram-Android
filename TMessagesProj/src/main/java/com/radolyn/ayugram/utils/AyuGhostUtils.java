@@ -1,5 +1,7 @@
 package com.radolyn.ayugram.utils;
 
+import com.joiveser.solargram.SolarConfig;
+
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
@@ -19,6 +21,11 @@ import tw.nekomimi.nekogram.NekoConfig;
 public class AyuGhostUtils {
 
     private static final int OFFLINE_DELAY_MS = 1000;
+    private static final int BLINK_MS = 1500;
+
+    /** The online status that the ghost mode itself asked for, so it is not turned into an offline one. */
+    private static final class BlinkStatus extends TL_account.updateStatus {
+    }
 
     public static Long getDialogId(TLRPC.InputPeer peer) {
         long dialogId;
@@ -173,7 +180,7 @@ public class AyuGhostUtils {
         }
 
         // Force offline if online status sending disabled
-        if (!NekoConfig.sendOnlinePackets.Bool() && object instanceof TL_account.updateStatus updateStatus) {
+        if (!NekoConfig.sendOnlinePackets.Bool() && object instanceof TL_account.updateStatus updateStatus && !(object instanceof BlinkStatus)) {
             FileLog.d("GhostMode: Forcing offline status in updateStatus request.");
             updateStatus.offline = true;
         }
@@ -219,7 +226,11 @@ public class AyuGhostUtils {
                 }
 
                 FileLog.d("GhostMode: Scheduling delayed offline status update.");
-                Utilities.globalQueue.postRunnable(() -> performStatusRequest(true), OFFLINE_DELAY_MS);
+                boolean blink = SolarConfig.ONLINE_BLINK.get();
+                if (blink) {
+                    getConnectionsManager().sendRequest(new BlinkStatus(), null);
+                }
+                Utilities.globalQueue.postRunnable(() -> performStatusRequest(true), blink ? BLINK_MS : OFFLINE_DELAY_MS);
             };
         }
         return onCompleteOrig;

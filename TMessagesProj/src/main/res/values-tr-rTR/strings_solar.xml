@@ -115,4 +115,6 @@
     <string name="SolarSimpleQuotesAndReplies">Renksiz basit yanıtlar</string>
     <string name="SolarBlockExternalLookups">Üçüncü taraf hizmetlere bağlanma</string>
     <string name="SolarBlockExternalLookupsAbout">Örneğin uygulama, albüm kapaklarını internette aramaz.</string>
+    <string name="SolarOnlineBlink">~1,5 sn çevrimiçi görün</string>
+    <string name="SolarOnlineBlinkAbout">Kısa süre çevrimiçi görünür, sonra çevrimdışı olursunuz.</string>
 </resources>

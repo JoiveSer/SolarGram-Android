@@ -115,4 +115,6 @@
     <string name="SolarSimpleQuotesAndReplies">Прості відповіді без кольорів</string>
     <string name="SolarBlockExternalLookups">Не звертатися до сторонніх сервісів</string>
     <string name="SolarBlockExternalLookupsAbout">Наприклад, застосунок не шукатиме обкладинки альбомів в інтернеті.</string>
+    <string name="SolarOnlineBlink">З’являтися в мережі на ~1,5 с</string>
+    <string name="SolarOnlineBlinkAbout">Ви ненадовго з’являєтеся в мережі й одразу виходите.</string>
 </resources>

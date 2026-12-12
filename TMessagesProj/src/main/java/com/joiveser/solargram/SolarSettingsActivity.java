@@ -59,6 +59,8 @@ public class SolarSettingsActivity extends BaseNekoSettingsActivity {
             Row.info(R.string.SolarSectionPinAbout),
             Row.check(R.string.SolarUseScheduledMessages, SolarConfig.SCHEDULED_SENDING),
             Row.info(R.string.SolarUseScheduledMessagesDescription),
+            Row.check(R.string.SolarOnlineBlink, SolarConfig.ONLINE_BLINK),
+            Row.info(R.string.SolarOnlineBlinkAbout),
             Row.header(R.string.SolarPrivacyHeader),
             Row.check(R.string.SolarAlwaysOnline, SolarConfig.ALWAYS_ONLINE),
             Row.check(R.string.SolarRelayCalls, SolarConfig.RELAY_CALLS),
